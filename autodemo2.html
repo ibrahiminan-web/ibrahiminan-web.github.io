@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RheinRuhr Automobile | Geprüfte Gebrauchtwagen in Oberhausen</title>
+  <meta name="description" content="Geprüfte Gebrauchtwagen, fairer Fahrzeugankauf, Finanzierung & Garantie bei RheinRuhr Automobile in Oberhausen." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            carbon: '#0A0A0C',
+            anthracite: '#141418',
+            surface: '#F6F6F7',
+            crimson: {
+              50: '#FEF2F2',
+              100: '#FEE2E2',
+              500: '#EF4444',
+              600: '#DC2626',
+              700: '#B91C1C',
+            },
+          },
+          boxShadow: {
+            'clean': '0 12px 40px -12px rgba(10, 10, 12, 0.08)',
+            'red-glow': '0 0 32px -6px rgba(220, 38, 38, 0.45)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: #0A0A0C;
+      background-color: #FFFFFF;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    }
+
+    /* Scroll-Reveal & Stagger Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .stagger-1 { transition-delay: 80ms; }
+    .stagger-2 { transition-delay: 160ms; }
+    .stagger-3 { transition-delay: 240ms; }
+    .stagger-4 { transition-delay: 320ms; }
+
+    /* Micro-Interaction: Arrow Slide */
+    .btn-arrow svg {
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .btn-arrow:hover svg {
+      transform: translateX(4px);
+    }
+
+    /* Subtle Card Lift */
+    .card-lift {
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-4px);
+    }
+
+    /* FAQ Accordion */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .accordion-item.open .accordion-content {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+    .accordion-item.open .accordion-icon {
+      transform: rotate(180deg);
+      color: #DC2626;
+    }
+
+    /* Modal Transitions */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .modal-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-panel {
+      transform: scale(0.96) translateY(12px);
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .modal-backdrop.active .modal-panel {
+      transform: scale(1) translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-white text-carbon overflow-x-hidden selection:bg-crimson-600 selection:text-white">
+
+  <!-- ==================== STICKY GLASS NAVBAR ==================== -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-carbon/80 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <a href="#top" class="flex items-center gap-3.5 group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-anthracite border border-white/15 flex items-center justify-center group-hover:border-crimson-600 transition-colors">
+            <svg class="w-5 h-5 text-white group-hover:text-crimson-500 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/>
+              <circle cx="7" cy="17" r="2"/>
+              <path d="M9 17h6"/>
+              <circle cx="17" cy="17" r="2"/>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="font-display font-extrabold text-lg tracking-tight text-white block">RheinRuhr<span class="text-crimson-600">.</span></span>
+            <span class="text-[10px] font-semibold uppercase tracking-[0.22em] text-neutral-400 block">Automobile</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-9">
+          <a href="#bestand" data-i18n="nav_inventory" class="text-sm font-medium text-neutral-300 hover:text-white transition-colors">Bestand</a>
+          <a href="#segmente" data-i18n="nav_segments" class="text-sm font-medium text-neutral-300 hover:text-white transition-colors">Segmente</a>
+          <a href="#ankauf" data-i18n="nav_sell" class="text-sm font-medium text-neutral-300 hover:text-white transition-colors">Ankauf</a>
+          <a href="#leistungen" data-i18n="nav_services" class="text-sm font-medium text-neutral-300 hover:text-white transition-colors">Leistungen</a>
+          <a href="#kontakt" data-i18n="nav_contact" class="text-sm font-medium text-neutral-300 hover:text-white transition-colors">Kontakt</a>
+        </nav>
+
+        <!-- Right Controls: Language Pill & CTA -->
+        <div class="hidden lg:flex items-center gap-4">
+          <div class="inline-flex items-center p-1 rounded-full bg-white/5 border border-white/10" role="group" aria-label="Language Switcher">
+            <button type="button" onclick="setLanguage('de')" id="lang-btn-de" class="px-3 py-1 text-xs font-bold rounded-full transition-all bg-white text-carbon">DE</button>
+            <button type="button" onclick="setLanguage('en')" id="lang-btn-en" class="px-3 py-1 text-xs font-bold rounded-full transition-all text-neutral-400 hover:text-white">EN</button>
+          </div>
+
+          <a href="#kontakt" class="btn-arrow inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-crimson-600 hover:bg-crimson-500 text-white text-sm font-semibold shadow-red-glow transition-all">
+            <span data-i18n="nav_cta">Termin / Anrufen</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <!-- Mobile Right Controls -->
+        <div class="flex lg:hidden items-center gap-3">
+          <div class="inline-flex items-center p-0.5 rounded-full bg-white/10 border border-white/10">
+            <button type="button" onclick="setLanguage('de')" id="lang-btn-de-mob" class="px-2.5 py-1 text-xs font-bold rounded-full bg-white text-carbon">DE</button>
+            <button type="button" onclick="setLanguage('en')" id="lang-btn-en-mob" class="px-2.5 py-1 text-xs font-bold rounded-full text-neutral-300">EN</button>
+          </div>
+          <button type="button" id="mobile-menu-btn" aria-label="Menü öffnen" class="p-2.5 rounded-xl text-white bg-white/10 hover:bg-white/15 transition-colors">
+            <svg id="menu-icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            <svg id="menu-icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" class="hidden lg:hidden bg-anthracite border-t border-white/10 shadow-2xl">
+      <div class="px-4 pt-4 pb-6 space-y-1.5">
+        <a href="#bestand" onclick="closeMobileMenu()" data-i18n="nav_inventory" class="block px-4 py-3 rounded-xl text-base font-medium text-neutral-200 hover:bg-white/5 hover:text-white">Bestand</a>
+        <a href="#segmente" onclick="closeMobileMenu()" data-i18n="nav_segments" class="block px-4 py-3 rounded-xl text-base font-medium text-neutral-200 hover:bg-white/5 hover:text-white">Segmente</a>
+        <a href="#ankauf" onclick="closeMobileMenu()" data-i18n="nav_sell" class="block px-4 py-3 rounded-xl text-base font-medium text-neutral-200 hover:bg-white/5 hover:text-white">Ankauf</a>
+        <a href="#leistungen" onclick="closeMobileMenu()" data-i18n="nav_services" class="block px-4 py-3 rounded-xl text-base font-medium text-neutral-200 hover:bg-white/5 hover:text-white">Leistungen</a>
+        <a href="#kontakt" onclick="closeMobileMenu()" data-i18n="nav_contact" class="block px-4 py-3 rounded-xl text-base font-medium text-neutral-200 hover:bg-white/5 hover:text-white">Kontakt</a>
+        <div class="pt-3 border-t border-white/10">
+          <a href="#kontakt" onclick="closeMobileMenu()" class="flex items-center justify-center gap-2 w-full px-5 py-3.5 rounded-xl bg-crimson-600 text-white font-semibold">
+            <span data-i18n="nav_cta">Termin / Anrufen</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== DRAMATIC CLEAN HERO ==================== -->
+  <section id="top" class="relative min-h-[88vh] flex items-center pt-28 pb-20 bg-carbon text-white overflow-hidden">
+    <!-- Background Dark Automotive Visual -->
+    <div class="absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=1920&q=85"
+        alt="RheinRuhr Automobile Showroom"
+        class="w-full h-full object-cover object-center opacity-35 scale-105"
+        onerror="this.style.display='none'"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-carbon via-carbon/90 to-carbon/45"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-carbon via-transparent to-carbon/60"></div>
+      <!-- Subtle Red Ambient Accent -->
+      <div class="absolute -bottom-32 -left-32 w-[480px] h-[480px] rounded-full bg-crimson-600/15 blur-[130px] pointer-events-none"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div class="max-w-3xl space-y-8">
+        <!-- Live Location Badge -->
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-crimson-500 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-crimson-600"></span>
+          </span>
+          <span data-i18n="hero_badge" class="text-xs sm:text-sm font-medium tracking-wide text-neutral-300">Oberhausen • Geprüfte Gebrauchtwagen</span>
+        </div>
+
+        <!-- Headline -->
+        <h1 data-i18n="hero_title" class="font-display text-4xl sm:text-6xl lg:text-[64px] font-extrabold tracking-tight leading-[1.05] text-white">
+          Geprüfte Fahrzeuge.<br/>Klar, fair &amp; ohne Umwege.
+        </h1>
+
+        <!-- Subtitle -->
+        <p data-i18n="hero_subtitle" class="text-base sm:text-lg text-neutral-400 leading-relaxed max-w-xl">
+          Kein Verkaufsdruck, keine versteckten Mängel. Jedes Fahrzeug durchläuft unseren 100-Punkte-Meistercheck – mit stündlich synchronisiertem Live-Bestand auf mobile.de &amp; AutoScout24.
+        </p>
+
+        <!-- CTAs -->
+        <div class="flex flex-col sm:flex-row gap-4 pt-2">
+          <a href="#bestand" class="btn-arrow inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-crimson-600 hover:bg-crimson-500 text-white font-semibold text-base shadow-red-glow transition-all">
+            <span data-i18n="hero_cta_primary">Live-Bestand ansehen</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a href="#ankauf" class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-white font-semibold text-base transition-all">
+            <span data-i18n="hero_cta_secondary">Auto verkaufen / Ankauf</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ANIMATED STATS COUNTER BAR ==================== -->
+  <section class="bg-anthracite text-white border-y border-white/10 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
+        <div class="reveal">
+          <div class="font-display text-3xl sm:text-4xl font-extrabold text-white flex items-baseline gap-1">
+            <span class="counter" data-target="100">0</span><span class="text-crimson-600">-Pkt.</span>
+          </div>
+          <p data-i18n="stat_1" class="text-xs sm:text-sm text-neutral-400 mt-1.5">Meistercheck je Fahrzeug</p>
+        </div>
+        <div class="reveal stagger-1">
+          <div class="font-display text-3xl sm:text-4xl font-extrabold text-white flex items-baseline gap-1">
+            <span class="counter" data-target="4.9" data-decimals="1">0</span><span class="text-crimson-600">★</span>
+          </div>
+          <p data-i18n="stat_2" class="text-xs sm:text-sm text-neutral-400 mt-1.5">Google-Bewertung (240+)</p>
+        </div>
+        <div class="reveal stagger-2">
+          <div class="font-display text-3xl sm:text-4xl font-extrabold text-white flex items-baseline gap-0.5">
+            <span class="text-crimson-600">&gt;</span><span class="counter" data-target="1200">0</span>
+          </div>
+          <p data-i18n="stat_3" class="text-xs sm:text-sm text-neutral-400 mt-1.5">Ausgelieferte Fahrzeuge</p>
+        </div>
+        <div class="reveal stagger-3">
+          <div class="font-display text-3xl sm:text-4xl font-extrabold text-white flex items-baseline gap-1">
+            <span class="counter" data-target="24">0</span><span class="text-crimson-600 text-2xl sm:text-3xl" data-i18n="stat_4_unit">Mon.</span>
+          </div>
+          <p data-i18n="stat_4" class="text-xs sm:text-sm text-neutral-400 mt-1.5">Gebrauchtwagengarantie</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== LIVE-BESTAND HUB ==================== -->
+  <section id="bestand" class="py-24 lg:py-32 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Clean Header -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-16 reveal">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-crimson-600 mb-3">
+            <span class="w-6 h-[2px] bg-crimson-600"></span>
+            <span data-i18n="inv_eyebrow">Live-Fahrzeugbestand</span>
+          </div>
+          <h2 data-i18n="inv_title" class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-carbon tracking-tight leading-tight">
+            Stündlich aktuell auf Deutschlands Top-Portalen.
+          </h2>
+        </div>
+        <p data-i18n="inv_desc" class="text-sm sm:text-base text-neutral-500 max-w-md leading-relaxed">
+          Unser Bestand wechselt täglich. Alle sofort verfügbaren Fahrzeuge inklusive Detailfotos, Ausstattung und tagesaktuellen Preisen finden Sie direkt auf unseren Händlerprofilen.
+        </p>
+      </div>
+
+      <!-- Two Minimalist Portal Cards -->
+      <div class="grid md:grid-cols-2 gap-6 lg:gap-8">
+        <!-- mobile.de -->
+        <div class="reveal card-lift group rounded-3xl p-8 sm:p-10 bg-carbon text-white border border-neutral-800 hover:border-crimson-600/60 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-4 mb-8">
+              <span class="font-display font-extrabold text-2xl tracking-tight text-white">mobile<span class="text-crimson-500">.de</span></span>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-neutral-300">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span data-i18n="inv_live_badge">Stündlich aktualisiert</span>
+              </div>
+            </div>
+            <h3 data-i18n="inv_mobile_title" class="font-display text-xl sm:text-2xl font-bold mb-3">Händlerbestand auf mobile.de</h3>
+            <p data-i18n="inv_mobile_desc" class="text-sm text-neutral-400 leading-relaxed mb-8">
+              Direkter Zugriff auf alle sofort verfügbaren Gebrauchtwagen mit hochauflösenden Galerien, lückenlosen Daten und Filteroptionen.
+            </p>
+          </div>
+          <button type="button" onclick="openPortalModal('mobile.de')" class="btn-arrow inline-flex items-center justify-between w-full px-6 py-4 rounded-2xl bg-white text-carbon hover:bg-crimson-600 hover:text-white font-semibold text-sm transition-all">
+            <span data-i18n="inv_mobile_btn">Bestand auf mobile.de öffnen</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <!-- AutoScout24 -->
+        <div class="reveal stagger-1 card-lift group rounded-3xl p-8 sm:p-10 bg-surface text-carbon border border-neutral-200 hover:border-carbon flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-4 mb-8">
+              <span class="font-display font-extrabold text-2xl tracking-tight text-carbon">AutoScout<span class="text-crimson-600">24</span></span>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-medium text-neutral-600">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span data-i18n="inv_live_badge">Stündlich aktualisiert</span>
+              </div>
+            </div>
+            <h3 data-i18n="inv_as24_title" class="font-display text-xl sm:text-2xl font-bold mb-3">Händlerbestand auf AutoScout24</h3>
+            <p data-i18n="inv_as24_desc" class="text-sm text-neutral-600 leading-relaxed mb-8">
+              Entdecken Sie unsere geprüften Gebrauchtwagen inklusive verifizierter Händlerbewertungen und direkter Kontaktmöglichkeit.
+            </p>
+          </div>
+          <button type="button" onclick="openPortalModal('AutoScout24')" class="btn-arrow inline-flex items-center justify-between w-full px-6 py-4 rounded-2xl bg-carbon text-white hover:bg-crimson-600 font-semibold text-sm transition-all">
+            <span data-i18n="inv_as24_btn">Bestand auf AutoScout24 öffnen</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FAHRZEUGSEGMENTE & WUNSCHFAHRZEUG ==================== -->
+  <section id="segmente" class="py-24 lg:py-32 bg-surface border-y border-neutral-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14 reveal">
+        <div>
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-crimson-600 mb-3">
+            <span class="w-6 h-[2px] bg-crimson-600"></span>
+            <span data-i18n="seg_eyebrow">Fahrzeugsegmente</span>
+          </div>
+          <h2 data-i18n="seg_title" class="font-display text-3xl sm:text-4xl font-extrabold text-carbon tracking-tight">
+            Typische Klassen in unserem Bestand
+          </h2>
+        </div>
+        <button type="button" onclick="openModal('sourcing-modal')" class="btn-arrow inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-carbon hover:bg-crimson-600 text-white font-semibold text-sm transition-all self-start sm:self-auto">
+          <span data-i18n="seg_sourcing_btn">Wunschfahrzeug beauftragen</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <!-- 4 Clean Segment Cards -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Segment 1 -->
+        <div class="reveal card-lift rounded-3xl bg-white border border-neutral-200/90 overflow-hidden flex flex-col justify-between group">
+          <div>
+            <div class="aspect-[16/10] bg-neutral-100 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=800&q=80" alt="Kompakt & City" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/800x500/141418/FFFFFF?text=Kompakt+%26+City'" />
+            </div>
+            <div class="p-6">
+              <span data-i18n="seg_1_tag" class="text-[11px] font-bold uppercase tracking-widest text-crimson-600">Effizient</span>
+              <h3 data-i18n="seg_1_title" class="font-display text-lg font-bold text-carbon mt-1">Kompakt &amp; City</h3>
+              <p data-i18n="seg_1_desc" class="text-sm text-neutral-500 mt-2 leading-relaxed">VW Golf, Audi A3 oder Mini – scheckheftgepflegt &amp; ideal für den Alltag.</p>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-3 border-t border-neutral-100 flex items-center justify-between text-xs font-semibold">
+            <button type="button" onclick="openPortalModal('mobile.de')" class="text-carbon hover:text-crimson-600 transition" data-i18n="seg_live_link">Im Bestand →</button>
+            <button type="button" onclick="openModal('sourcing-modal')" class="text-neutral-400 hover:text-carbon transition" data-i18n="seg_req_link">Anfragen</button>
+          </div>
+        </div>
+
+        <!-- Segment 2 -->
+        <div class="reveal stagger-1 card-lift rounded-3xl bg-white border border-neutral-200/90 overflow-hidden flex flex-col justify-between group">
+          <div>
+            <div class="aspect-[16/10] bg-neutral-100 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=800&q=80" alt="Limousinen & Kombis" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/800x500/141418/FFFFFF?text=Limousinen+%26+Kombis'" />
+            </div>
+            <div class="p-6">
+              <span data-i18n="seg_2_tag" class="text-[11px] font-bold uppercase tracking-widest text-crimson-600">Business</span>
+              <h3 data-i18n="seg_2_title" class="font-display text-lg font-bold text-carbon mt-1">Limousinen &amp; Kombis</h3>
+              <p data-i18n="seg_2_desc" class="text-sm text-neutral-500 mt-2 leading-relaxed">BMW 3er, Audi A4 Avant &amp; Mercedes C-Klasse – gepflegte Leasingrückläufer.</p>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-3 border-t border-neutral-100 flex items-center justify-between text-xs font-semibold">
+            <button type="button" onclick="openPortalModal('mobile.de')" class="text-carbon hover:text-crimson-600 transition" data-i18n="seg_live_link">Im Bestand →</button>
+            <button type="button" onclick="openModal('sourcing-modal')" class="text-neutral-400 hover:text-carbon transition" data-i18n="seg_req_link">Anfragen</button>
+          </div>
+        </div>
+
+        <!-- Segment 3 -->
+        <div class="reveal stagger-2 card-lift rounded-3xl bg-white border border-neutral-200/90 overflow-hidden flex flex-col justify-between group">
+          <div>
+            <div class="aspect-[16/10] bg-neutral-100 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=800&q=80" alt="SUV & Familie" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/800x500/141418/FFFFFF?text=SUV+%26+Familie'" />
+            </div>
+            <div class="p-6">
+              <span data-i18n="seg_3_tag" class="text-[11px] font-bold uppercase tracking-widest text-crimson-600">Raumwunder</span>
+              <h3 data-i18n="seg_3_title" class="font-display text-lg font-bold text-carbon mt-1">SUV &amp; Familie</h3>
+              <p data-i18n="seg_3_desc" class="text-sm text-neutral-500 mt-2 leading-relaxed">VW Tiguan, BMW X3 oder Škoda Kodiaq – viel Platz &amp; geprüfte Unfallfreiheit.</p>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-3 border-t border-neutral-100 flex items-center justify-between text-xs font-semibold">
+            <button type="button" onclick="openPortalModal('mobile.de')" class="text-carbon hover:text-crimson-600 transition" data-i18n="seg_live_link">Im Bestand →</button>
+            <button type="button" onclick="openModal('sourcing-modal')" class="text-neutral-400 hover:text-carbon transition" data-i18n="seg_req_link">Anfragen</button>
+          </div>
+        </div>
+
+        <!-- Segment 4 -->
+        <div class="reveal stagger-3 card-lift rounded-3xl bg-white border border-neutral-200/90 overflow-hidden flex flex-col justify-between group">
+          <div>
+            <div class="aspect-[16/10] bg-neutral-100 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1614200187524-dc4b892acf16?auto=format&fit=crop&w=800&q=80" alt="Sport & Premium" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/800x500/141418/FFFFFF?text=Sport+%26+Premium'" />
+            </div>
+            <div class="p-6">
+              <span data-i18n="seg_4_tag" class="text-[11px] font-bold uppercase tracking-widest text-crimson-600">Performance</span>
+              <h3 data-i18n="seg_4_title" class="font-display text-lg font-bold text-carbon mt-1">Sport &amp; Premium</h3>
+              <p data-i18n="seg_4_desc" class="text-sm text-neutral-500 mt-2 leading-relaxed">Ausgewählte AMG-, M- &amp; S-Line-Modelle mit lückenloser Herstellerhistorie.</p>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-3 border-t border-neutral-100 flex items-center justify-between text-xs font-semibold">
+            <button type="button" onclick="openPortalModal('mobile.de')" class="text-carbon hover:text-crimson-600 transition" data-i18n="seg_live_link">Im Bestand →</button>
+            <button type="button" onclick="openModal('sourcing-modal')" class="text-neutral-400 hover:text-carbon transition" data-i18n="seg_req_link">Anfragen</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== INTERAKTIVER FAHRZEUG-ANKAUF ==================== -->
+  <section id="ankauf" class="py-24 lg:py-32 bg-carbon text-white relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-[420px] h-[420px] bg-crimson-600/10 rounded-full blur-[130px] pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <!-- Left Copy -->
+        <div class="lg:col-span-5 space-y-7 reveal">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-crimson-500">
+            <span class="w-6 h-[2px] bg-crimson-500"></span>
+            <span data-i18n="sell_eyebrow">Direktankauf &amp; Inzahlungnahme</span>
+          </div>
+          <h2 data-i18n="sell_title" class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+            Verkaufen Sie Ihr Auto fair, diskret &amp; sofort.
+          </h2>
+          <p data-i18n="sell_desc" class="text-neutral-400 text-base leading-relaxed">
+            Keine unseriösen „Letzter Preis“-Anfragen. Wir kaufen gepflegte Gebrauchtwagen aller Marken zu realistischen Marktpreisen – direkt oder als Inzahlungnahme.
+          </p>
+
+          <div class="space-y-6 pt-4 border-t border-white/10">
+            <div class="flex items-start gap-4">
+              <span class="w-8 h-8 rounded-full bg-crimson-600/15 border border-crimson-600/40 text-crimson-500 font-display font-bold text-xs flex items-center justify-center shrink-0">01</span>
+              <div>
+                <h3 data-i18n="sell_step_1_t" class="font-display font-bold text-sm text-white">Daten in 90 Sekunden senden</h3>
+                <p data-i18n="sell_step_1_d" class="text-xs text-neutral-400 mt-1">Kostenlos, unverbindlich und streng vertraulich.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <span class="w-8 h-8 rounded-full bg-crimson-600/15 border border-crimson-600/40 text-crimson-500 font-display font-bold text-xs flex items-center justify-center shrink-0">02</span>
+              <div>
+                <h3 data-i18n="sell_step_2_t" class="font-display font-bold text-sm text-white">Ehrliche Bewertung in 24h</h3>
+                <p data-i18n="sell_step_2_d" class="text-xs text-neutral-400 mt-1">Transparentes Ankaufangebot auf Basis aktueller Marktdaten.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <span class="w-8 h-8 rounded-full bg-crimson-600/15 border border-crimson-600/40 text-crimson-500 font-display font-bold text-xs flex items-center justify-center shrink-0">03</span>
+              <div>
+                <h3 data-i18n="sell_step_3_t" class="font-display font-bold text-sm text-white">Sofort-Überweisung &amp; Abmeldung</h3>
+                <p data-i18n="sell_step_3_d" class="text-xs text-neutral-400 mt-1">Sichere Echtzeit-Auszahlung inklusive kostenloser Abmeldung.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Clean Form -->
+        <div class="lg:col-span-7 reveal stagger-1">
+          <div class="bg-anthracite border border-white/10 rounded-3xl p-7 sm:p-10 shadow-2xl">
+            <form id="ankauf-form" class="space-y-5" novalidate>
+              <div class="mb-2">
+                <h3 data-i18n="form_title" class="font-display text-xl font-bold text-white">Kostenlose Fahrzeugbewertung</h3>
+                <p data-i18n="form_sub" class="text-xs text-neutral-400 mt-1">Pflichtfelder sind mit * markiert.</p>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="f-model" data-i18n="form_model_label" class="block text-xs font-medium text-neutral-300 mb-1.5">Marke &amp; Modell *</label>
+                  <input id="f-model" type="text" required data-i18n-placeholder="form_model_ph" placeholder="z. B. Audi A3 Sportback" class="w-full px-4 py-3 rounded-xl bg-carbon border border-white/10 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-crimson-600 transition" />
+                </div>
+                <div>
+                  <label for="f-year" data-i18n="form_year_label" class="block text-xs font-medium text-neutral-300 mb-1.5">Erstzulassung (Jahr) *</label>
+                  <input id="f-year" type="number" min="1995" max="2026" required placeholder="2021" class="w-full px-4 py-3 rounded-xl bg-carbon border border-white/10 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-crimson-600 transition" />
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-3 gap-4">
+                <div>
+                  <label for="f-km" data-i18n="form_km_label" class="block text-xs font-medium text-neutral-300 mb-1.5">Kilometerstand *</label>
+                  <input id="f-km" type="number" min="0" required placeholder="65000" class="w-full px-4 py-3 rounded-xl bg-carbon border border-white/10 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-crimson-600 transition" />
+                </div>
+                <div>
+                  <label for="f-fuel" data-i18n="form_fuel_label" class="block text-xs font-medium text-neutral-300 mb-1.5">Kraftstoff</label>
+                  <select id="f-fuel" class="w-full px-4 py-3 rounded-xl bg-carbon border border-white/10 text-sm text-white focus:outline-none focus:border-crimson-600 transition">
+                    <option value="benzin" data-i18n="fuel_petrol">Benzin</option>
+                    <option value="diesel" data-i18n="fuel_diesel">Diesel</option>
+                    <option value="hybrid" data-i18n="fuel_hybrid">Hybrid</option>
+                    <option value="elektro" data-i18n="fuel_electric">Elektro</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="f-cond" data-i18n="form_cond_label" class="block text-xs font-medium text-neutral-300 mb-1.5">Zustand</label>
+                  <select id="f-cond" class="w-full px-4 py-3 rounded-xl bg-carbon border border-white/10 text-sm text-white focus:outline-none focus:border-crimson-600 transition">
+                    <option value="sehr_gut" data-i18n="cond_very_good">Sehr gut / Gepflegt</option>
+                    <option value="gut" data-i18n="cond_good">Gut (normale Spuren)</option>
+                    <option value="maengel" data-i18n="cond_issues">Mit Mängeln / Unfall</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="f-contact" data-i18n="form_contact_label" class="block text-xs font-medium text-neutral-300 mb-1.5">Telefon oder E-Mail *</label>
+                  <input id="f-contact" type="text" required data-i18n-placeholder="form_contact_ph" placeholder="0176 12345678 / name@mail.de" class="w-full px-4 py-3 rounded-xl bg-carbon border border-white/10 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-crimson-600 transition" />
+                </div>
+                <div>
+                  <label for="f-price" data-i18n="form_price_label" class="block text-xs font-medium text-neutral-300 mb-1.5">Preisvorstellung (optional)</label>
+                  <input id="f-price" type="text" data-i18n-placeholder="form_price_ph" placeholder="z. B. 19.500 €" class="w-full px-4 py-3 rounded-xl bg-carbon border border-white/10 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-crimson-600 transition" />
+                </div>
+              </div>
+
+              <p id="ankauf-error" class="hidden text-xs font-semibold text-crimson-500 bg-crimson-600/10 border border-crimson-600/30 px-4 py-3 rounded-xl" data-i18n="form_error">Bitte füllen Sie alle Pflichtfelder (*) korrekt aus.</p>
+
+              <button type="submit" class="btn-arrow w-full py-4 px-6 rounded-xl bg-crimson-600 hover:bg-crimson-500 text-white font-semibold text-sm shadow-red-glow transition-all flex items-center justify-center gap-2">
+                <span data-i18n="form_submit">Kostenlose Bewertung anfordern</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+            </form>
+
+            <!-- Success State -->
+            <div id="ankauf-success" class="hidden py-12 text-center space-y-4">
+              <div class="w-14 h-14 rounded-full bg-crimson-600/15 border border-crimson-600/40 text-crimson-500 flex items-center justify-center mx-auto">
+                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <h3 data-i18n="form_success_title" class="font-display text-2xl font-bold text-white">Anfrage erfolgreich gesendet!</h3>
+              <p data-i18n="form_success_desc" class="text-sm text-neutral-400 max-w-md mx-auto leading-relaxed">
+                Vielen Dank. Wir prüfen Ihre Fahrzeugdaten und melden uns innerhalb von 24 Stunden mit einer kostenlosen, fairen Einschätzung.
+              </p>
+              <button type="button" onclick="resetAnkaufForm()" data-i18n="form_reset_btn" class="inline-flex items-center px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/15 text-white text-xs font-semibold transition">
+                Weiteres Fahrzeug bewerten
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== LEISTUNGEN (SERVICES) ==================== -->
+  <section id="leistungen" class="py-24 lg:py-32 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-16 reveal">
+        <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-crimson-600 mb-3">
+          <span class="w-6 h-[2px] bg-crimson-600"></span>
+          <span data-i18n="srv_eyebrow">Unsere Leistungen</span>
+        </div>
+        <h2 data-i18n="srv_title" class="font-display text-3xl sm:text-4xl font-extrabold text-carbon tracking-tight">
+          Alles aus einer Hand für Ihren sorgenfreien Autokauf.
+        </h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="reveal card-lift p-8 rounded-3xl bg-surface border border-neutral-200/80 hover:border-carbon">
+          <div class="w-11 h-11 rounded-2xl bg-carbon text-white flex items-center justify-center mb-6">
+            <svg class="w-5 h-5 text-crimson-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <h3 data-i18n="srv_1_title" class="font-display text-lg font-bold text-carbon mb-2">100-Punkte-Meistercheck</h3>
+          <p data-i18n="srv_1_desc" class="text-sm text-neutral-500 leading-relaxed">Technik, Lack, Kilometerstand und Wartungshistorie werden vor jedem Verkauf lückenlos geprüft.</p>
+        </div>
+
+        <div class="reveal stagger-1 card-lift p-8 rounded-3xl bg-surface border border-neutral-200/80 hover:border-carbon">
+          <div class="w-11 h-11 rounded-2xl bg-carbon text-white flex items-center justify-center mb-6">
+            <svg class="w-5 h-5 text-crimson-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+          </div>
+          <h3 data-i18n="srv_2_title" class="font-display text-lg font-bold text-carbon mb-2">Bis zu 24 Mon. Garantie</h3>
+          <p data-i18n="srv_2_desc" class="text-sm text-neutral-500 leading-relaxed">Europaweite Gebrauchtwagengarantie und auf Wunsch frische HU/AU-Abnahme bei Übergabe.</p>
+        </div>
+
+        <div class="reveal stagger-2 card-lift p-8 rounded-3xl bg-surface border border-neutral-200/80 hover:border-carbon">
+          <div class="w-11 h-11 rounded-2xl bg-carbon text-white flex items-center justify-center mb-6">
+            <svg class="w-5 h-5 text-crimson-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          </div>
+          <h3 data-i18n="srv_3_title" class="font-display text-lg font-bold text-carbon mb-2">Finanzierung &amp; Leasing</h3>
+          <p data-i18n="srv_3_desc" class="text-sm text-neutral-500 leading-relaxed">Maßgeschneiderte Raten über unsere Partnerbanken – auch ohne Anzahlung und mit schneller Zusage.</p>
+        </div>
+
+        <div class="reveal stagger-3 card-lift p-8 rounded-3xl bg-surface border border-neutral-200/80 hover:border-carbon">
+          <div class="w-11 h-11 rounded-2xl bg-carbon text-white flex items-center justify-center mb-6">
+            <svg class="w-5 h-5 text-crimson-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10"/><path d="M7 12h10"/><path d="M7 16h6"/></svg>
+          </div>
+          <h3 data-i18n="srv_4_title" class="font-display text-lg font-bold text-carbon mb-2">Zulassungsservice</h3>
+          <p data-i18n="srv_4_desc" class="text-sm text-neutral-500 leading-relaxed">Kein Warten beim Amt: Wir übernehmen Zulassung, Wunschkennzeichen oder Kurzzeitkennzeichen.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== GOOGLE BEWERTUNGEN ==================== -->
+  <section id="bewertungen" class="py-24 bg-surface border-y border-neutral-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+        <div>
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-crimson-600 mb-3">
+            <span class="w-6 h-[2px] bg-crimson-600"></span>
+            <span data-i18n="rev_eyebrow">Kundenstimmen</span>
+          </div>
+          <h2 data-i18n="rev_title" class="font-display text-3xl sm:text-4xl font-extrabold text-carbon tracking-tight">
+            Vertrauen, das man erfahren kann.
+          </h2>
+        </div>
+        <div class="inline-flex items-center gap-3 px-5 py-3 rounded-full bg-white border border-neutral-200 self-start md:self-auto shadow-sm">
+          <span class="text-crimson-600 tracking-tighter text-sm">★★★★★</span>
+          <span class="font-display font-bold text-sm text-carbon">4,9 <span data-i18n="rev_google_label" class="font-normal text-neutral-500">auf Google (240+ Bewertungen)</span></span>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="reveal card-lift p-8 rounded-3xl bg-white border border-neutral-200/80 flex flex-col justify-between">
+          <div>
+            <div class="text-crimson-600 text-sm mb-4">★★★★★</div>
+            <p data-i18n="rev_1_text" class="text-sm text-neutral-600 leading-relaxed">
+              „Absolut ehrliche Beratung ohne Zeitdruck. Das Fahrzeug stand genau wie beschrieben bereit, HU/AU wurde neu gemacht und die Zulassung lief reibungslos.“
+            </p>
+          </div>
+          <div class="mt-6 pt-5 border-t border-neutral-100 flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-carbon text-white font-bold text-xs flex items-center justify-center">MK</div>
+            <div>
+              <div class="font-display font-bold text-sm text-carbon">Markus K.</div>
+              <div data-i18n="rev_1_car" class="text-xs text-neutral-400">Kauf: Audi A4 Avant</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal stagger-1 card-lift p-8 rounded-3xl bg-white border border-neutral-200/80 flex flex-col justify-between">
+          <div>
+            <div class="text-crimson-600 text-sm mb-4">★★★★★</div>
+            <p data-i18n="rev_2_text" class="text-sm text-neutral-600 leading-relaxed">
+              „Habe meinen alten Golf in Zahlung gegeben und einen gebrauchten Tiguan finanziert. Sehr fairer Preis und ein extrem freundliches Team in Oberhausen.“
+            </p>
+          </div>
+          <div class="mt-6 pt-5 border-t border-neutral-100 flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-crimson-600 text-white font-bold text-xs flex items-center justify-center">SL</div>
+            <div>
+              <div class="font-display font-bold text-sm text-carbon">Sarah L.</div>
+              <div data-i18n="rev_2_car" class="text-xs text-neutral-400">Inzahlungnahme &amp; Kauf: VW Tiguan</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal stagger-2 card-lift p-8 rounded-3xl bg-white border border-neutral-200/80 flex flex-col justify-between">
+          <div>
+            <div class="text-crimson-600 text-sm mb-4">★★★★★</div>
+            <p data-i18n="rev_3_text" class="text-sm text-neutral-600 leading-relaxed">
+              „Super schneller Ankauf! Morgens das Formular ausgefüllt, mittags ein faires Angebot erhalten und am nächsten Tag war das Geld per Echtzeit-Überweisung da.“
+            </p>
+          </div>
+          <div class="mt-6 pt-5 border-t border-neutral-100 flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-anthracite text-white font-bold text-xs flex items-center justify-center">TD</div>
+            <div>
+              <div class="font-display font-bold text-sm text-carbon">Thomas D.</div>
+              <div data-i18n="rev_3_car" class="text-xs text-neutral-400">Direktankauf: BMW 320d</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FAQ AKKORDEON ==================== -->
+  <section class="py-24 bg-white">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="text-center mb-12">
+        <span data-i18n="faq_eyebrow" class="text-xs font-bold uppercase tracking-[0.2em] text-crimson-600">Häufige Fragen</span>
+        <h2 data-i18n="faq_title" class="font-display text-3xl font-extrabold text-carbon mt-2">Wissenswertes zu Kauf &amp; Verkauf</h2>
+      </div>
+
+      <div class="space-y-3">
+        <div class="accordion-item rounded-2xl border border-neutral-200 bg-white overflow-hidden">
+          <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-5 text-left font-display font-bold text-sm sm:text-base text-carbon hover:bg-surface transition">
+            <span data-i18n="faq_1_q">Kann ich mein Wunschfahrzeug vor dem Kauf Probe fahren?</span>
+            <svg class="accordion-icon w-5 h-5 text-neutral-400 shrink-0 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <p data-i18n="faq_1_a" class="px-5 pb-5 text-sm text-neutral-500 leading-relaxed">
+                Selbstverständlich! Vereinbaren Sie kurz telefonisch oder per WhatsApp einen Termin, damit das Fahrzeug und rote Kennzeichen für Sie bereitstehen.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item rounded-2xl border border-neutral-200 bg-white overflow-hidden">
+          <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-5 text-left font-display font-bold text-sm sm:text-base text-carbon hover:bg-surface transition">
+            <span data-i18n="faq_2_q">Ist eine Finanzierung auch ohne Anzahlung möglich?</span>
+            <svg class="accordion-icon w-5 h-5 text-neutral-400 shrink-0 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <p data-i18n="faq_2_a" class="px-5 pb-5 text-sm text-neutral-500 leading-relaxed">
+                Ja, über unsere Partnerbanken bieten wir flexible Laufzeiten von 12 bis 84 Monaten – auf Wunsch komplett ohne Anzahlung und mit schneller Zusage vor Ort.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item rounded-2xl border border-neutral-200 bg-white overflow-hidden">
+          <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-5 text-left font-display font-bold text-sm sm:text-base text-carbon hover:bg-surface transition">
+            <span data-i18n="faq_3_q">Nehmen Sie mein aktuelles Fahrzeug in Zahlung?</span>
+            <svg class="accordion-icon w-5 h-5 text-neutral-400 shrink-0 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <p data-i18n="faq_3_a" class="px-5 pb-5 text-sm text-neutral-500 leading-relaxed">
+                Ja, wir nehmen Gebrauchtwagen aller Marken zu fairen Marktpreisen in Zahlung und verrechnen den Wert direkt – inklusive kostenloser Abmeldung.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item rounded-2xl border border-neutral-200 bg-white overflow-hidden">
+          <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-5 text-left font-display font-bold text-sm sm:text-base text-carbon hover:bg-surface transition">
+            <span data-i18n="faq_4_q">Wie läuft es mit Garantie und HU / AU?</span>
+            <svg class="accordion-icon w-5 h-5 text-neutral-400 shrink-0 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <p data-i18n="faq_4_a" class="px-5 pb-5 text-sm text-neutral-500 leading-relaxed">
+                Jedes Fahrzeug wird mit gesetzlicher Gewährleistung übergeben. Optional bieten wir 12 oder 24 Monate europaweite Garantie sowie frische HU/AU bei Übergabe.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STANDORT & KONTAKT (MIT LIVE-STATUS) ==================== -->
+  <section id="kontakt" class="py-24 bg-surface border-t border-neutral-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-stretch reveal">
+        <!-- Left Contact & Hours -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-crimson-600">
+            <span class="w-6 h-[2px] bg-crimson-600"></span>
+            <span data-i18n="loc_eyebrow">Standort &amp; Kontakt</span>
+          </div>
+          <h2 data-i18n="loc_title" class="font-display text-3xl sm:text-4xl font-extrabold text-carbon tracking-tight">
+            Besuchen Sie uns in Oberhausen.
+          </h2>
+          <p data-i18n="loc_desc" class="text-sm sm:text-base text-neutral-500 leading-relaxed">
+            Für eine ausführliche Beratung oder Probefahrt empfehlen wir eine kurze Terminvereinbarung per Telefon oder WhatsApp.
+          </p>
+
+          <div class="grid sm:grid-cols-2 gap-4 pt-2">
+            <!-- Hours Card with Live Open/Closed Badge -->
+            <div class="p-6 rounded-2xl bg-white border border-neutral-200">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-neutral-400" data-i18n="loc_hours_title">Öffnungszeiten</span>
+                <span id="live-open-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  <span id="live-open-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  <span id="live-open-text">Jetzt geöffnet</span>
+                </span>
+              </div>
+              <div class="text-sm font-medium text-carbon space-y-1.5">
+                <div class="flex justify-between"><span class="text-neutral-500" data-i18n="loc_mon_fri">Mo – Fr</span><span>09:00 – 18:00</span></div>
+                <div class="flex justify-between"><span class="text-neutral-500" data-i18n="loc_sat">Samstag</span><span>09:30 – 14:00</span></div>
+                <div class="flex justify-between"><span class="text-neutral-400" data-i18n="loc_sun">Sonntag</span><span class="text-neutral-400" data-i18n="loc_closed">Geschlossen</span></div>
+              </div>
+            </div>
+
+            <!-- Direct Contact Card -->
+            <div class="p-6 rounded-2xl bg-white border border-neutral-200 flex flex-col justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-neutral-400 mb-3" data-i18n="loc_direct_title">Direktkontakt</span>
+              <div class="space-y-2.5 text-sm">
+                <a href="tel:+492081234567" class="flex items-center gap-2.5 font-semibold text-carbon hover:text-crimson-600 transition">
+                  <svg class="w-4 h-4 text-crimson-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  +49 (0) 208 123 456 7
+                </a>
+                <a href="mailto:info@rheinruhr-demo.de" class="flex items-center gap-2.5 font-medium text-neutral-600 hover:text-crimson-600 transition break-all">
+                  <svg class="w-4 h-4 text-crimson-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                  info@rheinruhr-demo.de
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Stylized Dark Map Card -->
+        <div class="lg:col-span-6">
+          <div class="h-full min-h-[300px] rounded-3xl bg-carbon text-white p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden border border-neutral-800">
+            <div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: radial-gradient(#DC2626 1px, transparent 1px); background-size: 26px 26px;"></div>
+            <div class="relative">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-neutral-300 mb-5">
+                <span class="w-2 h-2 rounded-full bg-crimson-600"></span>
+                <span>Oberhausen • Ruhrgebiet</span>
+              </div>
+              <h3 class="font-display text-2xl font-bold">RheinRuhr Automobile</h3>
+              <p class="text-neutral-300 mt-2 text-base">Musterstraße 42<br/>46045 Oberhausen, Deutschland</p>
+              <p data-i18n="loc_parking" class="text-xs text-neutral-500 mt-3">Kostenlose Kundenparkplätze direkt vor dem Showroom • Nähe A40 &amp; A42.</p>
+            </div>
+
+            <div class="relative pt-8 flex flex-wrap gap-3">
+              <a href="https://maps.google.com/?q=Oberhausen" target="_blank" rel="noopener noreferrer" class="btn-arrow inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-crimson-600 hover:bg-crimson-500 text-white text-sm font-semibold transition">
+                <span data-i18n="loc_maps_btn">Route in Google Maps</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <button type="button" onclick="openModal('sourcing-modal')" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-white text-sm font-semibold transition">
+                <span data-i18n="loc_appt_btn">Wunschfahrzeug</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-carbon text-neutral-400 py-14 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-white/10">
+        <div>
+          <div class="font-display font-extrabold text-xl text-white">RheinRuhr<span class="text-crimson-600">.</span></div>
+          <p data-i18n="footer_tagline" class="text-xs text-neutral-500 mt-1">Geprüfte Gebrauchtwagen &amp; fairer Ankauf in Oberhausen.</p>
+        </div>
+        <div class="flex flex-wrap gap-6 text-sm font-medium">
+          <a href="#bestand" data-i18n="nav_inventory" class="hover:text-white transition">Bestand</a>
+          <a href="#segmente" data-i18n="nav_segments" class="hover:text-white transition">Segmente</a>
+          <a href="#ankauf" data-i18n="nav_sell" class="hover:text-white transition">Ankauf</a>
+          <button type="button" onclick="openModal('impressum-modal')" data-i18n="footer_imprint" class="hover:text-white transition">Impressum</button>
+          <button type="button" onclick="openModal('datenschutz-modal')" data-i18n="footer_privacy" class="hover:text-white transition">Datenschutz</button>
+        </div>
+      </div>
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
+        <p>© 2026 RheinRuhr Automobile (Demo). <span data-i18n="footer_rights">Alle Rechte vorbehalten.</span></p>
+        <p data-i18n="footer_note">Minimalistische Gebrauchtwagen-Demo ohne Kleinanzeigen-Preise.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FLOATING WHATSAPP BUTTON ==================== -->
+  <div class="fixed bottom-6 right-6 z-30 group">
+    <div data-i18n="wa_tooltip" class="hidden sm:block absolute bottom-full right-0 mb-2.5 px-3.5 py-1.5 rounded-xl bg-carbon text-white border border-white/10 text-xs font-medium whitespace-nowrap shadow-xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+      Direkt per WhatsApp schreiben
+    </div>
+    <a href="https://wa.me/492081234567" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Kontakt" class="w-14 h-14 rounded-full bg-carbon border border-white/15 hover:border-crimson-600 text-white shadow-2xl flex items-center justify-center transition-all hover:scale-105">
+      <svg class="w-6 h-6 fill-[#25D366]" viewBox="0 0 24 24"><path d="M12.031 2C6.504 2 2.008 6.496 2.008 12.023c0 1.766.461 3.49 1.337 5.012L2 22l5.098-1.336a9.975 9.975 0 0 0 4.933 1.298h.004c5.525 0 10.022-4.496 10.024-10.023A9.96 9.96 0 0 0 19.124 4.93 9.96 9.96 0 0 0 12.031 2zm5.822 14.228c-.246.693-1.434 1.326-1.988 1.409-.513.077-1.178.109-1.9-.121-.44-.14-1.007-.328-1.734-.642-3.049-1.316-5.04-4.388-5.192-4.591-.152-.203-1.241-1.652-1.241-3.151 0-1.499.784-2.236 1.063-2.541.279-.305.609-.381.812-.381.203 0 .406.002.584.011.187.009.439-.071.686.524.254.61.863 2.108.939 2.261.076.152.127.33.025.533-.102.203-.152.33-.305.508-.152.178-.321.397-.457.533-.152.152-.311.318-.134.623.178.305.79 1.304 1.696 2.111 1.166 1.04 2.148 1.363 2.453 1.515.305.152.482.127.66-.076.178-.203.762-.889.965-1.194.203-.305.406-.254.686-.152.279.102 1.777.838 2.082.99.305.152.508.229.584.356.076.127.076.736-.17 1.429z"/></svg>
+    </a>
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- 1. Portal Preview Modal -->
+  <div id="portal-modal" class="modal-backdrop fixed inset-0 z-50 bg-carbon/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'portal-modal')">
+    <div class="modal-panel bg-white rounded-3xl max-w-md w-full p-7 shadow-2xl border border-neutral-200">
+      <div class="flex items-center justify-between mb-4">
+        <span id="portal-modal-badge" class="px-3 py-1 rounded-full bg-crimson-50 text-crimson-600 text-xs font-bold">Live-Portal</span>
+        <button type="button" onclick="closeModal('portal-modal')" class="p-1.5 rounded-lg text-neutral-400 hover:bg-neutral-100 hover:text-carbon">✕</button>
+      </div>
+      <h3 id="portal-modal-title" class="font-display text-xl font-bold text-carbon mb-2">Weiterleitung zu mobile.de</h3>
+      <p data-i18n="portal_modal_desc" class="text-sm text-neutral-500 leading-relaxed mb-6">
+        In der Live-Version Ihrer Website führt dieser Button direkt auf Ihr verifiziertes Händlerprofil mit allen stündlich synchronisierten Fahrzeugen.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-3">
+        <a id="portal-modal-link" href="https://www.mobile.de" target="_blank" rel="noopener noreferrer" onclick="closeModal('portal-modal')" class="flex-1 text-center px-5 py-3 rounded-xl bg-crimson-600 hover:bg-crimson-500 text-white text-sm font-semibold transition" data-i18n="portal_modal_go">Portal öffnen</a>
+        <button type="button" onclick="closeModal('portal-modal')" class="px-5 py-3 rounded-xl bg-surface hover:bg-neutral-200 text-carbon text-sm font-semibold transition" data-i18n="modal_close">Schließen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Wunschfahrzeug (Vehicle Sourcing) Modal -->
+  <div id="sourcing-modal" class="modal-backdrop fixed inset-0 z-50 bg-carbon/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'sourcing-modal')">
+    <div class="modal-panel bg-white rounded-3xl max-w-lg w-full p-7 shadow-2xl border border-neutral-200 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 data-i18n="src_title" class="font-display text-xl font-bold text-carbon">Wunschfahrzeug-Service</h3>
+        <button type="button" onclick="closeModal('sourcing-modal')" class="p-1.5 rounded-lg text-neutral-400 hover:bg-neutral-100 hover:text-carbon">✕</button>
+      </div>
+      <form id="sourcing-form" class="space-y-4">
+        <p data-i18n="src_desc" class="text-sm text-neutral-500">Ihr Traumwagen ist aktuell nicht im Bestand? Nennen Sie uns Ihre Kriterien – wir beschaffen ihn über unser Händlernetzwerk.</p>
+        <div>
+          <label data-i18n="src_model" class="block text-xs font-semibold text-neutral-700 mb-1">Marke &amp; Modell *</label>
+          <input id="src-model-input" type="text" required data-i18n-placeholder="src_model_ph" placeholder="z. B. BMW 320d Touring, Automatik" class="w-full px-4 py-2.5 rounded-xl border border-neutral-300 text-sm focus:outline-none focus:border-crimson-600" />
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label data-i18n="src_budget" class="block text-xs font-semibold text-neutral-700 mb-1">Budgetrahmen</label>
+            <input type="text" data-i18n-placeholder="src_budget_ph" placeholder="z. B. bis 28.000 €" class="w-full px-4 py-2.5 rounded-xl border border-neutral-300 text-sm focus:outline-none focus:border-crimson-600" />
+          </div>
+          <div>
+            <label data-i18n="src_km" class="block text-xs font-semibold text-neutral-700 mb-1">Max. Kilometerstand</label>
+            <input type="text" data-i18n-placeholder="src_km_ph" placeholder="z. B. max. 80.000 km" class="w-full px-4 py-2.5 rounded-xl border border-neutral-300 text-sm focus:outline-none focus:border-crimson-600" />
+          </div>
+        </div>
+        <div>
+          <label data-i18n="src_contact" class="block text-xs font-semibold text-neutral-700 mb-1">Telefon oder E-Mail *</label>
+          <input id="src-contact-input" type="text" required placeholder="0176 12345678 / name@mail.de" class="w-full px-4 py-2.5 rounded-xl border border-neutral-300 text-sm focus:outline-none focus:border-crimson-600" />
+        </div>
+        <button type="submit" data-i18n="src_submit" class="w-full py-3.5 rounded-xl bg-crimson-600 hover:bg-crimson-500 text-white font-semibold text-sm transition">Suchauftrag unverbindlich senden</button>
+      </form>
+      <div id="sourcing-success" class="hidden py-6 text-center space-y-3">
+        <div class="w-12 h-12 rounded-full bg-crimson-50 text-crimson-600 flex items-center justify-center mx-auto font-bold">✓</div>
+        <h4 data-i18n="src_success_t" class="font-display font-bold text-lg text-carbon">Suchauftrag eingegangen!</h4>
+        <p data-i18n="src_success_d" class="text-sm text-neutral-500">Wir prüfen unser Netzwerk und melden uns schnellstmöglich bei Ihnen.</p>
+        <button type="button" onclick="closeModal('sourcing-modal')" data-i18n="modal_close" class="px-5 py-2.5 rounded-xl bg-surface text-sm font-semibold">Schließen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Impressum Modal -->
+  <div id="impressum-modal" class="modal-backdrop fixed inset-0 z-50 bg-carbon/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'impressum-modal')">
+    <div class="modal-panel bg-white rounded-3xl max-w-lg w-full p-7 shadow-2xl border border-neutral-200 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 data-i18n="footer_imprint" class="font-display text-xl font-bold text-carbon">Impressum</h3>
+        <button type="button" onclick="closeModal('impressum-modal')" class="p-1.5 rounded-lg text-neutral-400 hover:bg-neutral-100 hover:text-carbon">✕</button>
+      </div>
+      <div class="text-sm text-neutral-600 space-y-3 leading-relaxed">
+        <p class="px-3.5 py-2.5 rounded-xl bg-crimson-50 border border-crimson-100 text-crimson-700 text-xs font-semibold" data-i18n="legal_demo_note">Hinweis: Dies ist ein Demo-Platzhalter für die Präsentation.</p>
+        <p><strong>RheinRuhr Automobile GmbH (Muster)</strong><br/>Musterstraße 42<br/>46045 Oberhausen, Deutschland</p>
+        <p>Telefon: +49 (0) 208 123 456 7<br/>E-Mail: info@rheinruhr-demo.de</p>
+        <p>Vertretungsberechtigter Geschäftsführer: Max Mustermann<br/>USt-IdNr.: DE123456789 (Muster)</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Datenschutz Modal -->
+  <div id="datenschutz-modal" class="modal-backdrop fixed inset-0 z-50 bg-carbon/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'datenschutz-modal')">
+    <div class="modal-panel bg-white rounded-3xl max-w-lg w-full p-7 shadow-2xl border border-neutral-200 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 data-i18n="footer_privacy" class="font-display text-xl font-bold text-carbon">Datenschutz</h3>
+        <button type="button" onclick="closeModal('datenschutz-modal')" class="p-1.5 rounded-lg text-neutral-400 hover:bg-neutral-100 hover:text-carbon">✕</button>
+      </div>
+      <div class="text-sm text-neutral-600 space-y-3 leading-relaxed">
+        <p class="px-3.5 py-2.5 rounded-xl bg-crimson-50 border border-crimson-100 text-crimson-700 text-xs font-semibold" data-i18n="legal_demo_note">Hinweis: Dies ist ein Demo-Platzhalter für die Präsentation.</p>
+        <p data-i18n="privacy_text">Der Schutz Ihrer personenbezogenen Daten gemäß DSGVO hat für uns höchste Priorität. Daten, die Sie über unser Ankauf- oder Suchformular übermitteln, werden ausschließlich zur Bearbeitung Ihrer Anfrage verwendet.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT: I18N, COUNTERS, LIVE STATUS & INTERACTIONS ==================== -->
+  <script>
+    const translations = {
+      de: {
+        nav_inventory: "Bestand",
+        nav_segments: "Segmente",
+        nav_sell: "Ankauf",
+        nav_services: "Leistungen",
+        nav_contact: "Kontakt",
+        nav_cta: "Termin / Anrufen",
+        hero_badge: "Oberhausen • Geprüfte Gebrauchtwagen",
+        hero_title: "Geprüfte Fahrzeuge.\nKlar, fair & ohne Umwege.",
+        hero_subtitle: "Kein Verkaufsdruck, keine versteckten Mängel. Jedes Fahrzeug durchläuft unseren 100-Punkte-Meistercheck – mit stündlich synchronisiertem Live-Bestand auf mobile.de & AutoScout24.",
+        hero_cta_primary: "Live-Bestand ansehen",
+        hero_cta_secondary: "Auto verkaufen / Ankauf",
+        stat_1: "Meistercheck je Fahrzeug",
+        stat_2: "Google-Bewertung (240+)",
+        stat_3: "Ausgelieferte Fahrzeuge",
+        stat_4_unit: "Mon.",
+        stat_4: "Gebrauchtwagengarantie",
+        inv_eyebrow: "Live-Fahrzeugbestand",
+        inv_title: "Stündlich aktuell auf Deutschlands Top-Portalen.",
+        inv_desc: "Unser Bestand wechselt täglich. Alle sofort verfügbaren Fahrzeuge inklusive Detailfotos, Ausstattung und tagesaktuellen Preisen finden Sie direkt auf unseren Händlerprofilen.",
+        inv_live_badge: "Stündlich aktualisiert",
+        inv_mobile_title: "Händlerbestand auf mobile.de",
+        inv_mobile_desc: "Direkter Zugriff auf alle sofort verfügbaren Gebrauchtwagen mit hochauflösenden Galerien, lückenlosen Daten und Filteroptionen.",
+        inv_mobile_btn: "Bestand auf mobile.de öffnen",
+        inv_as24_title: "Händlerbestand auf AutoScout24",
+        inv_as24_desc: "Entdecken Sie unsere geprüften Gebrauchtwagen inklusive verifizierter Händlerbewertungen und direkter Kontaktmöglichkeit.",
+        inv_as24_btn: "Bestand auf AutoScout24 öffnen",
+        seg_eyebrow: "Fahrzeugsegmente",
+        seg_title: "Typische Klassen in unserem Bestand",
+        seg_sourcing_btn: "Wunschfahrzeug beauftragen",
+        seg_1_tag: "Effizient",
+        seg_1_title: "Kompakt & City",
+        seg_1_desc: "VW Golf, Audi A3 oder Mini – scheckheftgepflegt & ideal für den Alltag.",
+        seg_2_tag: "Business",
+        seg_2_title: "Limousinen & Kombis",
+        seg_2_desc: "BMW 3er, Audi A4 Avant & Mercedes C-Klasse – gepflegte Leasingrückläufer.",
+        seg_3_tag: "Raumwunder",
+        seg_3_title: "SUV & Familie",
+        seg_3_desc: "VW Tiguan, BMW X3 oder Škoda Kodiaq – viel Platz & geprüfte Unfallfreiheit.",
+        seg_4_tag: "Performance",
+        seg_4_title: "Sport & Premium",
+        seg_4_desc: "Ausgewählte AMG-, M- & S-Line-Modelle mit lückenloser Herstellerhistorie.",
+        seg_live_link: "Im Bestand →",
+        seg_req_link: "Anfragen",
+        sell_eyebrow: "Direktankauf & Inzahlungnahme",
+        sell_title: "Verkaufen Sie Ihr Auto fair, diskret & sofort.",
+        sell_desc: "Keine unseriösen „Letzter Preis“-Anfragen. Wir kaufen gepflegte Gebrauchtwagen aller Marken zu realistischen Marktpreisen – direkt oder als Inzahlungnahme.",
+        sell_step_1_t: "Daten in 90 Sekunden senden",
+        sell_step_1_d: "Kostenlos, unverbindlich und streng vertraulich.",
+        sell_step_2_t: "Ehrliche Bewertung in 24h",
+        sell_step_2_d: "Transparentes Ankaufangebot auf Basis aktueller Marktdaten.",
+        sell_step_3_t: "Sofort-Überweisung & Abmeldung",
+        sell_step_3_d: "Sichere Echtzeit-Auszahlung inklusive kostenloser Abmeldung.",
+        form_title: "Kostenlose Fahrzeugbewertung",
+        form_sub: "Pflichtfelder sind mit * markiert.",
+        form_model_label: "Marke & Modell *",
+        form_model_ph: "z. B. Audi A3 Sportback",
+        form_year_label: "Erstzulassung (Jahr) *",
+        form_km_label: "Kilometerstand *",
+        form_fuel_label: "Kraftstoff",
+        fuel_petrol: "Benzin",
+        fuel_diesel: "Diesel",
+        fuel_hybrid: "Hybrid",
+        fuel_electric: "Elektro",
+        form_cond_label: "Zustand",
+        cond_very_good: "Sehr gut / Gepflegt",
+        cond_good: "Gut (normale Spuren)",
+        cond_issues: "Mit Mängeln / Unfall",
+        form_contact_label: "Telefon oder E-Mail *",
+        form_contact_ph: "0176 12345678 / name@mail.de",
+        form_price_label: "Preisvorstellung (optional)",
+        form_price_ph: "z. B. 19.500 €",
+        form_error: "Bitte füllen Sie alle Pflichtfelder (*) korrekt aus.",
+        form_submit: "Kostenlose Bewertung anfordern",
+        form_success_title: "Anfrage erfolgreich gesendet!",
+        form_success_desc: "Vielen Dank. Wir prüfen Ihre Fahrzeugdaten und melden uns innerhalb von 24 Stunden mit einer kostenlosen, fairen Einschätzung.",
+        form_reset_btn: "Weiteres Fahrzeug bewerten",
+        srv_eyebrow: "Unsere Leistungen",
+        srv_title: "Alles aus einer Hand für Ihren sorgenfreien Autokauf.",
+        srv_1_title: "100-Punkte-Meistercheck",
+        srv_1_desc: "Technik, Lack, Kilometerstand und Wartungshistorie werden vor jedem Verkauf lückenlos geprüft.",
+        srv_2_title: "Bis zu 24 Mon. Garantie",
+        srv_2_desc: "Europaweite Gebrauchtwagengarantie und auf Wunsch frische HU/AU-Abnahme bei Übergabe.",
+        srv_3_title: "Finanzierung & Leasing",
+        srv_3_desc: "Maßgeschneiderte Raten über unsere Partnerbanken – auch ohne Anzahlung und mit schneller Zusage.",
+        srv_4_title: "Zulassungsservice",
+        srv_4_desc: "Kein Warten beim Amt: Wir übernehmen Zulassung, Wunschkennzeichen oder Kurzzeitkennzeichen.",
+        rev_eyebrow: "Kundenstimmen",
+        rev_title: "Vertrauen, das man erfahren kann.",
+        rev_google_label: "auf Google (240+ Bewertungen)",
+        rev_1_text: "„Absolut ehrliche Beratung ohne Zeitdruck. Das Fahrzeug stand genau wie beschrieben bereit, HU/AU wurde neu gemacht und die Zulassung lief reibungslos.“",
+        rev_1_car: "Kauf: Audi A4 Avant",
+        rev_2_text: "„Habe meinen alten Golf in Zahlung gegeben und einen gebrauchten Tiguan finanziert. Sehr fairer Preis und ein extrem freundliches Team in Oberhausen.“",
+        rev_2_car: "Inzahlungnahme & Kauf: VW Tiguan",
+        rev_3_text: "„Super schneller Ankauf! Morgens das Formular ausgefüllt, mittags ein faires Angebot erhalten und am nächsten Tag war das Geld per Echtzeit-Überweisung da.“",
+        rev_3_car: "Direktankauf: BMW 320d",
+        faq_eyebrow: "Häufige Fragen",
+        faq_title: "Wissenswertes zu Kauf & Verkauf",
+        faq_1_q: "Kann ich mein Wunschfahrzeug vor dem Kauf Probe fahren?",
+        faq_1_a: "Selbstverständlich! Vereinbaren Sie kurz telefonisch oder per WhatsApp einen Termin, damit das Fahrzeug und rote Kennzeichen für Sie bereitstehen.",
+        faq_2_q: "Ist eine Finanzierung auch ohne Anzahlung möglich?",
+        faq_2_a: "Ja, über unsere Partnerbanken bieten wir flexible Laufzeiten von 12 bis 84 Monaten – auf Wunsch komplett ohne Anzahlung und mit schneller Zusage vor Ort.",
+        faq_3_q: "Nehmen Sie mein aktuelles Fahrzeug in Zahlung?",
+        faq_3_a: "Ja, wir nehmen Gebrauchtwagen aller Marken zu fairen Marktpreisen in Zahlung und verrechnen den Wert direkt – inklusive kostenloser Abmeldung.",
+        faq_4_q: "Wie läuft es mit Garantie und HU / AU?",
+        faq_4_a: "Jedes Fahrzeug wird mit gesetzlicher Gewährleistung übergeben. Optional bieten wir 12 oder 24 Monate europaweite Garantie sowie frische HU/AU bei Übergabe.",
+        loc_eyebrow: "Standort & Kontakt",
+        loc_title: "Besuchen Sie uns in Oberhausen.",
+        loc_desc: "Für eine ausführliche Beratung oder Probefahrt empfehlen wir eine kurze Terminvereinbarung per Telefon oder WhatsApp.",
+        loc_hours_title: "Öffnungszeiten",
+        loc_mon_fri: "Mo – Fr",
+        loc_sat: "Samstag",
+        loc_sun: "Sonntag",
+        loc_closed: "Geschlossen",
+        loc_direct_title: "Direktkontakt",
+        loc_parking: "Kostenlose Kundenparkplätze direkt vor dem Showroom • Nähe A40 & A42.",
+        loc_maps_btn: "Route in Google Maps",
+        loc_appt_btn: "Wunschfahrzeug",
+        status_open: "Jetzt geöffnet",
+        status_closed: "Derzeit geschlossen",
+        footer_tagline: "Geprüfte Gebrauchtwagen & fairer Ankauf in Oberhausen.",
+        footer_imprint: "Impressum",
+        footer_privacy: "Datenschutz",
+        footer_rights: "Alle Rechte vorbehalten.",
+        footer_note: "Minimalistische Gebrauchtwagen-Demo ohne Kleinanzeigen-Preise.",
+        wa_tooltip: "Direkt per WhatsApp schreiben",
+        portal_modal_desc: "In der Live-Version Ihrer Website führt dieser Button direkt auf Ihr verifiziertes Händlerprofil mit allen stündlich synchronisierten Fahrzeugen.",
+        portal_modal_go: "Portal öffnen",
+        modal_close: "Schließen",
+        src_title: "Wunschfahrzeug-Service",
+        src_desc: "Ihr Traumwagen ist aktuell nicht im Bestand? Nennen Sie uns Ihre Kriterien – wir beschaffen ihn über unser Händlernetzwerk.",
+        src_model: "Marke & Modell *",
+        src_model_ph: "z. B. BMW 320d Touring, Automatik",
+        src_budget: "Budgetrahmen",
+        src_budget_ph: "z. B. bis 28.000 €",
+        src_km: "Max. Kilometerstand",
+        src_km_ph: "z. B. max. 80.000 km",
+        src_contact: "Telefon oder E-Mail *",
+        src_submit: "Suchauftrag unverbindlich senden",
+        src_success_t: "Suchauftrag eingegangen!",
+        src_success_d: "Wir prüfen unser Netzwerk und melden uns schnellstmöglich bei Ihnen.",
+        legal_demo_note: "Hinweis: Dies ist ein Demo-Platzhalter für die Präsentation.",
+        privacy_text: "Der Schutz Ihrer personenbezogenen Daten gemäß DSGVO hat für uns höchste Priorität. Daten, die Sie über unser Ankauf- oder Suchformular übermitteln, werden ausschließlich zur Bearbeitung Ihrer Anfrage verwendet."
+      },
+      en: {
+        nav_inventory: "Inventory",
+        nav_segments: "Segments",
+        nav_sell: "Sell Your Car",
+        nav_services: "Services",
+        nav_contact: "Contact",
+        nav_cta: "Book / Call",
+        hero_badge: "Oberhausen • Certified Used Cars",
+        hero_title: "Certified Vehicles.\nClear, fair & direct.",
+        hero_subtitle: "No sales pressure, no hidden defects. Every vehicle passes our 100-point master inspection – with hourly synchronized live inventory on mobile.de & AutoScout24.",
+        hero_cta_primary: "View Live Inventory",
+        hero_cta_secondary: "Sell / Trade-In Car",
+        stat_1: "Master check per car",
+        stat_2: "Google Rating (240+)",
+        stat_3: "Vehicles delivered",
+        stat_4_unit: "Mo.",
+        stat_4: "Used car warranty",
+        inv_eyebrow: "Live Vehicle Inventory",
+        inv_title: "Updated hourly on Germany's leading portals.",
+        inv_desc: "Our inventory changes daily. Find all immediately available vehicles including detailed galleries, specs, and live pricing directly on our dealer profiles.",
+        inv_live_badge: "Updated hourly",
+        inv_mobile_title: "Dealer Inventory on mobile.de",
+        inv_mobile_desc: "Direct access to all currently available used cars with high-resolution galleries, verified data, and instant filters.",
+        inv_mobile_btn: "Open mobile.de Inventory",
+        inv_as24_title: "Dealer Inventory on AutoScout24",
+        inv_as24_desc: "Discover our certified pre-owned cars including verified dealer reviews and direct inquiry options.",
+        inv_as24_btn: "Open AutoScout24 Inventory",
+        seg_eyebrow: "Vehicle Segments",
+        seg_title: "Typical Classes in Our Stock",
+        seg_sourcing_btn: "Request Custom Vehicle",
+        seg_1_tag: "Efficient",
+        seg_1_title: "Compact & City",
+        seg_1_desc: "VW Golf, Audi A3, or Mini – full service history & ideal for daily driving.",
+        seg_2_tag: "Business",
+        seg_2_title: "Sedans & Wagons",
+        seg_2_desc: "BMW 3 Series, Audi A4 Avant & Mercedes C-Class – well-kept lease returns.",
+        seg_3_tag: "Spacious",
+        seg_3_title: "SUV & Family",
+        seg_3_desc: "VW Tiguan, BMW X3, or Škoda Kodiaq – generous space & verified accident-free.",
+        seg_4_tag: "Performance",
+        seg_4_title: "Sport & Premium",
+        seg_4_desc: "Selected AMG, M & S-Line models with complete manufacturer history.",
+        seg_live_link: "In Stock →",
+        seg_req_link: "Inquire",
+        sell_eyebrow: "Direct Purchase & Trade-In",
+        sell_title: "Sell your car fairly, discreetly & fast.",
+        sell_desc: "Skip lowball offers. We buy well-maintained used cars of all brands at realistic market prices – directly or as a trade-in.",
+        sell_step_1_t: "Submit details in 90 seconds",
+        sell_step_1_d: "Free, non-binding, and strictly confidential.",
+        sell_step_2_t: "Honest valuation in 24h",
+        sell_step_2_d: "Transparent purchase offer based on current market data.",
+        sell_step_3_t: "Instant transfer & deregistration",
+        sell_step_3_d: "Secure instant payout including free deregistration.",
+        form_title: "Free Vehicle Valuation",
+        form_sub: "Required fields are marked with *.",
+        form_model_label: "Make & Model *",
+        form_model_ph: "e.g. Audi A3 Sportback",
+        form_year_label: "First Registration (Year) *",
+        form_km_label: "Mileage (km) *",
+        form_fuel_label: "Fuel Type",
+        fuel_petrol: "Petrol",
+        fuel_diesel: "Diesel",
+        fuel_hybrid: "Hybrid",
+        fuel_electric: "Electric",
+        form_cond_label: "Condition",
+        cond_very_good: "Very good / Well-kept",
+        cond_good: "Good (normal wear)",
+        cond_issues: "With defects / Accident",
+        form_contact_label: "Phone or Email *",
+        form_contact_ph: "+49 176 12345678 / name@mail.com",
+        form_price_label: "Asking Price (optional)",
+        form_price_ph: "e.g. €19,500",
+        form_error: "Please fill in all required fields (*) correctly.",
+        form_submit: "Request Free Valuation",
+        form_success_title: "Request Sent Successfully!",
+        form_success_desc: "Thank you. We are reviewing your vehicle details and will get back to you within 24 hours with a free, fair valuation.",
+        form_reset_btn: "Evaluate another vehicle",
+        srv_eyebrow: "Our Services",
+        srv_title: "Everything from one source for a worry-free purchase.",
+        srv_1_title: "100-Point Master Check",
+        srv_1_desc: "Mechanics, paint, mileage, and service history are thoroughly inspected before every sale.",
+        srv_2_title: "Up to 24 Mo. Warranty",
+        srv_2_desc: "Europe-wide used car warranty and fresh HU/AU safety inspection upon handover.",
+        srv_3_title: "Financing & Leasing",
+        srv_3_desc: "Tailored monthly rates via our partner banks – zero down payment options & fast approval.",
+        srv_4_title: "Registration Service",
+        srv_4_desc: "Skip the queues: we handle full registration, custom plates, or short-term transit plates.",
+        rev_eyebrow: "Customer Reviews",
+        rev_title: "Trust you can experience.",
+        rev_google_label: "on Google (240+ Reviews)",
+        rev_1_text: "“Completely honest advice without time pressure. The car was ready exactly as described, TÜV was renewed, and registration went smoothly.”",
+        rev_1_car: "Purchased: Audi A4 Avant",
+        rev_2_text: "“Traded in my old Golf and financed a used Tiguan. Very fair price and an extremely friendly team in Oberhausen.”",
+        rev_2_car: "Trade-In & Purchase: VW Tiguan",
+        rev_3_text: "“Super fast purchase! Filled out the form in the morning, received a fair offer by noon, and the instant transfer arrived the next day.”",
+        rev_3_car: "Direct Sale: BMW 320d",
+        faq_eyebrow: "FAQ",
+        faq_title: "Good to know",
+        faq_1_q: "Can I test drive a vehicle before buying?",
+        faq_1_a: "Of course! Simply call or message us on WhatsApp to book a slot so the vehicle and dealer plates are ready for you.",
+        faq_2_q: "Is financing available without a down payment?",
+        faq_2_a: "Yes, through our partner banks we offer flexible terms from 12 to 84 months – zero down payment options and fast on-site approval.",
+        faq_3_q: "Do you accept trade-ins?",
+        faq_3_a: "Yes, we accept used cars of all brands at fair market prices and deduct the value directly – including free deregistration.",
+        faq_4_q: "How do warranty and TÜV / HU work?",
+        faq_4_a: "Every car comes with statutory warranty. Optionally, we offer 12 or 24 months Europe-wide warranty and fresh HU/AU upon handover.",
+        loc_eyebrow: "Location & Contact",
+        loc_title: "Visit us in Oberhausen.",
+        loc_desc: "For a detailed consultation or test drive, we recommend a quick appointment by phone or WhatsApp.",
+        loc_hours_title: "Opening Hours",
+        loc_mon_fri: "Mon – Fri",
+        loc_sat: "Saturday",
+        loc_sun: "Sunday",
+        loc_closed: "Closed",
+        loc_direct_title: "Direct Contact",
+        loc_parking: "Free customer parking right in front of the showroom • Close to A40 & A42.",
+        loc_maps_btn: "Open in Google Maps",
+        loc_appt_btn: "Custom Vehicle",
+        status_open: "Open now",
+        status_closed: "Currently closed",
+        footer_tagline: "Certified used cars & fair vehicle purchasing in Oberhausen.",
+        footer_imprint: "Imprint",
+        footer_privacy: "Privacy Policy",
+        footer_rights: "All rights reserved.",
+        footer_note: "Minimalist used car demo without static classifieds pricing.",
+        wa_tooltip: "Message us on WhatsApp",
+        portal_modal_desc: "In the live version of your website, this button links directly to your verified dealer profile with all hourly synchronized vehicles.",
+        portal_modal_go: "Open Portal",
+        modal_close: "Close",
+        src_title: "Custom Vehicle Service",
+        src_desc: "Can't find your dream car in stock right now? Share your criteria – we'll source it through our dealer network.",
+        src_model: "Make & Model *",
+        src_model_ph: "e.g. BMW 320d Touring, Automatic",
+        src_budget: "Budget Range",
+        src_budget_ph: "e.g. up to €28,000",
+        src_km: "Max. Mileage",
+        src_km_ph: "e.g. max. 80,000 km",
+        src_contact: "Phone or Email *",
+        src_submit: "Send Non-Binding Request",
+        src_success_t: "Request Received!",
+        src_success_d: "We are checking our dealer network and will get back to you as soon as possible.",
+        legal_demo_note: "Note: This is a demo placeholder for presentation purposes.",
+        privacy_text: "Protecting your personal data under GDPR is our top priority. Information submitted via our valuation or vehicle request forms is used exclusively to process your inquiry."
+      }
+    };
+
+    let currentLang = 'de';
+
+    function updateOpenStatus() {
+      const now = new Date();
+      const day = now.getDay(); // 0=Sun, 1-5=Mon-Fri, 6=Sat
+      const mins = now.getHours() * 60 + now.getMinutes();
+      let isOpen = false;
+      if (day >= 1 && day <= 5 && mins >= 540 && mins < 1080) isOpen = true; // 09:00 - 18:00
+      if (day === 6 && mins >= 570 && mins < 840) isOpen = true; // 09:30 - 14:00
+
+      const badge = document.getElementById('live-open-badge');
+      const dot = document.getElementById('live-open-dot');
+      const text = document.getElementById('live-open-text');
+      if (!badge || !dot || !text) return;
+
+      if (isOpen) {
+        badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200";
+        dot.className = "w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse";
+        text.textContent = translations[currentLang].status_open;
+      } else {
+        badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-crimson-50 text-crimson-700 border border-crimson-100";
+        dot.className = "w-1.5 h-1.5 rounded-full bg-crimson-600";
+        text.textContent = translations[currentLang].status_closed;
+      }
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang][key]) {
+          if (key === 'hero_title') {
+            el.innerHTML = translations[lang][key].replace('\n', '<br/>');
+          } else {
+            el.textContent = translations[lang][key];
+          }
+        }
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (translations[lang][key]) {
+          el.setAttribute('placeholder', translations[lang][key]);
+        }
+      });
+
+      [['lang-btn-de', 'lang-btn-en'], ['lang-btn-de-mob', 'lang-btn-en-mob']].forEach(([deId, enId]) => {
+        const deBtn = document.getElementById(deId);
+        const enBtn = document.getElementById(enId);
+        if (!deBtn || !enBtn) return;
+        if (lang === 'de') {
+          deBtn.classList.add('bg-white', 'text-carbon');
+          deBtn.classList.remove('text-neutral-400', 'text-neutral-300');
+          enBtn.classList.remove('bg-white', 'text-carbon');
+          enBtn.classList.add('text-neutral-400');
+        } else {
+          enBtn.classList.add('bg-white', 'text-carbon');
+          enBtn.classList.remove('text-neutral-400', 'text-neutral-300');
+          deBtn.classList.remove('bg-white', 'text-carbon');
+          deBtn.classList.add('text-neutral-400');
+        }
+      });
+
+      updateOpenStatus();
+    }
+
+    // Mobile Menu
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileDrawer.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden', !isHidden);
+      iconClose.classList.toggle('hidden', isHidden);
+    });
+
+    function closeMobileMenu() {
+      mobileDrawer.classList.add('hidden');
+      iconOpen.classList.remove('hidden');
+      iconClose.classList.add('hidden');
+    }
+
+    // Modals
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    }
+    function closeModalOnBackdrop(event, id) {
+      if (event.target.id === id) closeModal(id);
+    }
+    function openPortalModal(portalName) {
+      document.getElementById('portal-modal-badge').textContent = portalName;
+      document.getElementById('portal-modal-title').textContent = currentLang === 'de'
+        ? `Weiterleitung zu ${portalName}`
+        : `Redirecting to ${portalName}`;
+      document.getElementById('portal-modal-link').href = portalName === 'mobile.de' ? 'https://www.mobile.de' : 'https://www.autoscout24.de';
+      openModal('portal-modal');
+    }
+
+    // Ankauf Form
+    const ankaufForm = document.getElementById('ankauf-form');
+    const ankaufError = document.getElementById('ankauf-error');
+    const ankaufSuccess = document.getElementById('ankauf-success');
+
+    ankaufForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const model = document.getElementById('f-model').value.trim();
+      const year = document.getElementById('f-year').value.trim();
+      const km = document.getElementById('f-km').value.trim();
+      const contact = document.getElementById('f-contact').value.trim();
+      if (!model || !year || !km || !contact) {
+        ankaufError.classList.remove('hidden');
+        return;
+      }
+      ankaufError.classList.add('hidden');
+      ankaufForm.classList.add('hidden');
+      ankaufSuccess.classList.remove('hidden');
+    });
+
+    function resetAnkaufForm() {
+      ankaufForm.reset();
+      ankaufSuccess.classList.add('hidden');
+      ankaufForm.classList.remove('hidden');
+    }
+
+    // Sourcing Form
+    const sourcingForm = document.getElementById('sourcing-form');
+    const sourcingSuccess = document.getElementById('sourcing-success');
+    sourcingForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!document.getElementById('src-model-input').value.trim() || !document.getElementById('src-contact-input').value.trim()) return;
+      sourcingForm.classList.add('hidden');
+      sourcingSuccess.classList.remove('hidden');
+    });
+
+    // FAQ Accordion
+    document.querySelectorAll('.accordion-trigger').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.accordion-item');
+        const wasOpen = item.classList.contains('open');
+        document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('open'));
+        if (!wasOpen) item.classList.add('open');
+      });
+    });
+
+    // Scroll Reveal & Animated Counters
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = parseFloat(el.getAttribute('data-target'));
+        const decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+        const duration = 1200;
+        const startTime = performance.now();
+
+        function tick(now) {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const val = target * eased;
+          el.textContent = decimals > 0
+            ? val.toFixed(decimals).replace('.', currentLang === 'de' ? ',' : '.')
+            : Math.floor(val).toLocaleString(currentLang === 'de' ? 'de-DE' : 'en-US');
+          if (progress < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+        counterObserver.unobserve(el);
+      });
+    }, { threshold: 0.4 });
+    document.querySelectorAll('.counter').forEach(el => counterObserver.observe(el));
+
+    // Escape Key for Modals
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-backdrop.active').forEach(m => {
+          m.classList.remove('active');
+          document.body.style.overflow = '';
+        });
+      }
+    });
+
+    // Init Live Status
+    updateOpenStatus();
+  </script>
+</body>
+</html>
