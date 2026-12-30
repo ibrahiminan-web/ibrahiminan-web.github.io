@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Praxis am Centro | Zahnmedizin &amp; Ästhetik in Oberhausen</title>
+  <meta name="description" content="Moderne Zahnmedizin, Ästhetik, Implantologie &amp; schmerzarme Behandlung in Oberhausen. Digitaler 3D-Scan, sanfte Prophylaxe &amp; Online-Terminvereinbarung." />
+
+  <!-- Google Fonts: Fraunces (Editorial Serif) & Inter (Clean Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Fraunces', 'Georgia', 'serif'],
+          },
+          colors: {
+            alabaster: '#F8F7F4',
+            ivory: '#FDFCF9',
+            petrol: {
+              950: '#0B191F',
+              900: '#10242C',
+              800: '#17343F',
+              700: '#214A58',
+              600: '#2C6273',
+            },
+            sage: {
+              50: '#EFF7F5',
+              100: '#D8ECE8',
+              200: '#B2DAD2',
+              400: '#5BB5A6',
+              600: '#2A7A6E',
+              700: '#216158',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --mouse-rx: 0deg;
+      --mouse-ry: 0deg;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #F8F7F4;
+      color: #10242C;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-serif {
+      font-family: 'Fraunces', Georgia, serif;
+    }
+
+    /* ==================== READING PROGRESS BAR ==================== */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #2A7A6E, #5BB5A6, #99F6E4);
+      z-index: 60;
+      transition: width 0.08s linear;
+    }
+
+    /* ==================== REALISTIC 3D-LAYERED TOOTH STAGE ==================== */
+    .tooth-stage {
+      perspective: 1100px;
+      transform-style: preserve-3d;
+    }
+
+    .tooth-float-container {
+      transform-style: preserve-3d;
+      animation: toothLevitate 5.8s ease-in-out infinite;
+    }
+
+    .tooth-pendulum {
+      position: relative;
+      width: 280px;
+      height: 330px;
+      transform-style: preserve-3d;
+      animation: toothPendulum 7.5s ease-in-out infinite;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (min-width: 640px) {
+      .tooth-pendulum {
+        width: 330px;
+        height: 390px;
+      }
+    }
+
+    .tooth-mouse-tilt {
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transform: rotateX(var(--mouse-rx)) rotateY(var(--mouse-ry));
+      transition: transform 0.22s ease-out;
+    }
+
+    /* Layered 3D depth planes for genuine parallax when rotating */
+    .tooth-layer-back {
+      position: absolute;
+      inset: 0;
+      transform: translateZ(-22px) scale(0.99);
+      filter: drop-shadow(0 24px 32px rgba(4, 12, 16, 0.55));
+    }
+
+    .tooth-layer-mid {
+      position: absolute;
+      inset: 0;
+      transform: translateZ(0px);
+      filter: drop-shadow(0 10px 22px rgba(7, 20, 26, 0.38));
+    }
+
+    .tooth-layer-front {
+      position: absolute;
+      inset: 0;
+      transform: translateZ(16px);
+      pointer-events: none;
+    }
+
+    .tooth-floor-shadow {
+      width: 180px;
+      height: 28px;
+      border-radius: 9999px;
+      background: radial-gradient(ellipse at center, rgba(4, 12, 16, 0.65) 0%, rgba(4, 12, 16, 0.22) 52%, transparent 76%);
+      animation: shadowPulse 5.8s ease-in-out infinite;
+    }
+
+    @keyframes toothLevitate {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-14px); }
+    }
+
+    @keyframes toothPendulum {
+      0%, 100% { transform: rotateY(-19deg) rotateX(6deg) rotateZ(-1.5deg); }
+      50% { transform: rotateY(19deg) rotateX(-4deg) rotateZ(1.5deg); }
+    }
+
+    @keyframes shadowPulse {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(0.84); opacity: 0.48; }
+    }
+
+    /* Gliding enamel sheen animation */
+    .enamel-sheen {
+      animation: sheenSweep 6.5s ease-in-out infinite;
+    }
+
+    @keyframes sheenSweep {
+      0%, 100% { transform: translateX(-34px) opacity(0.35); opacity: 0.25; }
+      50% { transform: translateX(38px); opacity: 0.72; }
+    }
+
+    /* Floating ambient light motes in studio stage */
+    .mote {
+      position: absolute;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(153, 246, 228, 0.85) 0%, rgba(153, 246, 228, 0) 70%);
+      pointer-events: none;
+      animation: moteDrift var(--dur, 8s) ease-in-out infinite alternate;
+    }
+
+    @keyframes moteDrift {
+      0% { transform: translate(0, 0) scale(0.85); opacity: 0.25; }
+      100% { transform: translate(var(--dx, 14px), var(--dy, -22px)) scale(1.2); opacity: 0.75; }
+    }
+
+    /* ==================== SCROLL REVEALS & INTERACTIONS ==================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .stagger-1 { transition-delay: 80ms; }
+    .stagger-2 { transition-delay: 160ms; }
+    .stagger-3 { transition-delay: 240ms; }
+
+    /* Quiet Marquee */
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 34s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Modal Animations */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .modal-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-panel {
+      transform: scale(0.96) translateY(12px);
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .modal-backdrop.active .modal-panel {
+      transform: scale(1) translateY(0);
+    }
+
+    /* Card lift */
+    .card-hover {
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 44px -18px rgba(16, 36, 44, 0.14);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tooth-float-container, .tooth-pendulum, .tooth-floor-shadow, .enamel-sheen, .mote, .marquee-track {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-alabaster text-petrol-900 overflow-x-hidden selection:bg-sage-600 selection:text-white">
+
+  <!-- Reading Progress Bar -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ==================== STICKY NAVIGATION ==================== -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-petrol-950/85 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand -->
+        <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 rounded-2xl bg-petrol-800 border border-white/15 flex items-center justify-center group-hover:border-sage-400 transition-colors">
+            <!-- Minimalist Molar Emblem -->
+            <svg class="w-5 h-5 text-sage-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 3.5c-2.2 0-3.8 1.9-3.5 4.4.3 2.4 1.3 4.3 1.7 6.8.4 2.4 1 5.3 2.4 5.3 1.2 0 1.6-2.3 2.2-4 .4-1.2 1.2-1.8 2.2-1.8s1.8.6 2.2 1.8c.6 1.7 1 4 2.2 4 1.4 0 2-2.9 2.4-5.3.4-2.5 1.4-4.4 1.7-6.8.3-2.5-1.3-4.4-3.5-4.4-1.7 0-2.9.9-5 .9s-3.3-.9-5-.9z"/>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="font-serif text-lg font-semibold tracking-tight text-white block">Praxis am Centro</span>
+            <span data-i18n="brand_sub" class="text-[10px] font-medium uppercase tracking-[0.2em] text-sage-200/80 block">Zahnmedizin &amp; Ästhetik</span>
+          </div>
+        </a>
+
+        <!-- Desktop Links -->
+        <nav class="hidden lg:flex items-center gap-8">
+          <a href="#behandlungen" data-i18n="nav_treatments" class="text-sm font-medium text-white/75 hover:text-white transition-colors">Leistungen</a>
+          <a href="#ablauf" data-i18n="nav_journey" class="text-sm font-medium text-white/75 hover:text-white transition-colors">Behandlungsablauf</a>
+          <a href="#team" data-i18n="nav_team" class="text-sm font-medium text-white/75 hover:text-white transition-colors">Ärzteteam</a>
+          <a href="#bewertungen" data-i18n="nav_reviews" class="text-sm font-medium text-white/75 hover:text-white transition-colors">Erfahrungen</a>
+          <a href="#kontakt" data-i18n="nav_contact" class="text-sm font-medium text-white/75 hover:text-white transition-colors">Kontakt</a>
+        </nav>
+
+        <!-- Right Controls -->
+        <div class="hidden lg:flex items-center gap-4">
+          <div class="inline-flex items-center p-1 rounded-full bg-white/10 border border-white/10" role="group" aria-label="Language">
+            <button type="button" onclick="setLanguage('de')" id="lang-de" class="px-3 py-1 text-xs font-semibold rounded-full transition bg-white text-petrol-950">DE</button>
+            <button type="button" onclick="setLanguage('en')" id="lang-en" class="px-3 py-1 text-xs font-semibold rounded-full transition text-white/70 hover:text-white">EN</button>
+          </div>
+          <button type="button" onclick="openBookingModal()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-sage-400 hover:bg-sage-200 text-petrol-950 text-sm font-semibold transition-all shadow-lg shadow-petrol-950/30">
+            <span data-i18n="nav_cta">Termin buchen</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <!-- Mobile Controls -->
+        <div class="flex lg:hidden items-center gap-2.5">
+          <div class="inline-flex items-center p-0.5 rounded-full bg-white/10 border border-white/10">
+            <button type="button" onclick="setLanguage('de')" id="lang-de-mob" class="px-2.5 py-1 text-xs font-semibold rounded-full bg-white text-petrol-950">DE</button>
+            <button type="button" onclick="setLanguage('en')" id="lang-en-mob" class="px-2.5 py-1 text-xs font-semibold rounded-full text-white/70">EN</button>
+          </div>
+          <button type="button" id="mobile-menu-btn" aria-label="Menü" class="p-2.5 rounded-xl bg-white/10 text-white hover:bg-white/15">
+            <svg id="icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            <svg id="icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" class="hidden lg:hidden bg-petrol-900 border-t border-white/10">
+      <div class="px-4 py-5 space-y-1.5">
+        <a href="#behandlungen" onclick="closeMobileMenu()" data-i18n="nav_treatments" class="block px-4 py-3 rounded-xl text-white/85 hover:bg-white/5 font-medium">Leistungen</a>
+        <a href="#ablauf" onclick="closeMobileMenu()" data-i18n="nav_journey" class="block px-4 py-3 rounded-xl text-white/85 hover:bg-white/5 font-medium">Behandlungsablauf</a>
+        <a href="#team" onclick="closeMobileMenu()" data-i18n="nav_team" class="block px-4 py-3 rounded-xl text-white/85 hover:bg-white/5 font-medium">Ärzteteam</a>
+        <a href="#bewertungen" onclick="closeMobileMenu()" data-i18n="nav_reviews" class="block px-4 py-3 rounded-xl text-white/85 hover:bg-white/5 font-medium">Erfahrungen</a>
+        <a href="#kontakt" onclick="closeMobileMenu()" data-i18n="nav_contact" class="block px-4 py-3 rounded-xl text-white/85 hover:bg-white/5 font-medium">Kontakt</a>
+        <div class="pt-3 border-t border-white/10">
+          <button type="button" onclick="closeMobileMenu(); openBookingModal();" class="w-full py-3.5 rounded-xl bg-sage-400 text-petrol-950 font-semibold text-sm" data-i18n="nav_cta">Termin buchen</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO MIT REALISTISCHEM 3D-BACKENZAHN ==================== -->
+  <section id="top" class="relative min-h-[92vh] pt-28 pb-16 lg:pt-32 lg:pb-24 flex items-center bg-gradient-to-br from-petrol-950 via-petrol-900 to-petrol-800 text-white overflow-hidden">
+    <!-- Soft Ambient Architectural Glows -->
+    <div class="absolute -top-24 -left-24 w-[460px] h-[460px] rounded-full bg-sage-400/10 blur-[130px] pointer-events-none"></div>
+    <div class="absolute bottom-0 right-0 w-[560px] h-[560px] rounded-full bg-sage-400/12 blur-[140px] pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+        <!-- Left Editorial Copy -->
+        <div class="lg:col-span-6 space-y-7 z-10">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/8 border border-white/15 backdrop-blur-md">
+            <span class="w-2 h-2 rounded-full bg-sage-400 animate-pulse"></span>
+            <span data-i18n="hero_badge" class="text-xs sm:text-sm font-medium text-sage-100">Oberhausen • Alle Kassen &amp; Privatpatienten</span>
+          </div>
+
+          <h1 data-i18n="hero_title" class="font-serif text-4xl sm:text-5xl lg:text-[60px] font-medium tracking-tight leading-[1.07] text-white">
+            Präzise Zahnmedizin.<br/>
+            <span class="italic text-sage-200 font-normal">Ruhig, sanft &amp; ästhetisch.</span>
+          </h1>
+
+          <p data-i18n="hero_sub" class="text-base sm:text-lg text-white/70 leading-relaxed max-w-xl">
+            Wir verbinden digitale 3D-Diagnostik mit einfühlsamer Behandlung ohne Zeitdruck – für natürlich schöne Zähne, die ein Leben lang gesund bleiben.
+          </p>
+
+          <!-- CTAs -->
+          <div class="flex flex-col sm:flex-row gap-4 pt-1">
+            <button type="button" onclick="openBookingModal()" class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-sage-400 hover:bg-sage-200 text-petrol-950 font-semibold text-sm sm:text-base transition-all shadow-xl shadow-petrol-950/40">
+              <span data-i18n="hero_cta_1">Online-Termin vereinbaren</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+            <a href="#behandlungen" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-white/8 hover:bg-white/14 border border-white/15 text-white font-medium text-sm sm:text-base transition-all">
+              <span data-i18n="hero_cta_2">Leistungen entdecken</span>
+            </a>
+          </div>
+
+          <!-- Subtle Trust Row -->
+          <div class="pt-5 border-t border-white/10 flex flex-wrap items-center gap-x-8 gap-y-3 text-xs sm:text-sm text-white/70">
+            <div class="flex items-center gap-2">
+              <span class="text-amber-300">★★★★★</span>
+              <span data-i18n="hero_trust_1"><strong class="text-white">4,9</strong> auf Google (310+)</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-sage-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              <span data-i18n="hero_trust_2">Spezialisiert auf Angstpatienten</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Dedicated 3D Studio Stage: Photorealistic 4-Cusp / 4-Root Molar -->
+        <div class="lg:col-span-6 flex flex-col items-center justify-center relative">
+          <div id="tooth-stage" class="tooth-stage relative w-full max-w-[520px] aspect-[4/4.2] rounded-[2.25rem] bg-gradient-to-b from-petrol-800/80 via-petrol-900/90 to-petrol-950/95 border border-white/12 shadow-2xl flex flex-col items-center justify-center overflow-hidden p-6">
+
+            <!-- Studio Softbox Spotlight Background -->
+            <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at 50% 42%, rgba(91, 181, 166, 0.22) 0%, rgba(23, 52, 63, 0.25) 45%, rgba(11, 25, 31, 0.65) 100%);"></div>
+
+            <!-- Subtle Ambient Floating Motes -->
+            <span class="mote w-2 h-2 top-[18%] left-[18%]" style="--dur: 7s; --dx: 16px; --dy: -20px;"></span>
+            <span class="mote w-1.5 h-1.5 top-[26%] right-[16%]" style="--dur: 9s; --dx: -18px; --dy: -16px;"></span>
+            <span class="mote w-2.5 h-2.5 bottom-[28%] left-[14%]" style="--dur: 8.5s; --dx: 12px; --dy: -26px;"></span>
+            <span class="mote w-1.5 h-1.5 bottom-[22%] right-[22%]" style="--dur: 6.5s; --dx: -14px; --dy: -18px;"></span>
+
+            <!-- Floating 3D-Layered Realistic Molar (4 Cusps Top + 4 Roots Bottom) -->
+            <div class="tooth-float-container relative z-10 flex flex-col items-center justify-center">
+              <div class="tooth-pendulum">
+                <div class="tooth-mouse-tilt">
+
+                  <!-- LAYER 1 (BACK DEPTH): 2 Rear Roots + Rear Crown Rim -->
+                  <svg class="tooth-layer-back w-full h-full" viewBox="0 0 360 420" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs>
+                      <!-- Warm shadowed dentin for rear roots -->
+                      <linearGradient id="rearRootGradL" x1="125" y1="220" x2="150" y2="372" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#CFC2AA" />
+                        <stop offset="55%" stop-color="#B1A186" />
+                        <stop offset="100%" stop-color="#8B7B62" />
+                      </linearGradient>
+                      <linearGradient id="rearRootGradR" x1="235" y1="220" x2="210" y2="372" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#C9BC9F" />
+                        <stop offset="55%" stop-color="#A8987D" />
+                        <stop offset="100%" stop-color="#82735B" />
+                      </linearGradient>
+                      <linearGradient id="rearCuspGrad" x1="180" y1="42" x2="180" y2="145" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#EDE8DD" />
+                        <stop offset="100%" stop-color="#CFC5B2" />
+                      </linearGradient>
+                    </defs>
+
+                    <!-- Rear 2 Upper Cusps (creating true 4-cusp occlusal silhouette) -->
+                    <path d="M108 106 C112 62, 146 46, 174 62 C180 65, 186 65, 192 61 C218 45, 250 62, 254 106 Z" fill="url(#rearCuspGrad)" />
+
+                    <!-- Rear Root #2 (Inner-Left Back Root) -->
+                    <path d="M126 226 C126 270, 132 322, 145 356 C150 368, 160 369, 164 356 C170 335, 172 288, 176 250 Z" fill="url(#rearRootGradL)" />
+
+                    <!-- Rear Root #3 (Inner-Right Back Root) -->
+                    <path d="M234 226 C234 270, 228 322, 215 356 C210 368, 200 369, 196 356 C190 335, 188 288, 184 250 Z" fill="url(#rearRootGradR)" />
+                  </svg>
+
+                  <!-- LAYER 2 (MAIN BODY): Sculpted 4-Cusp Crown + 2 Primary Foreground Roots (Total = 4 Roots / "4 Zacken") -->
+                  <svg class="tooth-layer-mid w-full h-full" viewBox="0 0 360 420" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Realistischer 3D-Backenzahn">
+                    <defs>
+                      <!-- Photorealistic porcelain enamel gradient -->
+                      <radialGradient id="enamelMain" cx="38%" cy="28%" r="72%" fx="34%" fy="24%">
+                        <stop offset="0%" stop-color="#FFFFFF" />
+                        <stop offset="32%" stop-color="#FAF7F0" />
+                        <stop offset="68%" stop-color="#EAE3D4" />
+                        <stop offset="92%" stop-color="#D4C9B4" />
+                        <stop offset="100%" stop-color="#C1B49C" />
+                      </radialGradient>
+
+                      <!-- Warm natural dentin transition on roots -->
+                      <linearGradient id="frontRootL" x1="88" y1="205" x2="128" y2="385" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#ECE4D5" />
+                        <stop offset="28%" stop-color="#DFD3BE" />
+                        <stop offset="72%" stop-color="#C9B99D" />
+                        <stop offset="100%" stop-color="#AD9C7F" />
+                      </linearGradient>
+
+                      <linearGradient id="frontRootR" x1="272" y1="205" x2="232" y2="385" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#E6DDD0" />
+                        <stop offset="28%" stop-color="#D5C8B1" />
+                        <stop offset="72%" stop-color="#BBA98C" />
+                        <stop offset="100%" stop-color="#9B896D" />
+                      </linearGradient>
+
+                      <!-- Occlusal fossa / cross-fissure subtle shadow -->
+                      <radialGradient id="fissureShade" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#B9AA8E" stop-opacity="0.58" />
+                        <stop offset="60%" stop-color="#CBBFA8" stop-opacity="0.22" />
+                        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+                      </radialGradient>
+
+                      <!-- Cervical constriction (Zahnhals) shadow -->
+                      <linearGradient id="cervicalShade" x1="180" y1="196" x2="180" y2="246" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#C4B59B" stop-opacity="0" />
+                        <stop offset="48%" stop-color="#B2A184" stop-opacity="0.34" />
+                        <stop offset="100%" stop-color="#B2A184" stop-opacity="0" />
+                      </linearGradient>
+
+                      <!-- Soft aqua clinic rim light on outer contour -->
+                      <linearGradient id="rimStroke" x1="64" y1="70" x2="296" y2="375" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92" />
+                        <stop offset="45%" stop-color="#A7F3D0" stop-opacity="0.45" />
+                        <stop offset="100%" stop-color="#5BB5A6" stop-opacity="0.55" />
+                      </linearGradient>
+
+                      <!-- Soft inner shadow under furcation -->
+                      <linearGradient id="furcationShade" x1="180" y1="242" x2="180" y2="295" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#8C7B60" stop-opacity="0.52" />
+                        <stop offset="100%" stop-color="#8C7B60" stop-opacity="0" />
+                      </linearGradient>
+                    </defs>
+
+                    <!-- Foreground Root #1 (Outer-Left Curved Root) -->
+                    <path d="M96 208 C86 254, 86 318, 101 368 C106 384, 120 386, 127 371 C138 345, 146 294, 160 258 C164 247, 174 244, 180 244 L180 202 Z" fill="url(#frontRootL)" />
+
+                    <!-- Foreground Root #4 (Outer-Right Curved Root) -->
+                    <path d="M264 208 C274 254, 274 318, 259 368 C254 384, 240 386, 233 371 C222 345, 214 294, 200 258 C196 247, 186 244, 180 244 L180 202 Z" fill="url(#frontRootR)" />
+
+                    <!-- Root Furcation Shading (adds realism where roots split) -->
+                    <path d="M148 258 C162 241, 198 241, 212 258 C198 267, 162 267, 148 258 Z" fill="url(#furcationShade)" />
+
+                    <!-- Primary 4-Cusp Molar Crown (Anatomical Organic Silhouette) -->
+                    <path d="
+                      M 76 138
+                      C 70 92, 96 62, 132 62
+                      C 154 62, 168 74, 180 78
+                      C 192 74, 206 62, 228 62
+                      C 264 62, 290 92, 284 138
+                      C 280 172, 272 198, 264 218
+                      C 242 232, 212 236, 180 236
+                      C 148 236, 118 232, 96 218
+                      C 88 198, 80 172, 76 138 Z"
+                      fill="url(#enamelMain)"
+                      stroke="url(#rimStroke)"
+                      stroke-width="1.5"
+                    />
+
+                    <!-- Sculpted Occlusal Surface & Cross-Fissure (defines the 4 cusps clearly) -->
+                    <ellipse cx="180" cy="96" rx="68" ry="26" fill="url(#fissureShade)" />
+                    <path d="M126 95 C152 104, 208 104, 234 95" stroke="#B6A78C" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.45" />
+                    <path d="M180 74 C178 92, 180 112, 180 132" stroke="#B6A78C" stroke-width="2.1" stroke-linecap="round" stroke-opacity="0.42" />
+
+                    <!-- Subtle Buccal Groove (vertical anatomical indentation on front face of molar) -->
+                    <path d="M180 118 C179 148, 179 178, 180 208" stroke="#C5B8A0" stroke-width="3.5" stroke-linecap="round" stroke-opacity="0.32" />
+
+                    <!-- Gentle Cervical Constriction Band (Schmelz-Zement-Grenze) -->
+                    <path d="M95 212 C128 228, 232 228, 265 212 C262 226, 258 232, 248 238 C215 246, 145 246, 112 238 C102 232, 98 226, 95 212 Z" fill="url(#cervicalShade)" />
+
+                    <!-- Subtle Vertical Enamel Specular Ridges on Left & Right Front Cusps -->
+                    <path d="M112 90 C98 118, 98 164, 114 198" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-opacity="0.55" />
+                    <path d="M248 92 C260 120, 260 162, 246 196" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-opacity="0.32" />
+
+                    <!-- Soft Gloss Highlight on Front Roots -->
+                    <path d="M104 248 C99 286, 102 328, 111 358" stroke="#FAF6EE" stroke-width="2.8" stroke-linecap="round" stroke-opacity="0.42" />
+                    <path d="M254 248 C258 286, 255 326, 247 356" stroke="#E5DAC5" stroke-width="2" stroke-linecap="round" stroke-opacity="0.28" />
+                  </svg>
+
+                  <!-- LAYER 3 (FRONT SPECULAR): Studio Softbox Glint & Moving Enamel Sheen -->
+                  <svg class="tooth-layer-front w-full h-full" viewBox="0 0 360 420" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs>
+                      <clipPath id="crownClip">
+                        <path d="M76 138 C70 92, 96 62, 132 62 C154 62, 168 74, 180 78 C192 74, 206 62, 228 62 C264 62, 290 92, 284 138 C280 172, 272 198, 264 218 C242 232, 212 236, 180 236 C148 236, 118 232, 96 218 C88 198, 80 172, 76 138 Z" />
+                      </clipPath>
+                      <linearGradient id="studioSheen" x1="0" y1="0" x2="1" y2="0.4">
+                        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
+                        <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.52" />
+                        <stop offset="55%" stop-color="#E6FFFA" stop-opacity="0.38" />
+                        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+                      </linearGradient>
+                    </defs>
+
+                    <!-- Crisp Studio Softbox Reflections on Top-Left & Top-Right Cusps -->
+                    <ellipse cx="126" cy="88" rx="22" ry="10" transform="rotate(-14 126 88)" fill="#FFFFFF" fill-opacity="0.72" />
+                    <ellipse cx="232" cy="88" rx="16" ry="7.5" transform="rotate(14 232 88)" fill="#FFFFFF" fill-opacity="0.42" />
+
+                    <!-- Animated Gliding Light Sweep Across Enamel -->
+                    <g clip-path="url(#crownClip)">
+                      <rect class="enamel-sheen" x="120" y="40" width="90" height="220" transform="skewX(-18)" fill="url(#studioSheen)" />
+                    </g>
+                  </svg>
+
+                </div>
+              </div>
+
+              <!-- Ground Contact Shadow synced with levitation -->
+              <div class="tooth-floor-shadow -mt-3"></div>
+            </div>
+
+            <!-- Clean Floating Tech Caption inside Stage -->
+            <div class="absolute bottom-5 inset-x-5 z-20 flex items-center justify-between px-4 py-2.5 rounded-2xl bg-petrol-950/75 backdrop-blur-md border border-white/10 text-xs">
+              <div class="flex items-center gap-2 text-white/90 font-medium">
+                <span class="w-2 h-2 rounded-full bg-sage-400"></span>
+                <span data-i18n="stage_label">3D-Intraoralscan &amp; Keramik-Ästhetik</span>
+              </div>
+              <span class="text-sage-200/80 font-mono text-[11px] hidden sm:inline">0,02 mm</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== QUIET QUALITY MARQUEE ==================== -->
+  <div class="bg-petrol-950 text-sage-100/80 border-y border-white/10 py-4 overflow-hidden select-none">
+    <div class="marquee-track flex items-center gap-10 text-xs sm:text-sm font-medium tracking-wide uppercase">
+      <span>Implantologie</span><span class="text-sage-400">•</span>
+      <span>Ästhetische Keramik-Veneers</span><span class="text-sage-400">•</span>
+      <span>Abdruckfreier 3D-Scan</span><span class="text-sage-400">•</span>
+      <span>Sanfte Prophylaxe</span><span class="text-sage-400">•</span>
+      <span>Unsichtbare Aligner</span><span class="text-sage-400">•</span>
+      <span>Mikroskopische Endodontie</span><span class="text-sage-400">•</span>
+      <span>Angstpatienten-Konzept</span><span class="text-sage-400">•</span>
+      <!-- Duplicate for seamless loop -->
+      <span>Implantologie</span><span class="text-sage-400">•</span>
+      <span>Ästhetische Keramik-Veneers</span><span class="text-sage-400">•</span>
+      <span>Abdruckfreier 3D-Scan</span><span class="text-sage-400">•</span>
+      <span>Sanfte Prophylaxe</span><span class="text-sage-400">•</span>
+      <span>Unsichtbare Aligner</span><span class="text-sage-400">•</span>
+      <span>Mikroskopische Endodontie</span><span class="text-sage-400">•</span>
+      <span>Angstpatienten-Konzept</span><span class="text-sage-400">•</span>
+    </div>
+  </div>
+
+  <!-- ==================== ANIMATED STATS BAR ==================== -->
+  <section class="py-14 bg-ivory border-b border-petrol-900/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="reveal">
+          <div class="font-serif text-3xl sm:text-4xl font-semibold text-petrol-900">
+            <span class="counter" data-target="18">0</span><span class="text-sage-600">+</span>
+          </div>
+          <p data-i18n="stat_1" class="text-xs sm:text-sm text-petrol-900/65 mt-1">Jahre klinische Erfahrung</p>
+        </div>
+        <div class="reveal stagger-1">
+          <div class="font-serif text-3xl sm:text-4xl font-semibold text-petrol-900">
+            <span class="counter" data-target="4.9" data-decimals="1">0</span><span class="text-sage-600">★</span>
+          </div>
+          <p data-i18n="stat_2" class="text-xs sm:text-sm text-petrol-900/65 mt-1">Patientenbewertung (310+)</p>
+        </div>
+        <div class="reveal stagger-2">
+          <div class="font-serif text-3xl sm:text-4xl font-semibold text-petrol-900">
+            <span class="counter" data-target="100">0</span><span class="text-sage-600">%</span>
+          </div>
+          <p data-i18n="stat_3" class="text-xs sm:text-sm text-petrol-900/65 mt-1">Digital &amp; abdruckfrei</p>
+        </div>
+        <div class="reveal stagger-3">
+          <div class="font-serif text-3xl sm:text-4xl font-semibold text-petrol-900">
+            <span class="counter" data-target="15">0</span><span class="text-sage-600 text-2xl"> Min.</span>
+          </div>
+          <p data-i18n="stat_4" class="text-xs sm:text-sm text-petrol-900/65 mt-1">Ø Wartezeit durch Terminplanung</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== INTERAKTIVE BEHANDLUNGSTABS ==================== -->
+  <section id="behandlungen" class="py-24 lg:py-32 bg-alabaster">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-12 reveal">
+        <span data-i18n="tr_eyebrow" class="text-xs font-semibold uppercase tracking-[0.2em] text-sage-600">Leistungsspektrum</span>
+        <h2 data-i18n="tr_title" class="font-serif text-3xl sm:text-4xl lg:text-[42px] font-medium text-petrol-900 mt-2 leading-tight">
+          Zahnmedizin auf höchstem Niveau – verständlich erklärt.
+        </h2>
+      </div>
+
+      <!-- Tab Buttons -->
+      <div class="flex flex-wrap gap-2.5 mb-8 reveal" role="tablist">
+        <button type="button" onclick="selectTreatment('aesthetik')" id="tab-aesthetik" class="tr-tab px-5 py-3 rounded-full text-sm font-medium transition-all bg-petrol-900 text-white shadow-md" data-i18n="tab_aesthetik">Ästhetik &amp; Veneers</button>
+        <button type="button" onclick="selectTreatment('implantologie')" id="tab-implantologie" class="tr-tab px-5 py-3 rounded-full text-sm font-medium transition-all bg-white text-petrol-900/75 border border-petrol-900/10 hover:border-petrol-900/30" data-i18n="tab_implantologie">Implantologie</button>
+        <button type="button" onclick="selectTreatment('prophylaxe')" id="tab-prophylaxe" class="tr-tab px-5 py-3 rounded-full text-sm font-medium transition-all bg-white text-petrol-900/75 border border-petrol-900/10 hover:border-petrol-900/30" data-i18n="tab_prophylaxe">Prophylaxe</button>
+        <button type="button" onclick="selectTreatment('aligner')" id="tab-aligner" class="tr-tab px-5 py-3 rounded-full text-sm font-medium transition-all bg-white text-petrol-900/75 border border-petrol-900/10 hover:border-petrol-900/30" data-i18n="tab_aligner">Unsichtbare Aligner</button>
+        <button type="button" onclick="selectTreatment('endodontie')" id="tab-endodontie" class="tr-tab px-5 py-3 rounded-full text-sm font-medium transition-all bg-white text-petrol-900/75 border border-petrol-900/10 hover:border-petrol-900/30" data-i18n="tab_endodontie">Zahnerhalt &amp; Wurzel</button>
+      </div>
+
+      <!-- Active Treatment Panel -->
+      <div class="reveal rounded-[2rem] bg-white border border-petrol-900/10 p-7 sm:p-10 lg:p-12 shadow-sm">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="flex flex-wrap items-center gap-3">
+              <span id="tr-duration" class="px-3.5 py-1 rounded-full bg-sage-50 text-sage-700 text-xs font-semibold border border-sage-200">45 – 60 Min.</span>
+              <span id="tr-coverage" class="px-3.5 py-1 rounded-full bg-alabaster text-petrol-900/75 text-xs font-medium border border-petrol-900/10">Privat &amp; Zusatzversicherung</span>
+            </div>
+
+            <h3 id="tr-heading" class="font-serif text-2xl sm:text-3xl font-medium text-petrol-900">Ästhetische Zahnmedizin &amp; Keramik-Veneers</h3>
+            <p id="tr-desc" class="text-sm sm:text-base text-petrol-900/70 leading-relaxed">
+              Hauchdünne, individuell geschichtete Keramik-Veneers und schonendes In-Office-Bleaching für ein harmonisches, absolut natürliches Lächeln – ohne künstlichen Effekt.
+            </p>
+
+            <ul id="tr-points" class="space-y-3 pt-1"></ul>
+
+            <div class="pt-3">
+              <button type="button" id="tr-book-btn" onclick="openBookingModal('Ästhetik & Veneers')" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-petrol-900 hover:bg-sage-700 text-white text-sm font-semibold transition-all">
+                <span data-i18n="tr_book_cta">Beratungstermin vereinbaren</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Clean Architectural Vector Visual (100% Copyright-Free) -->
+          <div class="lg:col-span-5">
+            <div class="rounded-3xl bg-gradient-to-br from-petrol-900 to-petrol-800 p-8 text-white relative overflow-hidden min-h-[290px] flex flex-col justify-between">
+              <div class="absolute -right-10 -bottom-10 w-44 h-44 rounded-full bg-sage-400/15 blur-2xl"></div>
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-sage-200">Digitaler Standard</span>
+                <div id="tr-icon-box" class="w-12 h-12 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center text-sage-200">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
+                </div>
+              </div>
+              <div class="my-8">
+                <div id="tr-highlight-num" class="font-serif text-4xl font-medium text-white">0,3 mm</div>
+                <div id="tr-highlight-label" class="text-sm text-white/70 mt-1">Minimalinvasive Keramikstärke</div>
+              </div>
+              <div class="pt-4 border-t border-white/10 text-xs text-sage-100/80 flex items-center gap-2">
+                <svg class="w-4 h-4 text-sage-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <span data-i18n="tr_warranty">Meisterlabor in NRW • Biokompatible Materialien</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BEHANDLUNGSABLAUF (4 SCHRITTE) ==================== -->
+  <section id="ablauf" class="py-24 bg-ivory border-y border-petrol-900/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-16 reveal">
+        <span data-i18n="step_eyebrow" class="text-xs font-semibold uppercase tracking-[0.2em] text-sage-600">Ihr Weg bei uns</span>
+        <h2 data-i18n="step_title" class="font-serif text-3xl sm:text-4xl font-medium text-petrol-900 mt-2">
+          Transparent, ruhig &amp; ohne Überraschungen.
+        </h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="reveal card-hover p-7 rounded-3xl bg-white border border-petrol-900/10">
+          <div class="text-xs font-bold tracking-widest text-sage-600 mb-4">01</div>
+          <h3 data-i18n="step_1_t" class="font-serif text-xl font-medium text-petrol-900 mb-2">Erstgespräch in Ruhe</h3>
+          <p data-i18n="step_1_d" class="text-sm text-petrol-900/65 leading-relaxed">Wir hören Ihnen zu, klären Wünsche oder Ängste ab und nehmen uns ausreichend Zeit ohne Hektik.</p>
+        </div>
+        <div class="reveal stagger-1 card-hover p-7 rounded-3xl bg-white border border-petrol-900/10">
+          <div class="text-xs font-bold tracking-widest text-sage-600 mb-4">02</div>
+          <h3 data-i18n="step_2_t" class="font-serif text-xl font-medium text-petrol-900 mb-2">3D-Diagnostik</h3>
+          <p data-i18n="step_2_d" class="text-sm text-petrol-900/65 leading-relaxed">Strahlungsarmes digitales Röntgen und abdruckfreier Intraoralscan liefern präzise Befunde.</p>
+        </div>
+        <div class="reveal stagger-2 card-hover p-7 rounded-3xl bg-white border border-petrol-900/10">
+          <div class="text-xs font-bold tracking-widest text-sage-600 mb-4">03</div>
+          <h3 data-i18n="step_3_t" class="font-serif text-xl font-medium text-petrol-900 mb-2">Klarer Heilplan</h3>
+          <p data-i18n="step_3_d" class="text-sm text-petrol-900/65 leading-relaxed">Sie erhalten alle Optionen verständlich erklärt – inklusive transparenter Kostenübersicht vorab.</p>
+        </div>
+        <div class="reveal stagger-3 card-hover p-7 rounded-3xl bg-white border border-petrol-900/10">
+          <div class="text-xs font-bold tracking-widest text-sage-600 mb-4">04</div>
+          <h3 data-i18n="step_4_t" class="font-serif text-xl font-medium text-petrol-900 mb-2">Sanfte Behandlung</h3>
+          <p data-i18n="step_4_d" class="text-sm text-petrol-900/65 leading-relaxed">Schmerzarme Therapie mit moderner Betäubung und strukturierter Nachsorge für langfristige Gesundheit.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ÄRZTETEAM (100% URHEBERRECHTSFREIE MONOGRAMM-KARTEN) ==================== -->
+  <section id="team" class="py-24 lg:py-32 bg-alabaster">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+        <div class="max-w-2xl">
+          <span data-i18n="team_eyebrow" class="text-xs font-semibold uppercase tracking-[0.2em] text-sage-600">Unsere Behandler</span>
+          <h2 data-i18n="team_title" class="font-serif text-3xl sm:text-4xl font-medium text-petrol-900 mt-2">
+            Kompetenz trifft Empathie.
+          </h2>
+        </div>
+        <p data-i18n="team_sub" class="text-sm text-petrol-900/65 max-w-md">
+          Feste Ansprechpartner, kontinuierliche Fortbildungen und eine ruhige Atmosphäre sorgen dafür, dass Sie sich jederzeit gut aufgehoben fühlen.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="reveal card-hover rounded-3xl bg-white border border-petrol-900/10 p-8 flex flex-col justify-between">
+          <div>
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-petrol-900 to-petrol-700 text-sage-200 font-serif text-2xl flex items-center justify-center mb-6">CL</div>
+            <span data-i18n="doc_1_role" class="text-xs font-semibold uppercase tracking-wider text-sage-600">Praxisleitung • Ästhetik</span>
+            <h3 class="font-serif text-xl font-medium text-petrol-900 mt-1">Dr. med. dent. Clara Lindemann</h3>
+            <p data-i18n="doc_1_bio" class="text-sm text-petrol-900/65 mt-3 leading-relaxed">
+              Spezialisiert auf minimalinvasive Keramik-Ästhetik, vollkeramischen Zahnersatz und die einfühlsame Betreuung von Angstpatienten.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-petrol-900/10 text-xs text-petrol-900/55">DE / EN • Mitglied DGÄZ</div>
+        </div>
+
+        <div class="reveal stagger-1 card-hover rounded-3xl bg-white border border-petrol-900/10 p-8 flex flex-col justify-between">
+          <div>
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-sage-700 to-sage-600 text-white font-serif text-2xl flex items-center justify-center mb-6">LB</div>
+            <span data-i18n="doc_2_role" class="text-xs font-semibold uppercase tracking-wider text-sage-600">Implantologie &amp; Chirurgie</span>
+            <h3 class="font-serif text-xl font-medium text-petrol-900 mt-1">Dr. Lukas Bergmann</h3>
+            <p data-i18n="doc_2_bio" class="text-sm text-petrol-900/65 mt-3 leading-relaxed">
+              Tätigkeitsschwerpunkt 3D-navigierte Implantologie, schonender Knochenaufbau und mikroskopische Wurzelkanalbehandlungen.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-petrol-900/10 text-xs text-petrol-900/55">DE / EN • Zertifiziert DGI</div>
+        </div>
+
+        <div class="reveal stagger-2 card-hover rounded-3xl bg-white border border-petrol-900/10 p-8 flex flex-col justify-between">
+          <div>
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-petrol-800 to-sage-700 text-sage-100 font-serif text-2xl flex items-center justify-center mb-6">SK</div>
+            <span data-i18n="doc_3_role" class="text-xs font-semibold uppercase tracking-wider text-sage-600">Prophylaxe &amp; Parodontologie</span>
+            <h3 class="font-serif text-xl font-medium text-petrol-900 mt-1">Sofia Kaya, M.Sc.</h3>
+            <p data-i18n="doc_3_bio" class="text-sm text-petrol-900/65 mt-3 leading-relaxed">
+              Expertin für sanfte Biofilm-Therapie (GBT), langfristigen Zahnerhalt und individuelle Vorsorgekonzepte für jedes Alter.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-petrol-900/10 text-xs text-petrol-900/55">DE / EN / TR • Prävention</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PATIENTENBEWERTUNGEN ==================== -->
+  <section id="bewertungen" class="py-24 bg-petrol-900 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+        <div>
+          <span data-i18n="rev_eyebrow" class="text-xs font-semibold uppercase tracking-[0.2em] text-sage-400">Patientenstimmen</span>
+          <h2 data-i18n="rev_title" class="font-serif text-3xl sm:text-4xl font-medium text-white mt-2">
+            Vertrauen, das man spürt.
+          </h2>
+        </div>
+        <div class="inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-white/8 border border-white/15 self-start md:self-auto">
+          <span class="text-amber-300 text-sm">★★★★★</span>
+          <span class="text-sm font-semibold">4,9 <span data-i18n="rev_badge" class="font-normal text-white/65">bei Google (310+ Bewertungen)</span></span>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="reveal p-8 rounded-3xl bg-white/5 border border-white/10 flex flex-col justify-between">
+          <div>
+            <div class="text-amber-300 text-sm mb-4">★★★★★</div>
+            <p data-i18n="rev_1" class="text-sm text-white/80 leading-relaxed">
+              „Ich war jahrelang Angstpatientin. Frau Dr. Lindemann hat jeden Schritt ruhig erklärt, der 3D-Scan war völlig angenehm und ich habe kaum etwas gespürt.“
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10 text-xs text-sage-200 font-medium">Julia M. • Oberhausen</div>
+        </div>
+
+        <div class="reveal stagger-1 p-8 rounded-3xl bg-white/5 border border-white/10 flex flex-col justify-between">
+          <div>
+            <div class="text-amber-300 text-sm mb-4">★★★★★</div>
+            <p data-i18n="rev_2" class="text-sm text-white/80 leading-relaxed">
+              „Wunderschöne, ruhige Praxis ohne typischen Zahnarztgeruch. Kaum Wartezeit und eine absolut schmerzfreie professionelle Zahnreinigung.“
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10 text-xs text-sage-200 font-medium">Stefan R. • Mülheim</div>
+        </div>
+
+        <div class="reveal stagger-2 p-8 rounded-3xl bg-white/5 border border-white/10 flex flex-col justify-between">
+          <div>
+            <div class="text-amber-300 text-sm mb-4">★★★★★</div>
+            <p data-i18n="rev_3" class="text-sm text-white/80 leading-relaxed">
+              „Mein Implantat wurde 3D-geplant und sitzt perfekt. Sehr transparente Kostenaufstellung von Anfang an – klare Empfehlung.“
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10 text-xs text-sage-200 font-medium">Andreas K. • Oberhausen</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== KONTAKT, LIVE-SPRECHZEITEN & NOTDIENST ==================== -->
+  <section id="kontakt" class="py-24 bg-alabaster">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-8 items-stretch reveal">
+        <!-- Hours & Contact -->
+        <div class="lg:col-span-7 space-y-6">
+          <span data-i18n="loc_eyebrow" class="text-xs font-semibold uppercase tracking-[0.2em] text-sage-600">Standort &amp; Sprechzeiten</span>
+          <h2 data-i18n="loc_title" class="font-serif text-3xl sm:text-4xl font-medium text-petrol-900">
+            Zentral am Centro Oberhausen.
+          </h2>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <!-- Hours with Live Status -->
+            <div class="p-6 rounded-3xl bg-white border border-petrol-900/10">
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span data-i18n="loc_hours" class="text-xs font-bold uppercase tracking-wider text-petrol-900/50">Sprechzeiten</span>
+                <span id="live-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sage-50 text-sage-700 border border-sage-200">
+                  <span id="live-status-dot" class="w-1.5 h-1.5 rounded-full bg-sage-600"></span>
+                  <span id="live-status-text">Jetzt geöffnet</span>
+                </span>
+              </div>
+              <div class="space-y-2 text-sm">
+                <div class="flex justify-between"><span class="text-petrol-900/60" data-i18n="day_mo_do">Mo, Di, Do</span><span class="font-medium">08:00 – 18:00</span></div>
+                <div class="flex justify-between"><span class="text-petrol-900/60" data-i18n="day_mi_fr">Mi &amp; Fr</span><span class="font-medium">08:00 – 14:00</span></div>
+                <div class="flex justify-between"><span class="text-petrol-900/45" data-i18n="day_sa_so">Sa &amp; So</span><span class="text-petrol-900/45" data-i18n="closed">Geschlossen</span></div>
+              </div>
+            </div>
+
+            <!-- Direct Contact -->
+            <div class="p-6 rounded-3xl bg-white border border-petrol-900/10 flex flex-col justify-between">
+              <span data-i18n="loc_direct" class="text-xs font-bold uppercase tracking-wider text-petrol-900/50 mb-4">Direktkontakt</span>
+              <div class="space-y-3 text-sm">
+                <a href="tel:+492089876540" class="flex items-center gap-2.5 font-semibold text-petrol-900 hover:text-sage-600 transition">
+                  <svg class="w-4 h-4 text-sage-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  +49 (0) 208 987 654 0
+                </a>
+                <a href="mailto:empfang@praxis-centro-demo.de" class="flex items-center gap-2.5 text-petrol-900/75 hover:text-sage-600 transition break-all">
+                  <svg class="w-4 h-4 text-sage-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                  empfang@praxis-centro-demo.de
+                </a>
+              </div>
+              <p data-i18n="loc_emergency" class="mt-4 pt-3 border-t border-petrol-900/10 text-xs text-petrol-900/60">
+                <strong>Zahnärztlicher Notdienst NRW:</strong> 01805 / 986700
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stylized Location Card -->
+        <div class="lg:col-span-5">
+          <div class="h-full rounded-3xl bg-petrol-900 text-white p-8 flex flex-col justify-between relative overflow-hidden">
+            <div class="absolute inset-0 opacity-15 pointer-events-none" style="background-image: radial-gradient(#5BB5A6 1px, transparent 1px); background-size: 24px 24px;"></div>
+            <div class="relative">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-xs text-sage-200 mb-5">Oberhausen • Barrierefrei</span>
+              <h3 class="font-serif text-2xl font-medium">Praxis am Centro</h3>
+              <p class="text-white/75 mt-2 text-sm leading-relaxed">Centroallee 18<br/>46047 Oberhausen, Deutschland</p>
+              <p data-i18n="loc_park" class="text-xs text-white/55 mt-3">Kostenfreie Parkhäuser direkt nebenan • Aufzug im Haus.</p>
+            </div>
+            <div class="relative pt-8 flex flex-wrap gap-3">
+              <button type="button" onclick="openBookingModal()" class="px-6 py-3 rounded-full bg-sage-400 hover:bg-sage-200 text-petrol-950 font-semibold text-sm transition" data-i18n="nav_cta">Termin buchen</button>
+              <a href="https://maps.google.com/?q=Centro+Oberhausen" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-white text-sm font-medium transition" data-i18n="loc_maps">Google Maps</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-petrol-950 text-white/60 py-12 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div>
+        <div class="font-serif text-lg text-white">Praxis am Centro</div>
+        <p data-i18n="footer_sub" class="text-xs text-white/45 mt-1">Zahnmedizin &amp; Ästhetik • Oberhausen (Demo-Website)</p>
+      </div>
+      <div class="flex flex-wrap gap-6 text-xs sm:text-sm">
+        <a href="#behandlungen" data-i18n="nav_treatments" class="hover:text-white transition">Leistungen</a>
+        <a href="#team" data-i18n="nav_team" class="hover:text-white transition">Ärzteteam</a>
+        <button type="button" onclick="openModal('impressum-modal')" data-i18n="imprint" class="hover:text-white transition">Impressum</button>
+        <button type="button" onclick="openModal('datenschutz-modal')" data-i18n="privacy" class="hover:text-white transition">Datenschutz</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== TERMIN-MODAL ==================== -->
+  <div id="booking-modal" class="modal-backdrop fixed inset-0 z-50 bg-petrol-950/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'booking-modal')">
+    <div class="modal-panel bg-white rounded-3xl max-w-lg w-full p-7 sm:p-8 shadow-2xl border border-petrol-900/10 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-5">
+        <h3 data-i18n="book_title" class="font-serif text-2xl font-medium text-petrol-900">Termin anfragen</h3>
+        <button type="button" onclick="closeModal('booking-modal')" class="p-1.5 rounded-lg text-petrol-900/45 hover:bg-alabaster hover:text-petrol-900">✕</button>
+      </div>
+
+      <form id="booking-form" class="space-y-4" novalidate>
+        <div>
+          <label for="b-treatment" data-i18n="book_tr_label" class="block text-xs font-semibold text-petrol-900/75 mb-1.5">Gewünschte Leistung</label>
+          <select id="b-treatment" class="w-full px-4 py-3 rounded-xl bg-alabaster border border-petrol-900/15 text-sm focus:outline-none focus:border-sage-600">
+            <option value="Kontrolluntersuchung / Neupatient">Kontrolluntersuchung / Neupatient</option>
+            <option value="Ästhetik & Veneers">Ästhetik &amp; Veneers</option>
+            <option value="Implantologie">Implantologie</option>
+            <option value="Prophylaxe">Professionelle Zahnreinigung (Prophylaxe)</option>
+            <option value="Unsichtbare Aligner">Unsichtbare Aligner</option>
+            <option value="Zahnerhalt & Wurzel">Zahnerhalt &amp; Wurzelbehandlung</option>
+          </select>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="b-insurance" data-i18n="book_ins_label" class="block text-xs font-semibold text-petrol-900/75 mb-1.5">Versicherung</label>
+            <select id="b-insurance" class="w-full px-4 py-3 rounded-xl bg-alabaster border border-petrol-900/15 text-sm focus:outline-none focus:border-sage-600">
+              <option value="Gesetzlich">Gesetzlich versichert</option>
+              <option value="Privat">Privat / Beihilfe</option>
+            </select>
+          </div>
+          <div>
+            <label for="b-time" data-i18n="book_time_label" class="block text-xs font-semibold text-petrol-900/75 mb-1.5">Wunschzeit</label>
+            <select id="b-time" class="w-full px-4 py-3 rounded-xl bg-alabaster border border-petrol-900/15 text-sm focus:outline-none focus:border-sage-600">
+              <option value="Vormittags">Vormittags (08–12 Uhr)</option>
+              <option value="Nachmittags">Nachmittags (13–18 Uhr)</option>
+              <option value="Flexibel">Flexibel / Schnellstmöglich</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="b-name" data-i18n="book_name_label" class="block text-xs font-semibold text-petrol-900/75 mb-1.5">Ihr Name *</label>
+            <input id="b-name" type="text" required placeholder="Vor- und Nachname" class="w-full px-4 py-3 rounded-xl bg-alabaster border border-petrol-900/15 text-sm focus:outline-none focus:border-sage-600" />
+          </div>
+          <div>
+            <label for="b-contact" data-i18n="book_contact_label" class="block text-xs font-semibold text-petrol-900/75 mb-1.5">Telefon oder E-Mail *</label>
+            <input id="b-contact" type="text" required placeholder="0176 12345678" class="w-full px-4 py-3 rounded-xl bg-alabaster border border-petrol-900/15 text-sm focus:outline-none focus:border-sage-600" />
+          </div>
+        </div>
+
+        <p id="booking-error" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 px-4 py-2.5 rounded-xl" data-i18n="book_error">Bitte geben Sie Ihren Namen und eine Kontaktmöglichkeit an.</p>
+
+        <button type="submit" class="w-full py-3.5 rounded-full bg-petrol-900 hover:bg-sage-700 text-white font-semibold text-sm transition" data-i18n="book_submit">Termin unverbindlich anfragen</button>
+      </form>
+
+      <div id="booking-success" class="hidden py-6 text-center space-y-3">
+        <div class="w-12 h-12 rounded-full bg-sage-50 text-sage-700 border border-sage-200 flex items-center justify-center mx-auto font-bold">✓</div>
+        <h4 data-i18n="book_ok_t" class="font-serif text-xl font-medium text-petrol-900">Anfrage erhalten!</h4>
+        <p data-i18n="book_ok_d" class="text-sm text-petrol-900/65">Vielen Dank. Unser Empfang meldet sich kurzfristig mit konkreten Terminvorschlägen bei Ihnen.</p>
+        <button type="button" onclick="resetBookingModal()" class="px-5 py-2.5 rounded-full bg-alabaster text-petrol-900 text-xs font-semibold" data-i18n="close">Schließen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Impressum Modal -->
+  <div id="impressum-modal" class="modal-backdrop fixed inset-0 z-50 bg-petrol-950/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'impressum-modal')">
+    <div class="modal-panel bg-white rounded-3xl max-w-lg w-full p-7 shadow-2xl border border-petrol-900/10">
+      <div class="flex items-center justify-between mb-4">
+        <h3 data-i18n="imprint" class="font-serif text-xl font-medium text-petrol-900">Impressum</h3>
+        <button type="button" onclick="closeModal('impressum-modal')" class="p-1.5 rounded-lg text-petrol-900/45 hover:bg-alabaster">✕</button>
+      </div>
+      <div class="text-sm text-petrol-900/70 space-y-3 leading-relaxed">
+        <p class="px-3.5 py-2 rounded-xl bg-sage-50 text-sage-700 text-xs font-semibold">Demo-Platzhalter für Präsentationszwecke.</p>
+        <p><strong>Praxis am Centro – Dr. Clara Lindemann &amp; Partner (Muster)</strong><br/>Centroallee 18, 46047 Oberhausen</p>
+        <p>Zuständige Kammer: Zahnärztekammer Nordrhein (Muster).</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Datenschutz Modal -->
+  <div id="datenschutz-modal" class="modal-backdrop fixed inset-0 z-50 bg-petrol-950/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'datenschutz-modal')">
+    <div class="modal-panel bg-white rounded-3xl max-w-lg w-full p-7 shadow-2xl border border-petrol-900/10">
+      <div class="flex items-center justify-between mb-4">
+        <h3 data-i18n="privacy" class="font-serif text-xl font-medium text-petrol-900">Datenschutz</h3>
+        <button type="button" onclick="closeModal('datenschutz-modal')" class="p-1.5 rounded-lg text-petrol-900/45 hover:bg-alabaster">✕</button>
+      </div>
+      <div class="text-sm text-petrol-900/70 space-y-3 leading-relaxed">
+        <p class="px-3.5 py-2 rounded-xl bg-sage-50 text-sage-700 text-xs font-semibold">Demo-Platzhalter gemäß DSGVO.</p>
+        <p>Ihre Angaben aus der Online-Terminanfrage werden ausschließlich zur Kontaktaufnahme und Terminvergabe verarbeitet und nicht an Dritte weitergegeben.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== INTERAKTIVES JAVASCRIPT ==================== -->
+  <script>
+    let currentLang = 'de';
+    let activeTreatmentKey = 'aesthetik';
+
+    const treatmentsData = {
+      de: {
+        aesthetik: {
+          title: 'Ästhetische Zahnmedizin & Keramik-Veneers',
+          duration: '45 – 60 Min.',
+          coverage: 'Privat & Zusatzversicherung',
+          desc: 'Hauchdünne, individuell geschichtete Keramik-Veneers und schonendes In-Office-Bleaching für ein harmonisches, absolut natürliches Lächeln – ohne künstlichen Effekt.',
+          points: [
+            'Digitales Smile-Design mit Vorschau vor Behandlungsbeginn',
+            'Minimalinvasives Vorgehen zum maximalen Schutz der Zahnsubstanz',
+            'Handgefertigte Vollkeramik aus unserem regionalen Meisterlabor'
+          ],
+          highlightNum: '0,3 mm',
+          highlightLabel: 'Minimalinvasive Keramikstärke',
+          bookingValue: 'Ästhetik & Veneers'
+        },
+        implantologie: {
+          title: '3D-Navigierte Implantologie',
+          duration: '60 – 90 Min.',
+          coverage: 'Festzuschuss Kasse + Privat',
+          desc: 'Festsitzender Zahnersatz, der sich anfühlt wie eigene Zähne. Dank digitaler 3D-DVT-Planung setzen wir Implantate besonders gewebeschonend und präzise.',
+          points: [
+            'Virtuelle 3D-Planung für maximale Sicherheit und kurze Heilzeit',
+            'Biokompatible Titan- und metallfreie Keramikimplantate',
+            'Auf Wunsch mit sanfter Dämmerschlaf-Sedierung'
+          ],
+          highlightNum: '3D-DVT',
+          highlightLabel: 'Millimetergenaue Planung',
+          bookingValue: 'Implantologie'
+        },
+        prophylaxe: {
+          title: 'Sanfte Prophylaxe & Biofilm-Therapie',
+          duration: '45 – 50 Min.',
+          coverage: 'Viele Kassen bezuschussen',
+          desc: 'Moderne Guided Biofilm Therapy mit warmem Wasserstrahl – spürbar sanfter als klassische Methoden und ideal auch bei empfindlichen Zahnhälsen.',
+          points: [
+            'Schonende Entfernung von Verfärbungen und bakteriellen Belägen',
+            'Individuelle Zahnfleisch- und Kariesrisiko-Analyse',
+            'Sanfte Politur & Remineralisierung des Zahnschmelzes'
+          ],
+          highlightNum: '38 °C',
+          highlightLabel: 'Angenehm temperierter Wasserstrahl',
+          bookingValue: 'Prophylaxe'
+        },
+        aligner: {
+          title: 'Unsichtbare Zahnschienen (Aligner)',
+          duration: '30 Min. Erstscan',
+          coverage: 'Flexible Ratenzahlung möglich',
+          desc: 'Diskrete Zahnstellungskorrektur für Erwachsene mit transparenten, herausnehmbaren Schienen – exakt angepasst per abdruckfreiem 3D-Scan.',
+          points: [
+            'Im Alltag nahezu unsichtbar und zum Essen einfach herausnehmbar',
+            'Kein unangenehmer Silikonabdruck dank 3D-Intraoralscanner',
+            'Digital simulierte Ergebnisvorschau beim ersten Termin'
+          ],
+          highlightNum: '6 – 12',
+          highlightLabel: 'Monate typische Behandlungsdauer',
+          bookingValue: 'Unsichtbare Aligner'
+        },
+        endodontie: {
+          title: 'Mikroskopischer Zahnerhalt',
+          duration: '60 Min.',
+          coverage: 'Kasse & Privat',
+          desc: 'Eigene Zähne zu erhalten hat bei uns oberste Priorität. Mit hochauflösender Vergrößerung und elektronischer Längenmessung behandeln wir präzise und schmerzarm.',
+          points: [
+            'Hochpräzise Aufbereitung feinster Wurzelkanäle unter Vergrößerung',
+            'Sanfte, tiefenwirksame Lokalanästhesie ohne Schmerzen',
+            'Deutlich höhere langfristige Erfolgsquote für den Zahnerhalt'
+          ],
+          highlightNum: '95 %',
+          highlightLabel: 'Langfristige Zahnerhaltungsrate',
+          bookingValue: 'Zahnerhalt & Wurzel'
+        }
+      },
+      en: {
+        aesthetik: {
+          title: 'Aesthetic Dentistry & Ceramic Veneers',
+          duration: '45 – 60 min',
+          coverage: 'Private & Supplemental Insurance',
+          desc: 'Ultra-thin, individually layered porcelain veneers and gentle in-office whitening for a harmonious, completely natural smile.',
+          points: [
+            'Digital Smile Design preview before treatment begins',
+            'Minimally invasive approach preserving natural enamel',
+            'Handcrafted full ceramics from our regional master lab'
+          ],
+          highlightNum: '0.3 mm',
+          highlightLabel: 'Minimally invasive ceramic thickness',
+          bookingValue: 'Ästhetik & Veneers'
+        },
+        implantologie: {
+          title: '3D-Guided Implantology',
+          duration: '60 – 90 min',
+          coverage: 'Public Subsidy + Private',
+          desc: 'Fixed tooth replacements that feel like your own. Digital 3D CBCT planning ensures gentle, millimeter-accurate placement.',
+          points: [
+            'Virtual 3D planning for maximum safety and fast recovery',
+            'Biocompatible titanium and metal-free ceramic implants',
+            'Optional twilight sedation for complete relaxation'
+          ],
+          highlightNum: '3D CBCT',
+          highlightLabel: 'Millimeter-precise guidance',
+          bookingValue: 'Implantologie'
+        },
+        prophylaxe: {
+          title: 'Gentle Prophylaxis & Biofilm Therapy',
+          duration: '45 – 50 min',
+          coverage: 'Subsidized by many insurers',
+          desc: 'Modern Guided Biofilm Therapy using warm water – noticeably gentler than conventional scaling and ideal for sensitive teeth.',
+          points: [
+            'Gentle removal of stains and bacterial plaque',
+            'Individual gum health and caries risk check',
+            'Smooth polishing & enamel remineralization'
+          ],
+          highlightNum: '38 °C',
+          highlightLabel: 'Comfortably warm water jet',
+          bookingValue: 'Prophylaxe'
+        },
+        aligner: {
+          title: 'Invisible Aligners',
+          duration: '30 min 3D scan',
+          coverage: 'Flexible installments available',
+          desc: 'Discreet teeth straightening for adults using clear, removable trays – custom-fitted via impression-free 3D scanning.',
+          points: [
+            'Virtually invisible and easily removable for meals',
+            'No uncomfortable putty impressions thanks to 3D scanning',
+            'Digital outcome simulation at your very first visit'
+          ],
+          highlightNum: '6 – 12',
+          highlightLabel: 'Months typical treatment duration',
+          bookingValue: 'Unsichtbare Aligner'
+        },
+        endodontie: {
+          title: 'Microscopic Tooth Preservation',
+          duration: '60 min',
+          coverage: 'Public & Private',
+          desc: 'Saving your natural teeth is our highest priority. High-magnification optics and electronic measurement allow painless, precise care.',
+          points: [
+            'High-precision root canal cleaning under magnification',
+            'Gentle, effective local anesthesia for pain-free comfort',
+            'Significantly higher long-term tooth preservation rate'
+          ],
+          highlightNum: '95 %',
+          highlightLabel: 'Long-term preservation rate',
+          bookingValue: 'Zahnerhalt & Wurzel'
+        }
+      }
+    };
+
+    const i18n = {
+      de: {
+        brand_sub: 'Zahnmedizin & Ästhetik',
+        nav_treatments: 'Leistungen',
+        nav_journey: 'Behandlungsablauf',
+        nav_team: 'Ärzteteam',
+        nav_reviews: 'Erfahrungen',
+        nav_contact: 'Kontakt',
+        nav_cta: 'Termin buchen',
+        hero_badge: 'Oberhausen • Alle Kassen & Privatpatienten',
+        hero_title: 'Präzise Zahnmedizin.<br/><span class="italic text-sage-200 font-normal">Ruhig, sanft &amp; ästhetisch.</span>',
+        hero_sub: 'Wir verbinden digitale 3D-Diagnostik mit einfühlsamer Behandlung ohne Zeitdruck – für natürlich schöne Zähne, die ein Leben lang gesund bleiben.',
+        hero_cta_1: 'Online-Termin vereinbaren',
+        hero_cta_2: 'Leistungen entdecken',
+        hero_trust_1: '<strong class="text-white">4,9</strong> auf Google (310+)',
+        hero_trust_2: 'Spezialisiert auf Angstpatienten',
+        stage_label: '3D-Intraoralscan & Keramik-Ästhetik',
+        stat_1: 'Jahre klinische Erfahrung',
+        stat_2: 'Patientenbewertung (310+)',
+        stat_3: 'Digital & abdruckfrei',
+        stat_4: 'Ø Wartezeit durch Terminplanung',
+        tr_eyebrow: 'Leistungsspektrum',
+        tr_title: 'Zahnmedizin auf höchstem Niveau – verständlich erklärt.',
+        tab_aesthetik: 'Ästhetik & Veneers',
+        tab_implantologie: 'Implantologie',
+        tab_prophylaxe: 'Prophylaxe',
+        tab_aligner: 'Unsichtbare Aligner',
+        tab_endodontie: 'Zahnerhalt & Wurzel',
+        tr_book_cta: 'Beratungstermin vereinbaren',
+        tr_warranty: 'Meisterlabor in NRW • Biokompatible Materialien',
+        step_eyebrow: 'Ihr Weg bei uns',
+        step_title: 'Transparent, ruhig & ohne Überraschungen.',
+        step_1_t: 'Erstgespräch in Ruhe',
+        step_1_d: 'Wir hören Ihnen zu, klären Wünsche oder Ängste ab und nehmen uns ausreichend Zeit ohne Hektik.',
+        step_2_t: '3D-Diagnostik',
+        step_2_d: 'Strahlungsarmes digitales Röntgen und abdruckfreier Intraoralscan liefern präzise Befunde.',
+        step_3_t: 'Klarer Heilplan',
+        step_3_d: 'Sie erhalten alle Optionen verständlich erklärt – inklusive transparenter Kostenübersicht vorab.',
+        step_4_t: 'Sanfte Behandlung',
+        step_4_d: 'Schmerzarme Therapie mit moderner Betäubung und strukturierter Nachsorge für langfristige Gesundheit.',
+        team_eyebrow: 'Unsere Behandler',
+        team_title: 'Kompetenz trifft Empathie.',
+        team_sub: 'Feste Ansprechpartner, kontinuierliche Fortbildungen und eine ruhige Atmosphäre sorgen dafür, dass Sie sich jederzeit gut aufgehoben fühlen.',
+        doc_1_role: 'Praxisleitung • Ästhetik',
+        doc_1_bio: 'Spezialisiert auf minimalinvasive Keramik-Ästhetik, vollkeramischen Zahnersatz und die einfühlsame Betreuung von Angstpatienten.',
+        doc_2_role: 'Implantologie & Chirurgie',
+        doc_2_bio: 'Tätigkeitsschwerpunkt 3D-navigierte Implantologie, schonender Knochenaufbau und mikroskopische Wurzelkanalbehandlungen.',
+        doc_3_role: 'Prophylaxe & Parodontologie',
+        doc_3_bio: 'Expertin für sanfte Biofilm-Therapie (GBT), langfristigen Zahnerhalt und individuelle Vorsorgekonzepte für jedes Alter.',
+        rev_eyebrow: 'Patientenstimmen',
+        rev_title: 'Vertrauen, das man spürt.',
+        rev_badge: 'bei Google (310+ Bewertungen)',
+        rev_1: '„Ich war jahrelang Angstpatientin. Frau Dr. Lindemann hat jeden Schritt ruhig erklärt, der 3D-Scan war völlig angenehm und ich habe kaum etwas gespürt.“',
+        rev_2: '„Wunderschöne, ruhige Praxis ohne typischen Zahnarztgeruch. Kaum Wartezeit und eine absolut schmerzfreie professionelle Zahnreinigung.“',
+        rev_3: '„Mein Implantat wurde 3D-geplant und sitzt perfekt. Sehr transparente Kostenaufstellung von Anfang an – klare Empfehlung.“',
+        loc_eyebrow: 'Standort & Sprechzeiten',
+        loc_title: 'Zentral am Centro Oberhausen.',
+        loc_hours: 'Sprechzeiten',
+        day_mo_do: 'Mo, Di, Do',
+        day_mi_fr: 'Mi & Fr',
+        day_sa_so: 'Sa & So',
+        closed: 'Geschlossen',
+        loc_direct: 'Direktkontakt',
+        loc_emergency: '<strong>Zahnärztlicher Notdienst NRW:</strong> 01805 / 986700',
+        loc_park: 'Kostenfreie Parkhäuser direkt nebenan • Aufzug im Haus.',
+        loc_maps: 'Google Maps',
+        status_open: 'Jetzt geöffnet',
+        status_closed: 'Derzeit geschlossen',
+        footer_sub: 'Zahnmedizin & Ästhetik • Oberhausen (Demo-Website)',
+        imprint: 'Impressum',
+        privacy: 'Datenschutz',
+        book_title: 'Termin anfragen',
+        book_tr_label: 'Gewünschte Leistung',
+        book_ins_label: 'Versicherung',
+        book_time_label: 'Wunschzeit',
+        book_name_label: 'Ihr Name *',
+        book_contact_label: 'Telefon oder E-Mail *',
+        book_error: 'Bitte geben Sie Ihren Namen und eine Kontaktmöglichkeit an.',
+        book_submit: 'Termin unverbindlich anfragen',
+        book_ok_t: 'Anfrage erhalten!',
+        book_ok_d: 'Vielen Dank. Unser Empfang meldet sich kurzfristig mit konkreten Terminvorschlägen bei Ihnen.',
+        close: 'Schließen'
+      },
+      en: {
+        brand_sub: 'Dentistry & Aesthetics',
+        nav_treatments: 'Treatments',
+        nav_journey: 'Patient Journey',
+        nav_team: 'Doctors',
+        nav_reviews: 'Reviews',
+        nav_contact: 'Contact',
+        nav_cta: 'Book Appointment',
+        hero_badge: 'Oberhausen • Public & Private Insurance',
+        hero_title: 'Precision Dentistry.<br/><span class="italic text-sage-200 font-normal">Calm, gentle &amp; aesthetic.</span>',
+        hero_sub: 'We combine digital 3D diagnostics with empathetic, unhurried care – for naturally radiant teeth that stay healthy for life.',
+        hero_cta_1: 'Book Online Appointment',
+        hero_cta_2: 'Explore Treatments',
+        hero_trust_1: '<strong class="text-white">4.9</strong> on Google (310+)',
+        hero_trust_2: 'Specialized in anxious patients',
+        stage_label: '3D Intraoral Scan & Ceramic Aesthetics',
+        stat_1: 'Years of clinical experience',
+        stat_2: 'Patient rating (310+)',
+        stat_3: 'Digital & impression-free',
+        stat_4: 'Avg. waiting time by appointment',
+        tr_eyebrow: 'Treatments',
+        tr_title: 'Dentistry at the highest standard – clearly explained.',
+        tab_aesthetik: 'Aesthetics & Veneers',
+        tab_implantologie: 'Implantology',
+        tab_prophylaxe: 'Prophylaxis',
+        tab_aligner: 'Clear Aligners',
+        tab_endodontie: 'Tooth Preservation',
+        tr_book_cta: 'Book Consultation',
+        tr_warranty: 'Master Lab in NRW • Biocompatible Materials',
+        step_eyebrow: 'Your Visit',
+        step_title: 'Transparent, calm & without surprises.',
+        step_1_t: 'Unhurried Consultation',
+        step_1_d: 'We listen carefully to your goals or concerns and take the time you need without rushing.',
+        step_2_t: '3D Diagnostics',
+        step_2_d: 'Low-radiation digital X-rays and impression-free intraoral scans provide pinpoint accuracy.',
+        step_3_t: 'Clear Treatment Plan',
+        step_3_d: 'Every option is explained clearly alongside a transparent cost overview upfront.',
+        step_4_t: 'Gentle Treatment',
+        step_4_d: 'Pain-minimized therapy with modern anesthesia and structured follow-up care.',
+        team_eyebrow: 'Our Doctors',
+        team_title: 'Expertise meets empathy.',
+        team_sub: 'Dedicated specialists, ongoing clinical training, and a calm environment ensure you always feel in safe hands.',
+        doc_1_role: 'Practice Lead • Aesthetics',
+        doc_1_bio: 'Specialized in minimally invasive ceramic aesthetics, all-ceramic restorations, and gentle care for anxious patients.',
+        doc_2_role: 'Implantology & Surgery',
+        doc_2_bio: 'Focused on 3D-guided implantology, gentle bone augmentation, and microscopic root canal therapy.',
+        doc_3_role: 'Prophylaxis & Periodontology',
+        doc_3_bio: 'Expert in gentle Guided Biofilm Therapy (GBT), long-term tooth preservation, and tailored prevention.',
+        rev_eyebrow: 'Patient Reviews',
+        rev_title: 'Trust you can feel.',
+        rev_badge: 'on Google (310+ Reviews)',
+        rev_1: '“I was an anxious patient for years. Dr. Lindemann calmly explained every step, the 3D scan was completely comfortable, and I barely felt a thing.”',
+        rev_2: '“Beautiful, calm clinic without that typical dentist smell. Almost no waiting time and a completely painless professional cleaning.”',
+        rev_3: '“My implant was planned in 3D and fits perfectly. Very transparent cost breakdown right from the start – highly recommended.”',
+        loc_eyebrow: 'Location & Hours',
+        loc_title: 'Central at Centro Oberhausen.',
+        loc_hours: 'Opening Hours',
+        day_mo_do: 'Mon, Tue, Thu',
+        day_mi_fr: 'Wed & Fri',
+        day_sa_so: 'Sat & Sun',
+        closed: 'Closed',
+        loc_direct: 'Direct Contact',
+        loc_emergency: '<strong>Dental Emergency Service NRW:</strong> 01805 / 986700',
+        loc_park: 'Free parking garages right next door • Elevator access.',
+        loc_maps: 'Google Maps',
+        status_open: 'Open now',
+        status_closed: 'Currently closed',
+        footer_sub: 'Dentistry & Aesthetics • Oberhausen (Demo Website)',
+        imprint: 'Imprint',
+        privacy: 'Privacy Policy',
+        book_title: 'Request Appointment',
+        book_tr_label: 'Preferred Treatment',
+        book_ins_label: 'Insurance',
+        book_time_label: 'Preferred Time',
+        book_name_label: 'Your Name *',
+        book_contact_label: 'Phone or Email *',
+        book_error: 'Please enter your name and contact details.',
+        book_submit: 'Send Non-Binding Request',
+        book_ok_t: 'Request Received!',
+        book_ok_d: 'Thank you. Our reception team will reach out shortly with available appointment slots.',
+        close: 'Close'
+      }
+    };
+
+    function selectTreatment(key) {
+      activeTreatmentKey = key;
+      const item = treatmentsData[currentLang][key];
+      if (!item) return;
+
+      document.querySelectorAll('.tr-tab').forEach(btn => {
+        btn.className = 'tr-tab px-5 py-3 rounded-full text-sm font-medium transition-all bg-white text-petrol-900/75 border border-petrol-900/10 hover:border-petrol-900/30';
+      });
+      const activeBtn = document.getElementById('tab-' + key);
+      if (activeBtn) {
+        activeBtn.className = 'tr-tab px-5 py-3 rounded-full text-sm font-medium transition-all bg-petrol-900 text-white shadow-md';
+      }
+
+      document.getElementById('tr-heading').textContent = item.title;
+      document.getElementById('tr-duration').textContent = item.duration;
+      document.getElementById('tr-coverage').textContent = item.coverage;
+      document.getElementById('tr-desc').textContent = item.desc;
+      document.getElementById('tr-highlight-num').textContent = item.highlightNum;
+      document.getElementById('tr-highlight-label').textContent = item.highlightLabel;
+      document.getElementById('tr-book-btn').onclick = () => openBookingModal(item.bookingValue);
+
+      const list = document.getElementById('tr-points');
+      list.innerHTML = item.points.map(pt => `
+        <li class="flex items-start gap-3 text-sm text-petrol-900/80">
+          <svg class="w-5 h-5 text-sage-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>${pt}</span>
+        </li>
+      `).join('');
+    }
+
+    function updateOpenStatus() {
+      const now = new Date();
+      const day = now.getDay();
+      const mins = now.getHours() * 60 + now.getMinutes();
+      let isOpen = false;
+      if ((day === 1 || day === 2 || day === 4) && mins >= 480 && mins < 1080) isOpen = true;
+      if ((day === 3 || day === 5) && mins >= 480 && mins < 840) isOpen = true;
+
+      const badge = document.getElementById('live-status-badge');
+      const dot = document.getElementById('live-status-dot');
+      const text = document.getElementById('live-status-text');
+      if (!badge || !dot || !text) return;
+
+      if (isOpen) {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sage-50 text-sage-700 border border-sage-200';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-sage-600 animate-pulse';
+        text.textContent = i18n[currentLang].status_open;
+      } else {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-alabaster text-petrol-900/60 border border-petrol-900/15';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-petrol-900/40';
+        text.textContent = i18n[currentLang].status_closed;
+      }
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        const val = i18n[lang][key];
+        if (!val) return;
+        if (val.includes('<')) el.innerHTML = val;
+        else el.textContent = val;
+      });
+
+      [['lang-de', 'lang-en'], ['lang-de-mob', 'lang-en-mob']].forEach(([deId, enId]) => {
+        const deBtn = document.getElementById(deId);
+        const enBtn = document.getElementById(enId);
+        if (!deBtn || !enBtn) return;
+        if (lang === 'de') {
+          deBtn.classList.add('bg-white', 'text-petrol-950');
+          deBtn.classList.remove('text-white/70');
+          enBtn.classList.remove('bg-white', 'text-petrol-950');
+          enBtn.classList.add('text-white/70');
+        } else {
+          enBtn.classList.add('bg-white', 'text-petrol-950');
+          enBtn.classList.remove('text-white/70');
+          deBtn.classList.remove('bg-white', 'text-petrol-950');
+          deBtn.classList.add('text-white/70');
+        }
+      });
+
+      selectTreatment(activeTreatmentKey);
+      updateOpenStatus();
+    }
+
+    // Interactive 3D Mouse Tilt for Tooth Studio Stage
+    const stage = document.getElementById('tooth-stage');
+    if (stage) {
+      stage.addEventListener('mousemove', (e) => {
+        const rect = stage.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        document.documentElement.style.setProperty('--mouse-ry', `${(x * 24).toFixed(2)}deg`);
+        document.documentElement.style.setProperty('--mouse-rx', `${(-y * 18).toFixed(2)}deg`);
+      });
+      stage.addEventListener('mouseleave', () => {
+        document.documentElement.style.setProperty('--mouse-ry', '0deg');
+        document.documentElement.style.setProperty('--mouse-rx', '0deg');
+      });
+    }
+
+    // Scroll Progress Bar
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      const bar = document.getElementById('scroll-progress');
+      if (bar) bar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+    }, { passive: true });
+
+    // Mobile Menu
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const drawer = document.getElementById('mobile-drawer');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+    menuBtn.addEventListener('click', () => {
+      const hidden = drawer.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden', !hidden);
+      iconClose.classList.toggle('hidden', hidden);
+    });
+    function closeMobileMenu() {
+      drawer.classList.add('hidden');
+      iconOpen.classList.remove('hidden');
+      iconClose.classList.add('hidden');
+    }
+
+    // Modals
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) { el.classList.add('active'); document.body.style.overflow = 'hidden'; }
+    }
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) { el.classList.remove('active'); document.body.style.overflow = ''; }
+    }
+    function closeModalOnBackdrop(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+    function openBookingModal(treatmentVal) {
+      const select = document.getElementById('b-treatment');
+      if (treatmentVal && select) select.value = treatmentVal;
+      openModal('booking-modal');
+    }
+
+    // Booking Form
+    const bookingForm = document.getElementById('booking-form');
+    const bookingError = document.getElementById('booking-error');
+    const bookingSuccess = document.getElementById('booking-success');
+    bookingForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('b-name').value.trim();
+      const contact = document.getElementById('b-contact').value.trim();
+      if (!name || !contact) {
+        bookingError.classList.remove('hidden');
+        return;
+      }
+      bookingError.classList.add('hidden');
+      bookingForm.classList.add('hidden');
+      bookingSuccess.classList.remove('hidden');
+    });
+    function resetBookingModal() {
+      bookingForm.reset();
+      bookingSuccess.classList.add('hidden');
+      bookingForm.classList.remove('hidden');
+      closeModal('booking-modal');
+    }
+
+    // Scroll Reveal & Counters
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+    const counterObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = parseFloat(el.getAttribute('data-target'));
+        const decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+        const start = performance.now();
+        function tick(now) {
+          const p = Math.min((now - start) / 1100, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          const val = target * eased;
+          el.textContent = decimals > 0 ? val.toFixed(decimals).replace('.', currentLang === 'de' ? ',' : '.') : Math.floor(val);
+          if (p < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+        counterObs.unobserve(el);
+      });
+    }, { threshold: 0.4 });
+    document.querySelectorAll('.counter').forEach(el => counterObs.observe(el));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-backdrop.active').forEach(m => {
+          m.classList.remove('active');
+          document.body.style.overflow = '';
+        });
+      }
+    });
+
+    // Init
+    selectTreatment('aesthetik');
+    updateOpenStatus();
+  </script>
+</body>
+</html>

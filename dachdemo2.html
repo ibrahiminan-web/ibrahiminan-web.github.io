@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dachwerk Meisterbetrieb GmbH | Architektonische Dachkunst in Oberhausen &amp; NRW</title>
+  <meta name="description" content="Dachwerk Meisterbetrieb GmbH in Oberhausen: Steildach, Flachdach, energetische Dachsanierung, Photovoltaik-Integration, Dachfenster & 24/7 Sturmschaden-Notdienst." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            archDark: '#0A0D12',
+            archSurface: '#11161F',
+            archCard: '#161D29',
+            terracotta: {
+              400: '#E87A56',
+              500: '#D95D39',
+              600: '#C24B28',
+              700: '#9E3A1C',
+            },
+            offWhite: '#F8FAFC',
+          },
+          boxShadow: {
+            'glass': '0 12px 40px -12px rgba(0, 0, 0, 0.55)',
+            'terra': '0 14px 36px -10px rgba(217, 93, 57, 0.45)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Three.js r128 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    :root {
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0A0D12;
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Top Scroll Progress Bar */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2.5px;
+      width: 0%;
+      background: linear-gradient(90deg, #D95D39, #E87A56, #FBBF24);
+      z-index: 100;
+      transition: width 0.08s linear;
+    }
+
+    /* Architectural Glassmorphism */
+    .glass-nav {
+      background: rgba(10, 13, 18, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .glass-panel {
+      background: rgba(17, 22, 31, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Smooth Staggered Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s var(--ease-out-expo), transform 0.85s var(--ease-out-expo);
+      will-change: opacity, transform;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 80ms; }
+    .reveal-delay-2 { transition-delay: 160ms; }
+    .reveal-delay-3 { transition-delay: 240ms; }
+
+    /* Physics-Damped 3D Bento Tilt Card + Mouse Spotlight */
+    .bento-tilt {
+      position: relative;
+      transform-style: preserve-3d;
+      will-change: transform;
+      overflow: hidden;
+    }
+    .bento-spotlight {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(217, 93, 57, 0.13), transparent 60%);
+    }
+    .bento-tilt:hover .bento-spotlight {
+      opacity: 1;
+    }
+
+    /* Custom Range Slider */
+    input[type="range"].arch-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      outline: none;
+    }
+    input[type="range"].arch-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #D95D39;
+      border: 3px solid #F8FAFC;
+      cursor: pointer;
+      box-shadow: 0 2px 12px rgba(217, 93, 57, 0.55);
+      transition: transform 0.18s var(--ease-out-expo);
+    }
+    input[type="range"].arch-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.16);
+    }
+
+    /* 3D Canvas Container */
+    #roof-3d-container {
+      cursor: grab;
+      touch-action: pan-y;
+    }
+    #roof-3d-container:active {
+      cursor: grabbing;
+    }
+
+    /* Before/After Architectural Comparison Slider */
+    .ba-stage {
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+    .ba-layer-before {
+      position: absolute;
+      inset: 0;
+      clip-path: inset(0 50% 0 0);
+      will-change: clip-path;
+    }
+    .ba-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: rgba(248, 250, 252, 0.92);
+      transform: translateX(-50%);
+      cursor: ew-resize;
+      z-index: 25;
+      box-shadow: 0 0 18px rgba(0, 0, 0, 0.7);
+    }
+    .ba-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 46px;
+      height: 46px;
+      border-radius: 9999px;
+      background: #D95D39;
+      border: 3px solid #F8FAFC;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      transition: transform 0.15s ease;
+    }
+    .ba-divider:hover .ba-knob {
+      transform: translate(-50%, -50%) scale(1.08);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-terracotta-500 selection:text-white">
+
+  <!-- Top Scroll Progress Bar -->
+  <div id="scroll-progress"></div>
+
+  <!-- ==================== 1. STICKY GLASSMORPHISM NAVIGATION ==================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 glass-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <a href="#hero" class="flex items-center gap-3.5 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-terracotta-500 to-terracotta-700 flex items-center justify-center shadow-terra group-hover:scale-105 transition-transform duration-300">
+            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10.5L12 3l9 7.5" />
+              <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
+              <path d="M9 21v-6h6v6" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="font-display font-extrabold text-base sm:text-lg tracking-tight text-white block">DACHWERK</span>
+            <span class="text-[10px] uppercase tracking-[0.22em] text-slate-400 font-semibold block">Meisterbetrieb GmbH</span>
+          </div>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
+          <a href="#konfigurator" class="hover:text-white transition-colors">3D-Konfigurator</a>
+          <a href="#leistungen" class="hover:text-white transition-colors">Leistungen</a>
+          <a href="#vorher-nachher" class="hover:text-white transition-colors">Vorher / Nachher</a>
+          <a href="#kostenrechner" class="hover:text-white transition-colors">Kostenrechner</a>
+          <a href="#ablauf" class="hover:text-white transition-colors">Ablauf</a>
+          <a href="#kontakt" class="hover:text-white transition-colors">Kontakt</a>
+        </nav>
+
+        <!-- Desktop Actions -->
+        <div class="hidden md:flex items-center gap-3">
+          <a href="#notdienst" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 hover:bg-red-500/20 text-xs font-semibold transition-all">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
+            </span>
+            24/7 Notdienst
+          </a>
+          <a href="#kontakt" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-400 text-white text-sm font-semibold shadow-terra transition-all hover:-translate-y-0.5">
+            Beratung anfragen
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" aria-label="Menü öffnen" class="lg:hidden p-2.5 rounded-xl bg-archSurface border border-white/10 text-slate-200 hover:text-white">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-archDark/95 backdrop-blur-xl border-b border-white/10 px-4 pt-2 pb-6 space-y-2">
+      <a href="#konfigurator" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-archSurface text-sm font-medium">3D-Konfigurator</a>
+      <a href="#leistungen" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-archSurface text-sm font-medium">Leistungen</a>
+      <a href="#vorher-nachher" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-archSurface text-sm font-medium">Vorher / Nachher</a>
+      <a href="#kostenrechner" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-archSurface text-sm font-medium">Kostenrechner</a>
+      <a href="#ablauf" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-archSurface text-sm font-medium">Ablauf</a>
+      <a href="#kontakt" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-archSurface text-sm font-medium">Kontakt</a>
+      <div class="pt-3 grid grid-cols-2 gap-3">
+        <a href="#notdienst" class="mobile-link flex items-center justify-center gap-2 py-3 rounded-xl bg-red-500/15 border border-red-500/30 text-red-300 text-xs font-semibold">
+          24/7 Notdienst
+        </a>
+        <a href="#kontakt" class="mobile-link flex items-center justify-center gap-2 py-3 rounded-xl bg-terracotta-500 text-white text-xs font-semibold">
+          Angebot anfragen
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. HERO + REALISTIC 3D ARCHITECTURAL CONFIGURATOR ==================== -->
+  <section id="hero" class="relative pt-28 pb-20 lg:pt-32 lg:pb-24 overflow-hidden">
+    <!-- Subtle Architectural Ambient Glows -->
+    <div class="absolute inset-0 pointer-events-none">
+      <div class="absolute -top-32 -left-32 w-[540px] h-[540px] bg-terracotta-500/10 rounded-full blur-[120px]"></div>
+      <div class="absolute top-1/4 -right-24 w-[620px] h-[620px] bg-sky-500/8 rounded-full blur-[130px]"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+
+        <!-- Left Column: High-End Architectural Copy -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-archSurface border border-white/10 text-[11px] font-semibold text-terracotta-400 tracking-[0.14em] uppercase">
+            <span class="w-1.5 h-1.5 rounded-full bg-terracotta-400"></span>
+            Meisterbetrieb in Oberhausen &amp; NRW
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl xl:text-[54px] font-extrabold text-white leading-[1.06] tracking-tight">
+            Architektonische <span class="text-transparent bg-clip-text bg-gradient-to-r from-terracotta-400 via-terracotta-500 to-amber-300">Dachkunst</span> mit Substanz.
+          </h1>
+
+          <p class="text-slate-400 text-base leading-relaxed">
+            Dachwerk Meisterbetrieb GmbH vereint präzises deutsches Dachdeckerhandwerk mit modernster Gebäudeenergie- und Photovoltaik-Technik. Langlebig, sturmsicher und mit 10 Jahren Meister-Gewährleistung.
+          </p>
+
+          <!-- Primary CTAs -->
+          <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+            <a href="#kostenrechner" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-400 text-white font-semibold text-sm shadow-terra transition-all hover:-translate-y-0.5">
+              <i data-lucide="calculator" class="w-4 h-4"></i>
+              Kosten &amp; Förderung berechnen
+            </a>
+            <a href="tel:+492088472900" class="inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl bg-archSurface hover:bg-archCard border border-white/10 text-white font-semibold text-sm transition-all">
+              <i data-lucide="phone" class="w-4 h-4 text-terracotta-400"></i>
+              0208 / 847 29 00
+            </a>
+          </div>
+
+          <!-- Compact Architectural Trust Row -->
+          <div class="grid grid-cols-3 gap-3 pt-5 border-t border-white/10">
+            <div>
+              <div class="font-display text-2xl font-extrabold text-white"><span class="counter" data-target="28">0</span>+</div>
+              <p class="text-xs text-slate-400 mt-0.5">Jahre Meisterbetrieb</p>
+            </div>
+            <div>
+              <div class="font-display text-2xl font-extrabold text-terracotta-400"><span class="counter" data-target="1450">0</span>+</div>
+              <p class="text-xs text-slate-400 mt-0.5">Projekte in NRW</p>
+            </div>
+            <div>
+              <div class="font-display text-2xl font-extrabold text-white">4,9<span class="text-terracotta-400 text-lg">★</span></div>
+              <p class="text-xs text-slate-400 mt-0.5">Google-Bewertung</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Upgraded Interactive 3D Three.js Roof Configurator -->
+        <div id="konfigurator" class="lg:col-span-7 scroll-mt-24">
+          <div class="relative rounded-3xl overflow-hidden border border-white/10 bg-archSurface shadow-glass">
+
+            <!-- Top Overlay HUD: Camera Presets & Live PV Telemetry -->
+            <div class="absolute top-3.5 left-3.5 right-3.5 z-20 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+              <!-- Camera Presets -->
+              <div class="flex flex-wrap items-center gap-1.5 pointer-events-auto">
+                <button type="button" data-cam="overview" class="cam-preset-btn active px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-terracotta-500 text-white shadow transition-all">Gesamtansicht</button>
+                <button type="button" data-cam="pv" class="cam-preset-btn px-2.5 py-1.5 rounded-lg text-[11px] font-semibold glass-panel text-slate-200 hover:text-white transition-all">PV-Anlage</button>
+                <button type="button" data-cam="window" class="cam-preset-btn px-2.5 py-1.5 rounded-lg text-[11px] font-semibold glass-panel text-slate-200 hover:text-white transition-all">Dachfenster</button>
+                <button type="button" data-cam="gutter" class="cam-preset-btn px-2.5 py-1.5 rounded-lg text-[11px] font-semibold glass-panel text-slate-200 hover:text-white transition-all">Traufe &amp; Rinne</button>
+              </div>
+
+              <!-- Live PV Telemetry HUD -->
+              <div id="pv-hud" class="glass-panel px-3 py-1.5 rounded-xl flex items-center gap-2.5 transition-all duration-300">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <div class="text-[11px] leading-tight">
+                  <span class="text-white font-bold block">9,6 kWp Solardach</span>
+                  <span class="text-emerald-300 font-medium">ca. 1.850 € / Jahr Ersparnis</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3D WebGL Canvas Container -->
+            <div id="roof-3d-container" class="w-full h-[380px] sm:h-[440px] relative"></div>
+
+            <!-- Bottom Hint -->
+            <div class="absolute bottom-[168px] sm:bottom-[138px] right-4 z-10 pointer-events-none hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-archDark/65 border border-white/10 text-[10px] text-slate-300">
+              <i data-lucide="move-3d" class="w-3 h-3 text-terracotta-400"></i>
+              Ziehen zum Drehen (Smooth Orbit)
+            </div>
+
+            <!-- Interactive 3D Material, PV & Time-of-Day Control Bar -->
+            <div class="p-4 sm:p-5 bg-archSurface/95 border-t border-white/10 space-y-3.5">
+              <!-- Row 1: 4 Realistic Tile Materials -->
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <span class="text-[11px] font-bold uppercase tracking-[0.15em] text-slate-400">Ziegel-Material:</span>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" data-mat="anthrazit" class="mat-btn active flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-archCard text-white border border-terracotta-500 transition-all">
+                    <span class="w-3 h-3 rounded-full bg-[#2A303C] border border-white/25"></span>
+                    Anthrazit Matt
+                  </button>
+                  <button type="button" data-mat="naturrot" class="mat-btn flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-archDark/70 text-slate-300 border border-white/10 hover:border-white/25 transition-all">
+                    <span class="w-3 h-3 rounded-full bg-[#B84A27] border border-white/25"></span>
+                    Naturrot Ton
+                  </button>
+                  <button type="button" data-mat="schiefer" class="mat-btn flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-archDark/70 text-slate-300 border border-white/10 hover:border-white/25 transition-all">
+                    <span class="w-3 h-3 rounded-full bg-[#4B5563] border border-white/25"></span>
+                    Schiefergrau
+                  </button>
+                  <button type="button" data-mat="edelengobe" class="mat-btn flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-archDark/70 text-slate-300 border border-white/10 hover:border-white/25 transition-all">
+                    <span class="w-3 h-3 rounded-full bg-[#111318] border border-white/40"></span>
+                    Tiefschwarz Engobe
+                  </button>
+                </div>
+              </div>
+
+              <!-- Row 2: PV Toggle + 3 Time-of-Day Presets -->
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 pt-2.5 border-t border-white/10">
+                <!-- PV Toggle -->
+                <button type="button" id="toggle-pv-btn" class="flex items-center justify-between gap-3 px-3.5 py-2 rounded-xl bg-archDark border border-white/10 hover:border-terracotta-500/60 transition-all">
+                  <span class="flex items-center gap-2 text-xs font-semibold text-white">
+                    <i data-lucide="zap" class="w-3.5 h-3.5 text-terracotta-400"></i>
+                    Photovoltaik-Module
+                  </span>
+                  <span id="pv-badge" class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">AKTIV</span>
+                </button>
+
+                <!-- Time of Day Segmented Control -->
+                <div class="flex items-center gap-1 p-1 rounded-xl bg-archDark border border-white/10">
+                  <button type="button" data-time="day" class="time-btn active flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-archCard text-white transition-all">Tageslicht</button>
+                  <button type="button" data-time="golden" class="time-btn flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-white transition-all">Goldene Stunde</button>
+                  <button type="button" data-time="dusk" class="time-btn flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-white transition-all">Abend</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. LEISTUNGEN IM MODERNEN BENTO-GRID (PHYSICS 3D TILT) ==================== -->
+  <section id="leistungen" class="py-20 lg:py-28 bg-offWhite text-archDark scroll-mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-14 reveal">
+        <span class="text-terracotta-600 font-bold text-xs uppercase tracking-[0.2em]">Fachbereiche</span>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-archDark mt-2.5 tracking-tight">
+          Präzision über jedem Quadratmeter.
+        </h2>
+        <p class="text-slate-600 mt-3.5 text-base sm:text-lg">
+          Sechs spezialisierte Leistungsbereiche nach aktuellen ZVDH-Fachregeln – alles koordiniert aus einer Meisterhand.
+        </p>
+      </div>
+
+      <!-- Bento Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-6 gap-5">
+        <!-- Card 1 (Wide Featured: 4 cols) -->
+        <div class="bento-tilt reveal md:col-span-4 rounded-3xl bg-archDark text-white p-7 sm:p-8 border border-slate-800 shadow-xl flex flex-col justify-between">
+          <div class="bento-spotlight"></div>
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-12 h-12 rounded-2xl bg-terracotta-500/15 border border-terracotta-500/30 text-terracotta-400 flex items-center justify-center">
+                <i data-lucide="home" class="w-6 h-6"></i>
+              </div>
+              <span class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300">Kernkompetenz</span>
+            </div>
+            <h3 class="font-display text-2xl font-bold mb-3">Steildach &amp; Energetische Sanierung</h3>
+            <p class="text-slate-400 text-sm sm:text-base leading-relaxed max-w-xl">
+              Komplette Neueindeckungen mit gebrannten Tonziegeln, Naturschiefer oder Edelengobe – kombiniert mit hochwirksamer Aufsparrendämmung nach GEG und bis zu 20 % staatlicher BAFA/KfW-Förderung.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 mt-6 pt-5 border-t border-white/10 text-xs text-slate-300">
+            <span class="px-3 py-1 rounded-lg bg-white/5">Aufsparrendämmung</span>
+            <span class="px-3 py-1 rounded-lg bg-white/5">Sturmsichere Verklammerung</span>
+            <span class="px-3 py-1 rounded-lg bg-white/5">Fördermittel-Service</span>
+          </div>
+        </div>
+
+        <!-- Card 2 (2 cols) -->
+        <div class="bento-tilt reveal reveal-delay-1 md:col-span-2 rounded-3xl bg-white p-7 border border-slate-200/90 shadow-lg flex flex-col justify-between">
+          <div class="bento-spotlight"></div>
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-archDark text-terracotta-400 flex items-center justify-center mb-6">
+              <i data-lucide="layers" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-archDark mb-2.5">Flachdach &amp; Abdichtung</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Nahtlose EPDM-Folien, mehrlagige Bitumenbahnen und extensive Dachbegrünungen für Wohnhäuser, Garagen und Gewerbehallen.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 text-xs font-semibold text-terracotta-600 flex items-center gap-1.5">
+            Inkl. Gefälledämmung &amp; Lichtkuppeln
+          </div>
+        </div>
+
+        <!-- Card 3 (2 cols) -->
+        <div class="bento-tilt reveal md:col-span-2 rounded-3xl bg-white p-7 border border-slate-200/90 shadow-lg flex flex-col justify-between">
+          <div class="bento-spotlight"></div>
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-archDark text-terracotta-400 flex items-center justify-center mb-6">
+              <i data-lucide="sun" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-archDark mb-2.5">Photovoltaik-Integration</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Ästhetische Full-Black Aufdach- und Indach-Solarsysteme – garantiert regendicht montiert ohne Beschädigung der Unterkonstruktion.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 text-xs font-semibold text-slate-700">
+            Statik- &amp; Dachcheck inklusive
+          </div>
+        </div>
+
+        <!-- Card 4 (2 cols) -->
+        <div class="bento-tilt reveal reveal-delay-1 md:col-span-2 rounded-3xl bg-white p-7 border border-slate-200/90 shadow-lg flex flex-col justify-between">
+          <div class="bento-spotlight"></div>
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-archDark text-terracotta-400 flex items-center justify-center mb-6">
+              <i data-lucide="maximize-2" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-archDark mb-2.5">Dachfenster &amp; Gauben</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Geschulter Velux- &amp; Roto-Fachpartner: Sauberer Fenstertausch an einem Tag, inklusive Solar-Rollläden und Hitzeschutz.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 text-xs font-semibold text-slate-700">
+            Mehr Tageslicht &amp; Wohnkomfort
+          </div>
+        </div>
+
+        <!-- Card 5 (2 cols) -->
+        <div class="bento-tilt reveal reveal-delay-2 md:col-span-2 rounded-3xl bg-white p-7 border border-slate-200/90 shadow-lg flex flex-col justify-between">
+          <div class="bento-spotlight"></div>
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-archDark text-terracotta-400 flex items-center justify-center mb-6">
+              <i data-lucide="wrench" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-archDark mb-2.5">Bauklempnerei</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Maßgefertigte Blecharbeiten aus eigener Werkstatt: Titanzink- und Kupfer-Dachrinnen, Kamineinfassungen und Stehfalz-Fassaden.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 text-xs font-semibold text-slate-700">
+            Zink, Kupfer &amp; Aluminium
+          </div>
+        </div>
+
+        <!-- Card 6 (Full-Width Subtle Modern 24/7 Emergency Banner) -->
+        <div id="notdienst" class="bento-tilt reveal md:col-span-6 rounded-3xl bg-gradient-to-r from-archDark via-archSurface to-terracotta-700/90 text-white p-7 sm:p-8 border border-white/10 shadow-xl scroll-mt-24">
+          <div class="bento-spotlight"></div>
+          <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+            <div class="space-y-2 max-w-2xl">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/20 border border-red-400/35 text-red-200 text-[11px] font-bold uppercase tracking-wider">
+                <span class="w-2 h-2 rounded-full bg-red-400 animate-ping"></span>
+                24/7 Sturmschaden- &amp; Leckage-Notdienst
+              </div>
+              <h3 class="font-display text-2xl sm:text-3xl font-extrabold">
+                Dach undicht? In 60 Minuten in Oberhausen &amp; Umgebung vor Ort.
+              </h3>
+              <p class="text-slate-300 text-sm">
+                Sofortige Notabdichtung bei Wassereintritt oder Sturmschäden – inklusive rechtssicherer Fotodokumentation für Ihre Gebäudeversicherung.
+              </p>
+            </div>
+            <a href="tel:+492088472999" class="inline-flex items-center gap-3 px-7 py-4 rounded-2xl bg-white text-archDark hover:bg-slate-100 font-display font-extrabold text-base sm:text-lg shadow-xl transition-transform hover:scale-105 shrink-0">
+              <i data-lucide="phone-call" class="w-5 h-5 text-terracotta-600"></i>
+              0208 / 847 29 99
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. EHRLICHER VORHER-/NACHHER-VERGLEICH (ARCHITEKTUR-SZENE) ==================== -->
+  <section id="vorher-nachher" class="py-20 lg:py-28 bg-archDark relative scroll-mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center mb-12 reveal">
+        <span class="text-terracotta-400 font-bold text-xs uppercase tracking-[0.2em]">Sanierung im Detail</span>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mt-2.5 tracking-tight">
+          Vorher &amp; Nachher: Echte bauliche Verwandlung
+        </h2>
+        <p class="text-slate-400 mt-3.5 text-base">
+          Bewegen Sie den Regler, um die konstruktiven Unterschiede zwischen einem sanierungsbedürftigen Altbestand und unserem modernen Energiedach direkt zu vergleichen.
+        </p>
+      </div>
+
+      <!-- Interactive Architectural Comparison Stage -->
+      <div class="max-w-5xl mx-auto reveal">
+        <div id="ba-stage" class="ba-stage rounded-3xl border border-white/15 shadow-glass aspect-[16/9] min-h-[300px] bg-archSurface">
+
+          <!-- NACHHER (Right / Base Layer): Modern Anthracite Roof, PV, Panoramic Skylight, Shiny Zinc Gutter -->
+          <svg viewBox="0 0 1200 675" class="w-full h-full block" preserveAspectRatio="xMidYMid slice" aria-label="Nachher: Modern saniertes Anthrazit-Energiedach">
+            <defs>
+              <linearGradient id="skyAfter" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0F172A" />
+                <stop offset="55%" stop-color="#1E3A5F" />
+                <stop offset="100%" stop-color="#385B7F" />
+              </linearGradient>
+              <linearGradient id="roofAfterGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2D3542" />
+                <stop offset="100%" stop-color="#1B212A" />
+              </linearGradient>
+              <linearGradient id="zincGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#E2E8F0" />
+                <stop offset="50%" stop-color="#94A3B8" />
+                <stop offset="100%" stop-color="#64748B" />
+              </linearGradient>
+              <linearGradient id="glassAfter" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.85" />
+                <stop offset="45%" stop-color="#0284C7" stop-opacity="0.65" />
+                <stop offset="100%" stop-color="#0F172A" stop-opacity="0.9" />
+              </linearGradient>
+              <pattern id="tilesAfter" width="32" height="24" patternUnits="userSpaceOnUse">
+                <rect width="32" height="24" fill="url(#roofAfterGrad)" />
+                <path d="M0 23 H32 M16 0 V24" stroke="#0F131A" stroke-width="1.5" opacity="0.7" />
+                <path d="M2 2 H14 M18 2 H30" stroke="#475569" stroke-width="1" opacity="0.35" />
+              </pattern>
+              <pattern id="pvCells" width="24" height="24" patternUnits="userSpaceOnUse">
+                <rect width="24" height="24" fill="#0B1120" />
+                <path d="M0 24 H24 M24 0 V24" stroke="#334155" stroke-width="1" />
+              </pattern>
+            </defs>
+
+            <!-- Sky & Subtle Sun -->
+            <rect width="1200" height="675" fill="url(#skyAfter)" />
+            <circle cx="980" cy="120" r="56" fill="#FDE68A" opacity="0.18" />
+            <circle cx="980" cy="120" r="28" fill="#FEF3C7" opacity="0.35" />
+
+            <!-- Freshly Plastered Modern Facade -->
+            <rect x="160" y="425" width="880" height="250" fill="#F1F5F9" />
+            <rect x="160" y="425" width="880" height="14" fill="#CBD5E1" />
+            <!-- Modern Ground Floor Windows -->
+            <rect x="240" y="485" width="160" height="125" rx="3" fill="#1E293B" />
+            <rect x="250" y="495" width="140" height="105" fill="url(#glassAfter)" />
+            <rect x="520" y="485" width="210" height="125" rx="3" fill="#1E293B" />
+            <rect x="530" y="495" width="190" height="105" fill="url(#glassAfter)" />
+            <rect x="830" y="485" width="140" height="125" rx="3" fill="#1E293B" />
+            <rect x="840" y="495" width="120" height="105" fill="url(#glassAfter)" />
+
+            <!-- Chimney with New Metal Cladding -->
+            <rect x="860" y="95" width="76" height="120" fill="#334155" />
+            <rect x="852" y="88" width="92" height="12" rx="2" fill="#94A3B8" />
+            <rect x="856" y="198" width="84" height="16" fill="#64748B" />
+
+            <!-- New Anthracite Roof Slope -->
+            <polygon points="105,425 220,165 980,165 1095,425" fill="url(#tilesAfter)" stroke="#0F172A" stroke-width="2" />
+            <!-- Ridge Tiles (First) -->
+            <rect x="215" y="154" width="770" height="16" rx="5" fill="#1E293B" stroke="#475569" stroke-width="1" />
+
+            <!-- Modern Panoramic Velux Skylight (Left-Center) -->
+            <g transform="translate(275, 225)">
+              <rect x="-8" y="-8" width="186" height="136" rx="4" fill="#0F172A" />
+              <rect x="0" y="0" width="82" height="120" fill="url(#glassAfter)" />
+              <rect x="88" y="0" width="82" height="120" fill="url(#glassAfter)" />
+              <line x1="12" y1="14" x2="55" y2="95" stroke="#FFFFFF" stroke-width="2" opacity="0.22" />
+            </g>
+
+            <!-- Integrated Full-Black Photovoltaik Array (Right) -->
+            <g transform="translate(515, 210)">
+              <rect x="-6" y="-6" width="392" height="164" rx="4" fill="#020617" stroke="#475569" stroke-width="2" />
+              <rect x="4" y="4" width="88" height="144" fill="url(#pvCells)" stroke="#64748B" stroke-width="1.5" />
+              <rect x="100" y="4" width="88" height="144" fill="url(#pvCells)" stroke="#64748B" stroke-width="1.5" />
+              <rect x="196" y="4" width="88" height="144" fill="url(#pvCells)" stroke="#64748B" stroke-width="1.5" />
+              <rect x="292" y="4" width="88" height="144" fill="url(#pvCells)" stroke="#64748B" stroke-width="1.5" />
+              <line x1="16" y1="16" x2="365" y2="16" stroke="#38BDF8" stroke-width="1.5" opacity="0.25" />
+            </g>
+
+            <!-- Shiny New Titanzink Gutter & Downspout -->
+            <rect x="98" y="420" width="1004" height="14" rx="5" fill="url(#zincGrad)" />
+            <rect x="1028" y="434" width="14" height="241" fill="url(#zincGrad)" />
+          </svg>
+
+          <!-- VORHER (Left / Clipped Layer): Old Mossy Roof, Broken Tiles, Rusty Gutter, Small Hatch, No PV -->
+          <div id="ba-layer-before" class="ba-layer-before">
+            <svg viewBox="0 0 1200 675" class="w-full h-full block" preserveAspectRatio="xMidYMid slice" aria-label="Vorher: Verwittertes, bemoostes Altdach">
+              <defs>
+                <linearGradient id="skyBefore" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#334155" />
+                  <stop offset="100%" stop-color="#64748B" />
+                </linearGradient>
+                <pattern id="tilesBefore" width="32" height="24" patternUnits="userSpaceOnUse">
+                  <rect width="32" height="24" fill="#7C432B" />
+                  <path d="M0 23 H32 M16 0 V24" stroke="#431E10" stroke-width="1.8" />
+                  <rect x="4" y="6" width="10" height="8" fill="#5A301D" opacity="0.45" />
+                </pattern>
+              </defs>
+
+              <!-- Overcast Sky -->
+              <rect width="1200" height="675" fill="url(#skyBefore)" />
+
+              <!-- Weathered Old Facade with Cracks -->
+              <rect x="160" y="425" width="880" height="250" fill="#B8B2A6" />
+              <path d="M310 440 L322 480 L315 515 M760 450 L748 495" stroke="#78716C" stroke-width="2" fill="none" opacity="0.7" />
+              <!-- Old Small Windows -->
+              <rect x="240" y="490" width="150" height="115" fill="#57534E" />
+              <rect x="252" y="502" width="126" height="91" fill="#475569" />
+              <rect x="530" y="490" width="190" height="115" fill="#57534E" />
+              <rect x="542" y="502" width="166" height="91" fill="#475569" />
+
+              <!-- Old Brick Chimney (Weathered) -->
+              <rect x="860" y="102" width="76" height="112" fill="#7F3B27" />
+              <rect x="854" y="96" width="88" height="10" fill="#57534E" />
+
+              <!-- Old Weathered Roof Slope -->
+              <polygon points="105,425 220,165 980,165 1095,425" fill="url(#tilesBefore)" stroke="#3B1A0D" stroke-width="2" />
+              <rect x="215" y="156" width="770" height="14" rx="3" fill="#5C2D1B" />
+
+              <!-- Moss & Algae Patches -->
+              <ellipse cx="320" cy="310" rx="85" ry="38" fill="#4D6B3C" opacity="0.65" />
+              <ellipse cx="480" cy="245" rx="70" ry="26" fill="#3F5A30" opacity="0.58" />
+              <ellipse cx="670" cy="340" rx="95" ry="34" fill="#4D6B3C" opacity="0.6" />
+              <ellipse cx="830" cy="270" rx="65" ry="25" fill="#3F5A30" opacity="0.52" />
+
+              <!-- Damaged / Shifted / Missing Tiles -->
+              <rect x="410" y="290" width="32" height="24" fill="#1C1917" transform="rotate(-12 426 302)" />
+              <rect x="615" y="230" width="34" height="24" fill="#292524" transform="rotate(14 632 242)" />
+              <rect x="745" y="315" width="30" height="22" fill="#1C1917" transform="rotate(-8 760 326)" />
+
+              <!-- Tiny Outdated Roof Hatch (Alte Dachluke) -->
+              <g transform="translate(320, 245)">
+                <rect x="-5" y="-5" width="66" height="58" fill="#44403C" />
+                <rect x="3" y="3" width="50" height="42" fill="#334155" />
+                <line x1="28" y1="3" x2="28" y2="45" stroke="#57534E" stroke-width="3" />
+              </g>
+
+              <!-- Old Rusty / Sagging Gutter -->
+              <path d="M98 424 Q550 436 1102 424" stroke="#78350F" stroke-width="13" fill="none" stroke-linecap="round" />
+              <rect x="1028" y="432" width="14" height="243" fill="#78350F" />
+            </svg>
+          </div>
+
+          <!-- Corner Labels -->
+          <span class="absolute top-4 left-4 z-20 px-3.5 py-1.5 rounded-full bg-archDark/85 backdrop-blur border border-white/15 text-slate-200 text-xs font-bold">
+            VORHER · Altbestand (1974)
+          </span>
+          <span class="absolute top-4 right-4 z-20 px-3.5 py-1.5 rounded-full bg-terracotta-500 text-white text-xs font-bold shadow-lg">
+            NACHHER · Saniertes Energiedach
+          </span>
+
+          <!-- Draggable Divider Handle -->
+          <div id="ba-divider" class="ba-divider">
+            <div class="ba-knob">
+              <i data-lucide="chevrons-left-right" class="w-5 h-5 text-white"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Transparent, Honest Copyright Demo Notice -->
+        <div class="mt-5 p-4 sm:p-5 rounded-2xl bg-archSurface border border-terracotta-500/30 flex items-start gap-3.5">
+          <i data-lucide="info" class="w-5 h-5 text-terracotta-400 shrink-0 mt-0.5"></i>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            <strong class="text-white">Demo-Hinweis (Urheberrecht):</strong> Aus urheberrechtlichen Gründen wird in dieser Vorschau eine symbolische Darstellung verwendet. In Ihrer finalen Website werden an dieser Stelle Ihre echten Vorher-/Nachher-Referenzfotos eingebunden.
+          </p>
+        </div>
+
+        <!-- Realistic Project Specs Bar -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-5">
+          <div class="p-4 rounded-2xl bg-archSurface border border-white/10">
+            <span class="text-[11px] uppercase tracking-wider text-slate-400 block">Standort</span>
+            <strong class="text-sm text-white font-semibold mt-0.5 block">Oberhausen-Sterkrade</strong>
+          </div>
+          <div class="p-4 rounded-2xl bg-archSurface border border-white/10">
+            <span class="text-[11px] uppercase tracking-wider text-slate-400 block">Dachfläche</span>
+            <strong class="text-sm text-white font-semibold mt-0.5 block">165 m² Steildach</strong>
+          </div>
+          <div class="p-4 rounded-2xl bg-archSurface border border-white/10">
+            <span class="text-[11px] uppercase tracking-wider text-slate-400 block">Maßnahmen</span>
+            <strong class="text-sm text-white font-semibold mt-0.5 block">Neueindeckung + Dämmung</strong>
+          </div>
+          <div class="p-4 rounded-2xl bg-archSurface border border-white/10">
+            <span class="text-[11px] uppercase tracking-wider text-slate-400 block">Energie-Upgrade</span>
+            <strong class="text-sm text-emerald-400 font-semibold mt-0.5 block">9,6 kWp PV + Velux</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. INTERAKTIVER ECHTZEIT-KOSTEN- & FÖRDERRECHNER ==================== -->
+  <section id="kostenrechner" class="py-20 lg:py-28 bg-offWhite text-archDark scroll-mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center mb-14 reveal">
+        <span class="text-terracotta-600 font-bold text-xs uppercase tracking-[0.2em]">Transparente Kalkulation</span>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-archDark mt-2.5">
+          Kosten- &amp; Förderrechner
+        </h2>
+        <p class="text-slate-600 mt-3.5 text-base">
+          Berechnen Sie in Echtzeit Ihren unverbindlichen Richtpreis inklusive geschätzter BAFA-/KfW-Förderung.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start reveal">
+        <!-- Left: Controls -->
+        <div class="lg:col-span-7 rounded-3xl bg-white p-6 sm:p-8 border border-slate-200 shadow-xl space-y-7">
+          <!-- Dachfläche Slider -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <label for="calc-area" class="text-sm font-bold text-archDark">1. Geschätzte Dachfläche</label>
+              <span class="px-3.5 py-1 rounded-lg bg-terracotta-500/10 text-terracotta-600 font-display font-extrabold text-lg">
+                <span id="calc-area-val">140</span> m²
+              </span>
+            </div>
+            <input id="calc-area" type="range" min="40" max="300" step="5" value="140" class="arch-slider w-full !bg-slate-200" />
+            <div class="flex justify-between text-xs text-slate-400 mt-2">
+              <span>40 m²</span>
+              <span>150 m² (EFH)</span>
+              <span>300 m²</span>
+            </div>
+          </div>
+
+          <!-- Projektart -->
+          <div>
+            <label class="block text-sm font-bold text-archDark mb-3">2. Projektart</label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <button type="button" data-scope="sanierung" class="scope-btn active p-3.5 rounded-xl border-2 border-terracotta-500 bg-terracotta-500/5 text-left transition-all">
+                <span class="block font-bold text-sm text-archDark">Komplettsanierung</span>
+                <span class="block text-xs text-slate-500 mt-0.5">Neueindeckung + Gerüst</span>
+              </button>
+              <button type="button" data-scope="flachdach" class="scope-btn p-3.5 rounded-xl border border-slate-200 bg-slate-50 hover:border-slate-300 text-left transition-all">
+                <span class="block font-bold text-sm text-archDark">Flachdach-Sanierung</span>
+                <span class="block text-xs text-slate-500 mt-0.5">EPDM / Bitumen</span>
+              </button>
+              <button type="button" data-scope="reparatur" class="scope-btn p-3.5 rounded-xl border border-slate-200 bg-slate-50 hover:border-slate-300 text-left transition-all">
+                <span class="block font-bold text-sm text-archDark">Wartung &amp; Reparatur</span>
+                <span class="block text-xs text-slate-500 mt-0.5">Instandsetzung</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Optionen -->
+          <div>
+            <label class="block text-sm font-bold text-archDark mb-3">3. Dämmung &amp; Photovoltaik-Paket</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="flex items-center gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:border-terracotta-400 transition-colors">
+                <input type="checkbox" id="opt-daemmung" class="w-4 h-4 accent-terracotta-500 rounded" checked />
+                <div>
+                  <span class="block text-sm font-semibold text-archDark">Aufsparrendämmung (GEG)</span>
+                  <span class="block text-xs text-emerald-600 font-medium">Bis zu 20 % BAFA/KfW-Zuschuss</span>
+                </div>
+              </label>
+              <label class="flex items-center gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:border-terracotta-400 transition-colors">
+                <input type="checkbox" id="opt-pv" class="w-4 h-4 accent-terracotta-500 rounded" />
+                <div>
+                  <span class="block text-sm font-semibold text-archDark">PV-Paket (9,6 kWp Full-Black)</span>
+                  <span class="block text-xs text-slate-500">Inkl. Unterkonstruktion &amp; Montage</span>
+                </div>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Live Result -->
+        <div class="lg:col-span-5 rounded-3xl bg-archDark text-white p-7 sm:p-8 border border-slate-800 shadow-2xl space-y-6">
+          <div class="flex items-center justify-between border-b border-white/10 pb-4">
+            <span class="text-xs uppercase tracking-wider font-bold text-slate-400">Echtzeit-Ergebnis</span>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-[11px] font-semibold">Inkl. MwSt.</span>
+          </div>
+
+          <div>
+            <p class="text-xs text-slate-400 mb-1">Geschätzte Richtpreis-Spanne:</p>
+            <div id="calc-price-range" class="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+              28.900 € – 35.600 €
+            </div>
+          </div>
+
+          <div id="calc-subsidy-box" class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 flex items-start gap-3">
+            <i data-lucide="piggy-bank" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-300">Geschätzte BAFA / KfW-Förderung</p>
+              <p id="calc-subsidy-val" class="font-display text-xl font-bold text-white mt-0.5">ca. 6.450 € Zuschuss</p>
+            </div>
+          </div>
+
+          <div id="calc-summary" class="text-xs text-slate-400 bg-archSurface p-3.5 rounded-xl border border-white/5 leading-relaxed">
+            140 m² · Komplettsanierung · Aufsparrendämmung (GEG)
+          </div>
+
+          <button type="button" id="calc-transfer-btn" class="w-full py-4 px-6 rounded-xl bg-terracotta-500 hover:bg-terracotta-400 text-white font-semibold text-sm shadow-terra transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2">
+            Kalkulation ins Kontaktformular übernehmen
+            <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. ABLAUF IN 4 SCHRITTEN & KUNDENSTIMMEN ==================== -->
+  <section id="ablauf" class="py-20 lg:py-28 bg-archDark scroll-mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- 4 Steps -->
+      <div class="max-w-3xl mb-14 reveal">
+        <span class="text-terracotta-400 font-bold text-xs uppercase tracking-[0.2em]">Strukturierter Projektablauf</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-2.5">
+          In 4 klaren Schritten zu Ihrem neuen Dach
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-24 reveal">
+        <div class="p-6 rounded-2xl bg-archSurface border border-white/10">
+          <span class="font-display text-3xl font-extrabold text-terracotta-400/80">01</span>
+          <h3 class="font-display font-bold text-lg text-white mt-3">Vor-Ort-Dachcheck</h3>
+          <p class="text-sm text-slate-400 mt-2">Kostenlose Bestandsaufnahme inkl. Drohnen-Aufmaß und Prüfung der Dachsubstanz in Oberhausen &amp; NRW.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-archSurface border border-white/10">
+          <span class="font-display text-3xl font-extrabold text-terracotta-400/80">02</span>
+          <h3 class="font-display font-bold text-lg text-white mt-3">Festpreis &amp; Förderung</h3>
+          <p class="text-sm text-slate-400 mt-2">Transparentes Festpreis-Angebot inklusive Unterstützung bei BAFA- und KfW-Förderanträgen.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-archSurface border border-white/10">
+          <span class="font-display text-3xl font-extrabold text-terracotta-400/80">03</span>
+          <h3 class="font-display font-bold text-lg text-white mt-3">Meisterhafte Ausführung</h3>
+          <p class="text-sm text-slate-400 mt-2">Termingerechte, saubere Umsetzung durch unsere festangestellten Dachdecker-Gesellen und Meister.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-archSurface border border-white/10">
+          <span class="font-display text-3xl font-extrabold text-terracotta-400/80">04</span>
+          <h3 class="font-display font-bold text-lg text-white mt-3">Abnahme &amp; 10 J. Garantie</h3>
+          <p class="text-sm text-slate-400 mt-2">Gemeinsame Endabnahme, Übergabe aller Nachweise und 10 Jahre Meister-Gewährleistung.</p>
+        </div>
+      </div>
+
+      <!-- Testimonials -->
+      <div class="max-w-2xl mb-10 reveal">
+        <span class="text-terracotta-400 font-bold text-xs uppercase tracking-[0.2em]">Kundenstimmen aus Oberhausen</span>
+        <h2 class="font-display text-3xl font-extrabold text-white mt-2">Vertrauen aus der Nachbarschaft</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+        <div class="p-7 rounded-2xl bg-archSurface border border-white/10 space-y-4">
+          <div class="text-amber-400 text-sm tracking-widest">★★★★★</div>
+          <p class="text-slate-300 text-sm leading-relaxed">„Der 3D-Entwurf vorab war super hilfreich. Die Ausführung unserer Anthrazit-Eindeckung mit PV-Anlage lief absolut reibungslos und zum vereinbarten Festpreis.“</p>
+          <div class="pt-3 border-t border-white/10">
+            <p class="font-semibold text-white text-sm">Familie K. Bergmann</p>
+            <p class="text-xs text-slate-400">Oberhausen-Sterkrade</p>
+          </div>
+        </div>
+        <div class="p-7 rounded-2xl bg-archSurface border border-white/10 space-y-4">
+          <div class="text-amber-400 text-sm tracking-widest">★★★★★</div>
+          <p class="text-slate-300 text-sm leading-relaxed">„Nach dem Sturm war das Notdienst-Team in 45 Minuten da, hat die Leckage sofort abgedichtet und direkt die Dokumentation für die Versicherung fertiggestellt.“</p>
+          <div class="pt-3 border-t border-white/10">
+            <p class="font-semibold text-white text-sm">Thomas Lindner</p>
+            <p class="text-xs text-slate-400">Oberhausen-Osterfeld</p>
+          </div>
+        </div>
+        <div class="p-7 rounded-2xl bg-archSurface border border-white/10 space-y-4">
+          <div class="text-amber-400 text-sm tracking-widest">★★★★★</div>
+          <p class="text-slate-300 text-sm leading-relaxed">„Hervorragende Beratung zur BAFA-Förderung und blitzsauberer Einbau unserer neuen Velux-Panoramafenster an einem einzigen Tag.“</p>
+          <div class="pt-3 border-t border-white/10">
+            <p class="font-semibold text-white text-sm">Sabine &amp; Marc Weber</p>
+            <p class="text-xs text-slate-400">Mülheim / Oberhausen</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. KONTAKT & FOOTER ==================== -->
+  <section id="kontakt" class="py-20 lg:py-28 bg-offWhite text-archDark scroll-mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-5 space-y-6 reveal">
+          <span class="text-terracotta-600 font-bold text-xs uppercase tracking-[0.2em]">Kontakt</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-archDark">
+            Kostenlose Erstberatung vereinbaren
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            Senden Sie uns Ihre Projektdaten. Unser Dachdeckermeister meldet sich innerhalb von 24 Stunden bei Ihnen.
+          </p>
+
+          <div class="space-y-3.5 pt-2">
+            <div class="flex items-center gap-4 p-4 rounded-2xl bg-white border border-slate-200">
+              <div class="w-10 h-10 rounded-xl bg-archDark text-terracotta-400 flex items-center justify-center shrink-0">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-sm">Dachwerk Meisterbetrieb GmbH</h4>
+                <p class="text-xs text-slate-600">Handwerkerstraße 42, 46045 Oberhausen</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-4 p-4 rounded-2xl bg-white border border-slate-200">
+              <div class="w-10 h-10 rounded-xl bg-archDark text-terracotta-400 flex items-center justify-center shrink-0">
+                <i data-lucide="phone" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-sm">Telefon &amp; E-Mail</h4>
+                <p class="text-xs text-slate-600">0208 / 847 29 00 · info@dachwerk-oberhausen.de</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-white rounded-3xl p-7 sm:p-10 shadow-xl border border-slate-200 reveal">
+          <form id="contact-form" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="cf-name" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Ihr Name *</label>
+                <input id="cf-name" type="text" required placeholder="Max Mustermann" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:border-terracotta-500 focus:ring-2 focus:ring-terracotta-500/20 outline-none text-sm" />
+              </div>
+              <div>
+                <label for="cf-phone" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Telefonnummer *</label>
+                <input id="cf-phone" type="tel" required placeholder="0208 / 123 456" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:border-terracotta-500 focus:ring-2 focus:ring-terracotta-500/20 outline-none text-sm" />
+              </div>
+            </div>
+            <div>
+              <label for="cf-email" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">E-Mail-Adresse *</label>
+              <input id="cf-email" type="email" required placeholder="name@beispiel.de" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:border-terracotta-500 focus:ring-2 focus:ring-terracotta-500/20 outline-none text-sm" />
+            </div>
+            <div>
+              <label for="cf-message" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Ihr Projekt / Nachricht *</label>
+              <textarea id="cf-message" rows="4" required placeholder="Beschreiben Sie kurz Ihr Dachvorhaben..." class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:border-terracotta-500 focus:ring-2 focus:ring-terracotta-500/20 outline-none text-sm"></textarea>
+            </div>
+            <button type="submit" class="w-full py-4 px-6 rounded-xl bg-terracotta-500 hover:bg-terracotta-400 text-white font-semibold text-sm shadow-terra transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              Unverbindliche Anfrage absenden
+            </button>
+            <div id="cf-success" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex items-center gap-3">
+              <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0"></i>
+              <span><strong>Vielen Dank!</strong> Ihre Anfrage wurde erfolgreich übermittelt. Wir melden uns kurzfristig bei Ihnen.</span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-archDark border-t border-white/10 py-10 text-slate-400 text-xs sm:text-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p>© 2026 Dachwerk Meisterbetrieb GmbH · Oberhausen &amp; NRW</p>
+      <div class="flex items-center gap-6">
+        <button type="button" data-modal="impressum" class="modal-open-btn hover:text-white transition-colors">Impressum</button>
+        <button type="button" data-modal="datenschutz" class="modal-open-btn hover:text-white transition-colors">Datenschutz</button>
+        <a href="#notdienst" class="text-terracotta-400 hover:text-terracotta-300 font-semibold">24/7 Notdienst</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Legal Modal -->
+  <div id="legal-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-archSurface border border-white/10 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative max-h-[85vh] overflow-y-auto">
+      <button type="button" id="modal-close-btn" aria-label="Schließen" class="absolute top-5 right-5 p-2 rounded-xl bg-archDark text-slate-300 hover:text-white">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <h3 id="modal-title" class="font-display text-2xl font-bold text-white mb-4">Impressum</h3>
+      <div id="modal-body" class="text-sm text-slate-300 space-y-3 leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT (UPGRADED 3D + PHYSICS UI) ==================== -->
+  <script>
+    lucide.createIcons();
+
+    /* 1. Scroll Progress Bar & Mobile Menu */
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      document.getElementById('scroll-progress').style.width = `${pct}%`;
+    }, { passive: true });
+
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+    /* 2. Staggered Scroll Reveal & Smooth Counters */
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('visible');
+        entry.target.querySelectorAll('.counter').forEach(el => {
+          if (el.dataset.done) return;
+          el.dataset.done = '1';
+          const target = parseInt(el.dataset.target, 10);
+          const start = performance.now();
+          const tick = (now) => {
+            const p = Math.min((now - start) / 1500, 1);
+            const ease = 1 - Math.pow(1 - p, 4);
+            el.textContent = Math.floor(ease * target).toLocaleString('de-DE');
+            if (p < 1) requestAnimationFrame(tick);
+            else el.textContent = target.toLocaleString('de-DE');
+          };
+          requestAnimationFrame(tick);
+        });
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+    // Also animate hero counters immediately on load
+    document.querySelectorAll('#hero .counter').forEach(el => {
+      const target = parseInt(el.dataset.target, 10);
+      const start = performance.now();
+      const tick = (now) => {
+        const p = Math.min((now - start) / 1400, 1);
+        const ease = 1 - Math.pow(1 - p, 4);
+        el.textContent = Math.floor(ease * target).toLocaleString('de-DE');
+        if (p < 1) requestAnimationFrame(tick);
+        else el.textContent = target.toLocaleString('de-DE');
+      };
+      requestAnimationFrame(tick);
+    });
+
+    /* 3. Physics-Damped 3D Bento Tilt (requestAnimationFrame) */
+    document.querySelectorAll('.bento-tilt').forEach(card => {
+      let curX = 0, curY = 0, tarX = 0, tarY = 0, rafId = null;
+
+      function animateTilt() {
+        curX += (tarX - curX) * 0.12;
+        curY += (tarY - curY) * 0.12;
+        card.style.transform = `perspective(1000px) rotateX(${curX.toFixed(3)}deg) rotateY(${curY.toFixed(3)}deg)`;
+        if (Math.abs(tarX - curX) > 0.01 || Math.abs(tarY - curY) > 0.01) {
+          rafId = requestAnimationFrame(animateTilt);
+        } else {
+          rafId = null;
+        }
+      }
+
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        const x = e.clientX - r.left;
+        const y = e.clientY - r.top;
+        card.style.setProperty('--mx', `${x}px`);
+        card.style.setProperty('--my', `${y}px`);
+        tarX = ((y - r.height / 2) / (r.height / 2)) * -4.5;
+        tarY = ((x - r.width / 2) / (r.width / 2)) * 4.5;
+        if (!rafId) rafId = requestAnimationFrame(animateTilt);
+      });
+
+      card.addEventListener('mouseleave', () => {
+        tarX = 0; tarY = 0;
+        if (!rafId) rafId = requestAnimationFrame(animateTilt);
+      });
+    });
+
+    /* 4. Honest Before / After Comparison Slider */
+    const baStage = document.getElementById('ba-stage');
+    const baBefore = document.getElementById('ba-layer-before');
+    const baDivider = document.getElementById('ba-divider');
+    let baActive = false;
+
+    function setBaPos(clientX) {
+      const rect = baStage.getBoundingClientRect();
+      let pct = ((clientX - rect.left) / rect.width) * 100;
+      pct = Math.max(4, Math.min(96, pct));
+      baBefore.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+      baDivider.style.left = `${pct}%`;
+    }
+
+    baStage.addEventListener('mousedown', (e) => { baActive = true; setBaPos(e.clientX); });
+    window.addEventListener('mousemove', (e) => { if (baActive) setBaPos(e.clientX); });
+    window.addEventListener('mouseup', () => { baActive = false; });
+    baStage.addEventListener('touchstart', (e) => { baActive = true; setBaPos(e.touches[0].clientX); }, { passive: true });
+    window.addEventListener('touchmove', (e) => { if (baActive) setBaPos(e.touches[0].clientX); }, { passive: true });
+    window.addEventListener('touchend', () => { baActive = false; });
+
+    /* 5. Real-Time Cost & Subsidy Calculator */
+    const calc = { area: 140, scope: 'sanierung', daemmung: true, pv: false };
+    const scopeNames = { sanierung: 'Komplettsanierung', flachdach: 'Flachdach-Sanierung', reparatur: 'Wartung & Reparatur' };
+
+    function updateCalc() {
+      let sqmRate = calc.scope === 'sanierung' ? 145 : (calc.scope === 'flachdach' ? 125 : 48);
+      if (calc.daemmung && calc.scope !== 'reparatur') sqmRate += 82;
+      let total = calc.area * sqmRate;
+      if (calc.pv) total += 13800;
+
+      const low = Math.round((total * 0.91) / 100) * 100;
+      const high = Math.round((total * 1.11) / 100) * 100;
+      document.getElementById('calc-area-val').textContent = calc.area;
+      document.getElementById('calc-price-range').textContent = `${low.toLocaleString('de-DE')} € – ${high.toLocaleString('de-DE')} €`;
+
+      const subBox = document.getElementById('calc-subsidy-box');
+      if (calc.daemmung && calc.scope !== 'reparatur') {
+        subBox.classList.remove('hidden');
+        const sub = Math.round(((calc.area * (sqmRate)) * 0.2) / 50) * 50;
+        document.getElementById('calc-subsidy-val').textContent = `ca. ${sub.toLocaleString('de-DE')} € Zuschuss`;
+      } else {
+        subBox.classList.add('hidden');
+      }
+
+      const parts = [`${calc.area} m²`, scopeNames[calc.scope]];
+      if (calc.daemmung && calc.scope !== 'reparatur') parts.push('Aufsparrendämmung (GEG)');
+      if (calc.pv) parts.push('9,6 kWp PV-Paket');
+      document.getElementById('calc-summary').textContent = parts.join(' · ');
+    }
+
+    document.getElementById('calc-area').addEventListener('input', (e) => { calc.area = parseInt(e.target.value, 10); updateCalc(); });
+    document.getElementById('opt-daemmung').addEventListener('change', (e) => { calc.daemmung = e.target.checked; updateCalc(); });
+    document.getElementById('opt-pv').addEventListener('change', (e) => { calc.pv = e.target.checked; updateCalc(); });
+    document.querySelectorAll('.scope-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.scope-btn').forEach(b => {
+          b.classList.remove('border-2', 'border-terracotta-500', 'bg-terracotta-500/5');
+          b.classList.add('border', 'border-slate-200', 'bg-slate-50');
+        });
+        btn.classList.remove('border', 'border-slate-200', 'bg-slate-50');
+        btn.classList.add('border-2', 'border-terracotta-500', 'bg-terracotta-500/5');
+        calc.scope = btn.dataset.scope;
+        updateCalc();
+      });
+    });
+
+    document.getElementById('calc-transfer-btn').addEventListener('click', () => {
+      const sum = document.getElementById('calc-summary').textContent;
+      const range = document.getElementById('calc-price-range').textContent;
+      document.getElementById('cf-message').value = `Anfrage aus dem Kostenrechner:\n${sum}\nRichtpreis-Spanne: ${range}\n\nBitte kontaktieren Sie mich für eine kostenlose Vor-Ort-Beratung.`;
+      document.getElementById('kontakt').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => document.getElementById('cf-name').focus(), 550);
+    });
+    updateCalc();
+
+    /* 6. Contact Form & Legal Modals */
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('cf-success').classList.remove('hidden');
+      e.target.reset();
+    });
+
+    const legalModal = document.getElementById('legal-modal');
+    const legalData = {
+      impressum: {
+        title: 'Impressum',
+        html: `<p><strong>Dachwerk Meisterbetrieb GmbH</strong><br>Handwerkerstraße 42, 46045 Oberhausen</p><p><strong>Geschäftsführung:</strong> Dachdeckermeister Stefan Hartmann</p><p><strong>Kontakt:</strong> Tel. 0208 / 847 29 00 · info@dachwerk-oberhausen.de</p><p><strong>Handelsregister:</strong> Amtsgericht Duisburg, HRB 48291 · Handwerkskammer Düsseldorf</p>`
+      },
+      datenschutz: {
+        title: 'Datenschutz',
+        html: `<p>Wir verarbeiten Ihre personenbezogenen Daten streng nach DSGVO ausschließlich zur Bearbeitung Ihrer Anfrage.</p><p>Eine Weitergabe an Dritte erfolgt nicht. Sie haben jederzeit das Recht auf Auskunft, Berichtigung und Löschung Ihrer Daten.</p>`
+      }
+    };
+    document.querySelectorAll('.modal-open-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const d = legalData[btn.dataset.modal];
+        document.getElementById('modal-title').textContent = d.title;
+        document.getElementById('modal-body').innerHTML = d.html;
+        legalModal.classList.remove('hidden');
+        legalModal.classList.add('flex');
+      });
+    });
+    document.getElementById('modal-close-btn').addEventListener('click', () => {
+      legalModal.classList.add('hidden');
+      legalModal.classList.remove('flex');
+    });
+    legalModal.addEventListener('click', (e) => { if (e.target === legalModal) { legalModal.classList.add('hidden'); legalModal.classList.remove('flex'); } });
+
+    /* =========================================================================
+       7. MASSIVELY UPGRADED REALISTIC 3D ROOF MODEL (THREE.JS)
+       ========================================================================= */
+    function initRealisticRoof3D() {
+      const container = document.getElementById('roof-3d-container');
+      if (!container || typeof THREE === 'undefined') return;
+
+      const scene = new THREE.Scene();
+      const skyColor = new THREE.Color(0x0f172a);
+      scene.background = skyColor;
+      scene.fog = new THREE.Fog(skyColor, 18, 40);
+
+      const camera = new THREE.PerspectiveCamera(38, container.clientWidth / container.clientHeight, 0.1, 100);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
+      container.appendChild(renderer.domElement);
+
+      // Lighting
+      const hemiLight = new THREE.HemisphereLight(0xdbeafe, 0x1e293b, 0.72);
+      scene.add(hemiLight);
+
+      const sunLight = new THREE.DirectionalLight(0xfffbeb, 1.9);
+      sunLight.position.set(8, 12, 8);
+      sunLight.castShadow = true;
+      sunLight.shadow.mapSize.set(2048, 2048);
+      sunLight.shadow.camera.near = 1;
+      sunLight.shadow.camera.far = 36;
+      const d = 8.5;
+      sunLight.shadow.camera.left = -d;
+      sunLight.shadow.camera.right = d;
+      sunLight.shadow.camera.top = d;
+      sunLight.shadow.camera.bottom = -d;
+      sunLight.shadow.bias = -0.0004;
+      scene.add(sunLight);
+
+      const rimLight = new THREE.DirectionalLight(0x93c5fd, 0.45);
+      rimLight.position.set(-9, 6, -7);
+      scene.add(rimLight);
+
+      // --- Procedural High-Res Textures + Real Bump & Roughness Maps ---
+      function createTileMaps(baseHex, darkHex) {
+        const cCol = document.createElement('canvas');
+        const cBump = document.createElement('canvas');
+        cCol.width = cBump.width = 512;
+        cCol.height = cBump.height = 512;
+        const ctxC = cCol.getContext('2d');
+        const ctxB = cBump.getContext('2d');
+
+        ctxC.fillStyle = baseHex;
+        ctxC.fillRect(0, 0, 512, 512);
+        ctxB.fillStyle = '#808080';
+        ctxB.fillRect(0, 0, 512, 512);
+
+        const rows = 16, cols = 12;
+        const rh = 512 / rows, cw = 512 / cols;
+
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const x = c * cw, y = r * rh;
+            // Color wave
+            const gC = ctxC.createLinearGradient(x, y, x + cw, y);
+            gC.addColorStop(0, darkHex);
+            gC.addColorStop(0.32, baseHex);
+            gC.addColorStop(0.72, baseHex);
+            gC.addColorStop(1, darkHex);
+            ctxC.fillStyle = gC;
+            ctxC.fillRect(x, y, cw, rh - 2);
+            ctxC.fillStyle = 'rgba(0,0,0,0.38)';
+            ctxC.fillRect(x, y + rh - 3, cw, 3);
+
+            // Bump relief (white = high ridge, dark = trough/overlap)
+            const gB = ctxB.createLinearGradient(x, y, x + cw, y);
+            gB.addColorStop(0, '#303030');
+            gB.addColorStop(0.35, '#e8e8e8');
+            gB.addColorStop(0.65, '#d0d0d0');
+            gB.addColorStop(1, '#303030');
+            ctxB.fillStyle = gB;
+            ctxB.fillRect(x, y, cw, rh - 3);
+            ctxB.fillStyle = '#121212';
+            ctxB.fillRect(x, y + rh - 3, cw, 3);
+          }
+        }
+
+        const map = new THREE.CanvasTexture(cCol);
+        const bumpMap = new THREE.CanvasTexture(cBump);
+        [map, bumpMap].forEach(t => {
+          t.wrapS = t.wrapT = THREE.RepeatWrapping;
+          t.repeat.set(3.2, 2.2);
+        });
+        return { map, bumpMap };
+      }
+
+      function createPlasterMaps() {
+        const c = document.createElement('canvas');
+        c.width = c.height = 256;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#edeff2';
+        ctx.fillRect(0, 0, 256, 256);
+        for (let i = 0; i < 6000; i++) {
+          ctx.fillStyle = Math.random() > 0.5 ? 'rgba(0,0,0,0.04)' : 'rgba(255,255,255,0.06)';
+          ctx.fillRect(Math.random() * 256, Math.random() * 256, 2, 2);
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(3, 2);
+        return tex;
+      }
+
+      function createPVMap() {
+        const c = document.createElement('canvas');
+        c.width = 256; c.height = 512;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#070b14';
+        ctx.fillRect(0, 0, 256, 512);
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+        ctx.lineWidth = 2;
+        for (let x = 0; x <= 256; x += 64) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 512); ctx.stroke(); }
+        for (let y = 0; y <= 512; y += 64) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(256, y); ctx.stroke(); }
+        return new THREE.CanvasTexture(c);
+      }
+
+      const matPresets = {
+        anthrazit: { ...createTileMaps('#2b323e', '#14181f'), roughness: 0.68, metalness: 0.12, ridge: 0x20252f },
+        naturrot: { ...createTileMaps('#b84a27', '#7a2b11'), roughness: 0.76, metalness: 0.04, ridge: 0x993515 },
+        schiefer: { ...createTileMaps('#4b5563', '#272e38'), roughness: 0.54, metalness: 0.22, ridge: 0x374151 },
+        edelengobe: { ...createTileMaps('#14171f', '#07090d'), roughness: 0.24, metalness: 0.35, ridge: 0x0f1218 }
+      };
+
+      const roofMat = new THREE.MeshStandardMaterial({
+        map: matPresets.anthrazit.map,
+        bumpMap: matPresets.anthrazit.bumpMap,
+        bumpScale: 0.055,
+        roughness: matPresets.anthrazit.roughness,
+        metalness: matPresets.anthrazit.metalness
+      });
+
+      const ridgeMat = new THREE.MeshStandardMaterial({ color: matPresets.anthrazit.ridge, roughness: 0.55, metalness: 0.2 });
+      const plasterTex = createPlasterMaps();
+      const plasterMat = new THREE.MeshStandardMaterial({ map: plasterTex, bumpMap: plasterTex, bumpScale: 0.015, roughness: 0.9 });
+      const plinthMat = new THREE.MeshStandardMaterial({ color: 0x27303f, roughness: 0.92 });
+      const woodMat = new THREE.MeshStandardMaterial({ color: 0x4d3624, roughness: 0.82 });
+      const zincMat = new THREE.MeshStandardMaterial({ color: 0xa6b2c2, roughness: 0.28, metalness: 0.86 });
+      const darkAluMat = new THREE.MeshStandardMaterial({ color: 0x181f2a, roughness: 0.38, metalness: 0.65 });
+      const glassMat = new THREE.MeshPhysicalMaterial({
+        color: 0x38bdf8,
+        roughness: 0.06,
+        metalness: 0.1,
+        reflectivity: 0.95,
+        clearcoat: 1.0,
+        emissive: new THREE.Color(0xffb347),
+        emissiveIntensity: 0.0
+      });
+      const pvMat = new THREE.MeshPhysicalMaterial({
+        map: createPVMap(),
+        roughness: 0.14,
+        metalness: 0.6,
+        clearcoat: 0.85
+      });
+
+      // --- Architectural House Group ---
+      const house = new THREE.Group();
+      scene.add(house);
+
+      const ground = new THREE.Mesh(
+        new THREE.CylinderGeometry(6.8, 7.1, 0.24, 56),
+        new THREE.MeshStandardMaterial({ color: 0x161d29, roughness: 0.95 })
+      );
+      ground.position.y = -0.12;
+      ground.receiveShadow = true;
+      house.add(ground);
+
+      const plinth = new THREE.Mesh(new THREE.BoxGeometry(6.14, 0.42, 4.34), plinthMat);
+      plinth.position.y = 0.21;
+      plinth.castShadow = plinth.receiveShadow = true;
+      house.add(plinth);
+
+      const wallW = 6.0, wallH = 2.65, wallD = 4.2;
+      const walls = new THREE.Mesh(new THREE.BoxGeometry(wallW, wallH, wallD), plasterMat);
+      walls.position.y = 0.42 + wallH / 2;
+      walls.castShadow = walls.receiveShadow = true;
+      house.add(walls);
+
+      // Gable Triangles
+      const peakH = 2.15;
+      const gableShape = new THREE.Shape();
+      gableShape.moveTo(-wallD / 2, 0);
+      gableShape.lineTo(wallD / 2, 0);
+      gableShape.lineTo(0, peakH);
+      gableShape.closePath();
+      const gableGeo = new THREE.ExtrudeGeometry(gableShape, { depth: wallW, bevelEnabled: false });
+      gableGeo.rotateY(Math.PI / 2);
+      gableGeo.translate(-wallW / 2, 0.42 + wallH, 0);
+      const gable = new THREE.Mesh(gableGeo, plasterMat);
+      gable.castShadow = gable.receiveShadow = true;
+      house.add(gable);
+
+      // Facade Windows
+      function addWindow(x, y, z, w, h, ry = 0) {
+        const g = new THREE.Group();
+        g.add(
+          new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.12), darkAluMat),
+          new THREE.Mesh(new THREE.BoxGeometry(w - 0.14, h - 0.14, 0.14), glassMat)
+        );
+        g.position.set(x, y, z);
+        g.rotation.y = ry;
+        house.add(g);
+      }
+      addWindow(-1.65, 1.85, wallD / 2 + 0.02, 1.15, 1.3);
+      addWindow(0, 1.85, wallD / 2 + 0.02, 1.45, 1.3);
+      addWindow(1.7, 1.85, wallD / 2 + 0.02, 1.15, 1.3);
+      addWindow(wallW / 2 + 0.02, 1.85, 0, 1.25, 1.3, Math.PI / 2);
+      addWindow(-wallW / 2 - 0.02, 1.85, 0, 1.25, 1.3, Math.PI / 2);
+
+      // Roof Geometry
+      const overhangX = 0.52, overhangSlope = 0.46;
+      const roofLen = wallW + overhangX * 2;
+      const halfSpan = wallD / 2;
+      const slopeAngle = Math.atan2(peakH, halfSpan);
+      const slopeLen = Math.hypot(halfSpan, peakH) + overhangSlope;
+      const eaveY = 0.42 + wallH;
+
+      const frontRoof = new THREE.Mesh(new THREE.BoxGeometry(roofLen, 0.17, slopeLen), roofMat);
+      frontRoof.rotation.x = slopeAngle;
+      frontRoof.position.set(0, eaveY + peakH / 2 - (overhangSlope / 2) * Math.sin(slopeAngle) + 0.06, halfSpan / 2 + (overhangSlope / 2) * Math.cos(slopeAngle));
+      frontRoof.castShadow = frontRoof.receiveShadow = true;
+      house.add(frontRoof);
+
+      const backRoof = new THREE.Mesh(new THREE.BoxGeometry(roofLen, 0.17, slopeLen), roofMat);
+      backRoof.rotation.x = -slopeAngle;
+      backRoof.position.set(0, eaveY + peakH / 2 - (overhangSlope / 2) * Math.sin(slopeAngle) + 0.06, -(halfSpan / 2 + (overhangSlope / 2) * Math.cos(slopeAngle)));
+      backRoof.castShadow = backRoof.receiveShadow = true;
+      house.add(backRoof);
+
+      // Ridge & Verge Trim (First & Ortgang)
+      const ridge = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, roofLen + 0.08, 14), ridgeMat);
+      ridge.rotation.z = Math.PI / 2;
+      ridge.position.set(0, eaveY + peakH + 0.12, 0);
+      ridge.castShadow = true;
+      house.add(ridge);
+
+      // Exposed Timber Rafters
+      for (let i = -3; i <= 3; i++) {
+        const rx = i * 0.96;
+        const rf = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.14, 0.56), woodMat);
+        rf.rotation.x = slopeAngle;
+        rf.position.set(rx, eaveY - 0.18, halfSpan + 0.18);
+        house.add(rf);
+        const rb = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.14, 0.56), woodMat);
+        rb.rotation.x = -slopeAngle;
+        rb.position.set(rx, eaveY - 0.18, -(halfSpan + 0.18));
+        house.add(rb);
+      }
+
+      // Metallic Zinc Gutters & Downspout
+      const gZ = halfSpan + overhangSlope * Math.cos(slopeAngle) + 0.06;
+      const gY = eaveY - overhangSlope * Math.sin(slopeAngle) - 0.02;
+      const gutterF = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, roofLen + 0.12, 14, 1, false, 0, Math.PI), zincMat);
+      gutterF.rotation.set(Math.PI, 0, Math.PI / 2);
+      gutterF.position.set(0, gY, gZ);
+      house.add(gutterF);
+
+      const gutterB = gutterF.clone();
+      gutterB.position.set(0, gY, -gZ);
+      house.add(gutterB);
+
+      const downspout = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.048, gY - 0.05, 12), zincMat);
+      downspout.position.set(wallW / 2 + 0.06, (gY - 0.05) / 2, halfSpan + 0.06);
+      house.add(downspout);
+
+      // Masonry Chimney with Lead Flashing & Cap
+      const chimney = new THREE.Group();
+      const chBody = new THREE.Mesh(new THREE.BoxGeometry(0.68, 1.38, 0.68), new THREE.MeshStandardMaterial({ color: 0x3b4252, roughness: 0.85 }));
+      const chFlashing = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.18, 0.76), zincMat);
+      chFlashing.position.y = -0.35;
+      const chCap = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.07, 0.84), darkAluMat);
+      chCap.position.y = 0.78;
+      chimney.add(chBody, chFlashing, chCap);
+      chimney.position.set(-1.95, eaveY + peakH - 0.22, -0.75);
+      chimney.castShadow = true;
+      house.add(chimney);
+
+      // Velux Skylight (Front Roof Left)
+      const skylight = new THREE.Group();
+      skylight.add(
+        new THREE.Mesh(new THREE.BoxGeometry(1.12, 0.13, 1.32), darkAluMat),
+        new THREE.Mesh(new THREE.BoxGeometry(0.94, 0.15, 1.14), glassMat)
+      );
+      skylight.rotation.x = slopeAngle;
+      skylight.position.set(-1.65, eaveY + 1.1, 1.16);
+      house.add(skylight);
+
+      // Animated Photovoltaik Array + Mounting Rails
+      const pvGroup = new THREE.Group();
+      const rail1 = new THREE.Mesh(new THREE.BoxGeometry(3.15, 0.03, 0.05), zincMat);
+      rail1.position.set(1.35, -0.02, -0.45);
+      const rail2 = rail1.clone();
+      rail2.position.z = 0.45;
+      pvGroup.add(rail1, rail2);
+
+      for (let i = 0; i < 3; i++) {
+        const frame = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.045, 1.5), darkAluMat);
+        const cells = new THREE.Mesh(new THREE.BoxGeometry(0.91, 0.052, 1.45), pvMat);
+        const unit = new THREE.Group();
+        unit.add(frame, cells);
+        unit.position.set(0.35 + i * 1.0, 0.02, 0);
+        unit.castShadow = true;
+        pvGroup.add(unit);
+      }
+      pvGroup.rotation.x = slopeAngle;
+      const pvBaseY = eaveY + 1.17;
+      pvGroup.position.set(0, pvBaseY, 1.2);
+      house.add(pvGroup);
+
+      // --- Smooth Damped Orbit Camera & Animated Presets ---
+      const camState = {
+        theta: Math.PI * 0.22, targetTheta: Math.PI * 0.22,
+        phi: Math.PI * 0.34, targetPhi: Math.PI * 0.34,
+        radius: 11.4, targetRadius: 11.4,
+        look: new THREE.Vector3(0, 2.1, 0), targetLook: new THREE.Vector3(0, 2.1, 0),
+        autoRotate: true, dragging: false, prevX: 0, prevY: 0
+      };
+
+      const camPresets = {
+        overview: { theta: Math.PI * 0.22, phi: Math.PI * 0.34, radius: 11.4, look: [0, 2.1, 0] },
+        pv: { theta: Math.PI * 0.12, phi: Math.PI * 0.28, radius: 7.4, look: [1.1, 3.8, 0.9] },
+        window: { theta: -Math.PI * 0.15, phi: Math.PI * 0.31, radius: 7.2, look: [-1.4, 3.6, 0.9] },
+        gutter: { theta: Math.PI * 0.36, phi: Math.PI * 0.41, radius: 7.8, look: [2.2, 2.4, 1.7] }
+      };
+
+      document.querySelectorAll('.cam-preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.cam-preset-btn').forEach(b => {
+            b.classList.remove('bg-terracotta-500', 'text-white', 'shadow');
+            b.classList.add('glass-panel', 'text-slate-200');
+          });
+          btn.classList.remove('glass-panel', 'text-slate-200');
+          btn.classList.add('bg-terracotta-500', 'text-white', 'shadow');
+
+          const p = camPresets[btn.dataset.cam];
+          camState.autoRotate = (btn.dataset.cam === 'overview');
+          camState.targetTheta = p.theta;
+          camState.targetPhi = p.phi;
+          camState.targetRadius = p.radius;
+          camState.targetLook.set(...p.look);
+        });
+      });
+
+      // Mouse & Touch Orbit with Inertia
+      container.addEventListener('mousedown', (e) => {
+        camState.dragging = true; camState.autoRotate = false;
+        camState.prevX = e.clientX; camState.prevY = e.clientY;
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (!camState.dragging) return;
+        camState.targetTheta -= (e.clientX - camState.prevX) * 0.008;
+        camState.targetPhi = Math.max(0.22, Math.min(Math.PI * 0.48, camState.targetPhi - (e.clientY - camState.prevY) * 0.006));
+        camState.prevX = e.clientX; camState.prevY = e.clientY;
+      });
+      window.addEventListener('mouseup', () => { camState.dragging = false; });
+
+      container.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+          camState.dragging = true; camState.autoRotate = false;
+          camState.prevX = e.touches[0].clientX;
+        }
+      }, { passive: true });
+      container.addEventListener('touchmove', (e) => {
+        if (!camState.dragging || e.touches.length !== 1) return;
+        camState.targetTheta -= (e.touches[0].clientX - camState.prevX) * 0.009;
+        camState.prevX = e.touches[0].clientX;
+      }, { passive: true });
+      window.addEventListener('touchend', () => { camState.dragging = false; });
+
+      // Material Switcher
+      document.querySelectorAll('.mat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.mat-btn').forEach(b => {
+            b.classList.remove('bg-archCard', 'text-white', 'border-terracotta-500');
+            b.classList.add('bg-archDark/70', 'text-slate-300', 'border-white/10');
+          });
+          btn.classList.remove('bg-archDark/70', 'text-slate-300', 'border-white/10');
+          btn.classList.add('bg-archCard', 'text-white', 'border-terracotta-500');
+
+          const p = matPresets[btn.dataset.mat];
+          roofMat.map = p.map;
+          roofMat.bumpMap = p.bumpMap;
+          roofMat.roughness = p.roughness;
+          roofMat.metalness = p.metalness;
+          roofMat.needsUpdate = true;
+          ridgeMat.color.setHex(p.ridge);
+        });
+      });
+
+      // Smooth Animated PV Toggle
+      let pvTarget = 1, pvCurrent = 1;
+      document.getElementById('toggle-pv-btn').addEventListener('click', () => {
+        pvTarget = pvTarget === 1 ? 0 : 1;
+        const badge = document.getElementById('pv-badge');
+        const hud = document.getElementById('pv-hud');
+        if (pvTarget === 1) {
+          badge.textContent = 'AKTIV';
+          badge.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+          hud.style.opacity = '1';
+        } else {
+          badge.textContent = 'AUS';
+          badge.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-slate-400 border border-white/10';
+          hud.style.opacity = '0.25';
+        }
+      });
+
+      // Smooth Animated Time-of-Day Presets (Day / Golden Hour / Dusk)
+      const timePresets = {
+        day: { sunPos: new THREE.Vector3(8, 12, 8), sunCol: new THREE.Color(0xfffbeb), sunInt: 1.9, sky: new THREE.Color(0x0f172a), glow: 0.0 },
+        golden: { sunPos: new THREE.Vector3(-11, 4.2, 8), sunCol: new THREE.Color(0xff8a47), sunInt: 2.25, sky: new THREE.Color(0x1f1620), glow: 0.25 },
+        dusk: { sunPos: new THREE.Vector3(-10, 2.0, -6), sunCol: new THREE.Color(0x60a5fa), sunInt: 0.75, sky: new THREE.Color(0x070a12), glow: 1.15 }
+      };
+      let targetTime = timePresets.day;
+
+      document.querySelectorAll('.time-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.time-btn').forEach(b => {
+            b.classList.remove('bg-archCard', 'text-white');
+            b.classList.add('text-slate-400');
+          });
+          btn.classList.remove('text-slate-400');
+          btn.classList.add('bg-archCard', 'text-white');
+          targetTime = timePresets[btn.dataset.time];
+        });
+      });
+
+      window.addEventListener('resize', () => {
+        camera.aspect = container.clientWidth / container.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(container.clientWidth, container.clientHeight);
+      });
+
+      // Main 60fps Animation Loop with Smooth Lerp & Damping
+      function animate() {
+        requestAnimationFrame(animate);
+
+        if (camState.autoRotate && !camState.dragging) {
+          camState.targetTheta += 0.0022;
+        }
+
+        // Smooth camera damping
+        camState.theta += (camState.targetTheta - camState.theta) * 0.075;
+        camState.phi += (camState.targetPhi - camState.phi) * 0.075;
+        camState.radius += (camState.targetRadius - camState.radius) * 0.075;
+        camState.look.lerp(camState.targetLook, 0.075);
+
+        camera.position.set(
+          camState.look.x + camState.radius * Math.sin(camState.phi) * Math.sin(camState.theta),
+          camState.look.y + camState.radius * Math.cos(camState.phi),
+          camState.look.z + camState.radius * Math.sin(camState.phi) * Math.cos(camState.theta)
+        );
+        camera.lookAt(camState.look);
+
+        // Smooth PV slide-in / scale animation
+        pvCurrent += (pvTarget - pvCurrent) * 0.1;
+        pvGroup.visible = pvCurrent > 0.01;
+        pvGroup.scale.setScalar(Math.max(0.001, pvCurrent));
+        pvGroup.position.y = pvBaseY + (1 - pvCurrent) * 0.65;
+
+        // Smooth Sun, Sky & Window Glow transitions
+        sunLight.position.lerp(targetTime.sunPos, 0.05);
+        sunLight.color.lerp(targetTime.sunCol, 0.05);
+        sunLight.intensity += (targetTime.sunInt - sunLight.intensity) * 0.05;
+        scene.background.lerp(targetTime.sky, 0.05);
+        scene.fog.color.copy(scene.background);
+        glassMat.emissiveIntensity += (targetTime.glow - glassMat.emissiveIntensity) * 0.06;
+
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    window.onload = function () {
+      initRealisticRoof3D();
+    };
+  </script>
+</body>
+</html>
