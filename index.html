@@ -1,0 +1,2326 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IBRAHIM INAN — Webdesign &amp; Website-Relaunch in Oberhausen | inan-web.de</title>
+  <meta name="description" content="Professionelles Webdesign &amp; Website-Relaunches für Handwerk, Autohäuser und Praxen in Oberhausen, im Ruhrgebiet &amp; bundesweit. Kostenloser Erstentwurf in 48h." />
+  <meta name="keywords" content="Webdesign Oberhausen, Website Relaunch Oberhausen, Webdesigner Ruhrgebiet, Homepage erstellen lassen, Handwerker Website, Autohaus Website, Zahnarzt Website, Ibrahim Inan" />
+  <meta name="author" content="Ibrahim Inan" />
+  <meta name="theme-color" content="#05070B" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://inan-web.de/" />
+  <link rel="alternate" hreflang="de" href="https://inan-web.de/" />
+  <link rel="alternate" hreflang="x-default" href="https://inan-web.de/" />
+
+  <!-- OpenGraph & Twitter/X Cards für saubere WhatsApp- & Social-Vorschauen -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:site_name" content="IBRAHIM INAN — Digital Studio" />
+  <meta property="og:title" content="IBRAHIM INAN — Modernes Webdesign &amp; Website-Relaunches in Oberhausen" />
+  <meta property="og:description" content="Moderne Websites, interaktive Rechner &amp; 3D-Erlebnisse für Unternehmen in Oberhausen &amp; bundesweit. Kostenloser Erstentwurf in 48h." />
+  <meta property="og:url" content="https://inan-web.de/" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1200&q=80" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="IBRAHIM INAN — Webdesign &amp; Relaunch | Oberhausen" />
+  <meta name="twitter:description" content="Moderne Websites &amp; Relaunches für Unternehmen. Kostenloser Erstentwurf in 48h." />
+
+  <!-- Lokale SEO (Schema.org ProfessionalService + FAQPage für Oberhausen & Ruhrgebiet) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://inan-web.de/#business",
+        "name": "Ibrahim Inan — Digital Studio",
+        "url": "https://inan-web.de/",
+        "telephone": "+49 176 40590692",
+        "email": "ibrahiminan228@gmail.com",
+        "priceRange": "€€",
+        "serviceType": ["Webdesign", "Website-Relaunch", "Lokale SEO", "3D Web-Entwicklung"],
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Danzigerstraße 73",
+          "postalCode": "46045",
+          "addressLocality": "Oberhausen",
+          "addressRegion": "NRW",
+          "addressCountry": "DE"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 51.4699,
+          "longitude": 6.8514
+        },
+        "areaServed": ["Oberhausen", "Essen", "Mülheim an der Ruhr", "Duisburg", "Bottrop", "Deutschland"],
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            "opens": "09:00",
+            "closes": "19:00"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Muss ich meinen bestehenden Anbieter oder meine E-Mails umziehen?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nein. Sie behalten einfach Ihr bestehendes Hosting (z. B. IONOS, Strato oder All-Inkl) und alle E-Mail-Postfächer. Die fertige Website wird sauber dort eingebunden."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Kostet mich der erste Entwurf wirklich nichts?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ja, komplett unverbindlich. Sie erhalten einen konkreten Entwurf mit Ihrem Firmennamen und Ihren Leistungen, bevor Sie sich entscheiden."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Wie lange dauert die Umsetzung?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In der Regel steht Ihre fertige, mobil-optimierte Website innerhalb von 7 bis 14 Tagen nach Ihrer Freigabe."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Google Fonts: Plus Jakarta Sans (Modernes Studio-Display ohne Stretch), Inter (Clean UI), JetBrains Mono (Tech-Akzente) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            void: '#05070B',
+            obsidian: '#0B0F17',
+            cardDark: '#101622',
+            electric: {
+              DEFAULT: '#3B82F6',
+              glow: '#60A5FA',
+              indigo: '#6366F1',
+            },
+            emeraldLive: '#10B981',
+            saleRed: '#EF4444',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Three.js r128 für interaktives 3D-Studio-Objekt im Hero -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    html, body {
+      background-color: #05070B;
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+
+    /* Feines Studio-Rauschen & Architektur-Grid */
+    .bg-studio-mesh {
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(59, 130, 246, 0.16), transparent 42%),
+        radial-gradient(circle at 82% 24%, rgba(99, 102, 241, 0.14), transparent 45%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px;
+    }
+
+    /* Glassmorphism Studio-Karten mit Maus-Spotlight (GPU-optimiert für Vollbild) */
+    .studio-card {
+      background: linear-gradient(145deg, rgba(17, 24, 39, 0.96), rgba(11, 15, 23, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+    .studio-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(96, 165, 250, 0.14), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .studio-card:hover::before {
+      opacity: 1;
+    }
+    .studio-card:hover {
+      border-color: rgba(96, 165, 250, 0.35);
+      box-shadow: 0 22px 48px -16px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Sanfte Scroll-Reveal Animation (standardmäßig sichtbar, animiert beim Scrollen) */
+    .reveal-up {
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-up.pre-animate {
+      opacity: 0;
+      transform: translateY(22px);
+    }
+    .reveal-up.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Endlos-Marquee für Tech-Stack & Skills (GPU-beschleunigt) */
+    @keyframes marqueeScroll {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+      animation: marqueeScroll 28s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* Statischer, performanter Glow für Neujahrs-Bestseller (kein Frame-Repaint) */
+    .sale-glow {
+      box-shadow: 0 0 42px -10px rgba(239, 68, 68, 0.5);
+    }
+
+    /* FAQ Accordion */
+    .faq-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .faq-item.open .faq-content {
+      grid-template-rows: 1fr;
+    }
+    .faq-inner {
+      overflow: hidden;
+    }
+    .faq-item.open .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Scroll-Fortschrittsbalken */
+    #top-progress {
+      transition: width 0.1s linear;
+    }
+
+    /* Toast */
+    #toast-container {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+
+    /* ===================================================================== */
+    /* RETRO 2012 MODUS — VERWANDELT DIE GESAMTE SEITE IN EIN 2012-DESIGN    */
+    /* ===================================================================== */
+    .retro-only {
+      display: none;
+    }
+    body.retro-2012 .retro-only {
+      display: block;
+    }
+    body.retro-2012 .retro-only-flex {
+      display: flex;
+    }
+    .retro-only-flex {
+      display: none;
+    }
+
+    body.retro-2012 {
+      background-color: #d4d0c8 !important;
+      background-image: repeating-linear-gradient(
+        45deg,
+        #dcd9d2 0px,
+        #dcd9d2 10px,
+        #d0ccc4 10px,
+        #d0ccc4 20px
+      ) !important;
+      color: #111111 !important;
+      font-family: Arial, Helvetica, sans-serif !important;
+    }
+
+    body.retro-2012 * {
+      border-radius: 0px !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+
+    body.retro-2012 h1,
+    body.retro-2012 h2,
+    body.retro-2012 h3,
+    body.retro-2012 h4,
+    body.retro-2012 .font-display {
+      font-family: "Times New Roman", Times, Georgia, serif !important;
+      letter-spacing: 0 !important;
+      color: #000066 !important;
+      background: none !important;
+      -webkit-text-fill-color: #000066 !important;
+      text-shadow: 1px 1px 0px #ffffff;
+    }
+
+    body.retro-2012 p,
+    body.retro-2012 li,
+    body.retro-2012 label,
+    body.retro-2012 span {
+      color: #1f1f1f !important;
+    }
+
+    body.retro-2012 header {
+      padding: 0 !important;
+      top: 52px !important;
+    }
+
+    body.retro-2012 header > div {
+      background: linear-gradient(to bottom, #ece9d8, #c7c3b8) !important;
+      border: 2px outset #ffffff !important;
+      box-shadow: none !important;
+      max-width: 100% !important;
+    }
+
+    body.retro-2012 nav a {
+      color: #0000ee !important;
+      text-decoration: underline !important;
+      font-weight: 700 !important;
+    }
+
+    body.retro-2012 section,
+    body.retro-2012 footer {
+      background: #ece9d8 !important;
+      background-image: none !important;
+      border-color: #808080 !important;
+      box-shadow: none !important;
+    }
+
+    body.retro-2012 .studio-card,
+    body.retro-2012 .sale-glow {
+      background: #ffffff !important;
+      border: 2px outset #ffffff !important;
+      outline: 1px solid #808080 !important;
+      box-shadow: 3px 3px 0px #808080 !important;
+      animation: none !important;
+    }
+    body.retro-2012 .studio-card::before {
+      display: none !important;
+    }
+
+    body.retro-2012 a[href],
+    body.retro-2012 button {
+      transition: none !important;
+    }
+
+    body.retro-2012 main a.bg-gradient-to-r,
+    body.retro-2012 main button[type="submit"],
+    body.retro-2012 header a[href="#kontakt"],
+    body.retro-2012 #pakete button,
+    body.retro-2012 #projekte a.flex-1 {
+      background: linear-gradient(to bottom, #f5f5f5 0%, #c8c8c8 100%) !important;
+      color: #000000 !important;
+      border: 2px outset #ffffff !important;
+      box-shadow: none !important;
+      font-family: Arial, sans-serif !important;
+      font-weight: 700 !important;
+    }
+
+    body.retro-2012 input,
+    body.retro-2012 textarea {
+      background: #ffffff !important;
+      color: #000000 !important;
+      border: 2px inset #808080 !important;
+    }
+
+    body.retro-2012 #hero-3d-canvas {
+      display: none !important;
+    }
+
+    body.retro-2012 .marquee-track {
+      animation: none !important;
+    }
+
+    /* Retro-Banner & Anmerkungen behalten klare Signal-Farben */
+    body.retro-2012 #retro-top-bar,
+    body.retro-2012 #retro-top-bar * {
+      color: #ffffff !important;
+      font-family: Arial, Helvetica, sans-serif !important;
+      text-shadow: none !important;
+    }
+    body.retro-2012 #retro-top-bar .retro-cta-white {
+      background: #ffff00 !important;
+      color: #000000 !important;
+      border: 2px outset #ffffff !important;
+    }
+    body.retro-2012 #retro-top-bar .retro-cta-green {
+      background: #008000 !important;
+      color: #ffffff !important;
+      border: 2px outset #90ee90 !important;
+    }
+
+    body.retro-2012 .retro-note {
+      background: #fff8c4 !important;
+      border: 2px dashed #cc0000 !important;
+      color: #8b0000 !important;
+    }
+    body.retro-2012 .retro-note * {
+      color: #8b0000 !important;
+      font-family: Arial, Helvetica, sans-serif !important;
+      text-shadow: none !important;
+    }
+    body.retro-2012 .retro-note button {
+      background: #cc0000 !important;
+      color: #ffffff !important;
+      border: 2px outset #ff9999 !important;
+    }
+
+    /* Zeitreise-Animation (2012 -> 2026) */
+    #time-travel-overlay {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+    #time-travel-overlay.active {
+      opacity: 1 !important;
+      visibility: visible !important;
+      pointer-events: all !important;
+    }
+    @keyframes warpRings {
+      0% { transform: scale(0.6); opacity: 0.9; }
+      100% { transform: scale(2.4); opacity: 0; }
+    }
+    #time-travel-overlay.active .warp-ring {
+      animation: warpRings 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-electric selection:text-white pb-20 md:pb-0">
+
+  <!-- ZEITREISE-OVERLAY (2012 -> 2027) -->
+  <div id="time-travel-overlay" class="fixed inset-0 z-[100] bg-void/95 flex flex-col items-center justify-center overflow-hidden opacity-0 pointer-events-none invisible">
+    <div class="warp-ring absolute w-72 h-72 rounded-full border-2 border-electric/80"></div>
+    <div class="warp-ring absolute w-48 h-48 rounded-full border-2 border-emeraldLive/70" style="animation-delay: 0.08s;"></div>
+    <div class="relative z-10 text-center space-y-2 px-4">
+      <div data-i18n="tt_loading" class="font-mono text-xs uppercase tracking-[0.25em] text-electric-glow">Website-Relaunch wird geladen</div>
+      <div id="time-travel-year" class="font-display font-extrabold text-6xl sm:text-8xl text-white tracking-tight">2012</div>
+      <div data-i18n="tt_sub" class="font-mono text-xs text-emeraldLive">Modernes Design • Mobile-First • 3D &amp; Speed</div>
+    </div>
+  </div>
+
+  <!-- STICKY RETRO 2012 BANNER (NUR SICHTBAR IM 2012-MODUS) -->
+  <div id="retro-top-bar" class="retro-only fixed top-0 left-0 right-0 z-50 bg-[#990000] border-b-2 border-black px-3 py-2.5 shadow-xl">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2 font-bold">
+        <span data-i18n="retro_bar_badge">⚠️ 2012-MODUS AKTIV:</span>
+        <span data-i18n="retro_bar_text">Siehst du? Viel unangenehmer, unübersichtlich &amp; wirkt sofort weniger vertrauenswürdig. Genau so sehen Kunden veraltete Websites!</span>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="triggerRetroLead()" data-i18n="retro_bar_lead" class="retro-cta-green px-3 py-1.5 font-bold cursor-pointer">
+          Meine Seite modernisieren →
+        </button>
+        <button type="button" onclick="setCompareMode('new', true)" data-i18n="retro_bar_back" class="retro-cta-white px-3 py-1.5 font-bold cursor-pointer">
+          ⚡ Zurück zu 2027
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCROLL-FORTSCHRITTSBALKEN OBEN -->
+  <div class="fixed top-0 left-0 right-0 h-[2px] z-50 bg-white/5">
+    <div id="top-progress" class="h-full w-0 bg-gradient-to-r from-electric via-indigo-400 to-emeraldLive"></div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. SCHWEBENDE GLASSMORPHISM-NAVIGATION                                -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 px-3 sm:px-6 pt-3">
+    <div class="max-w-7xl mx-auto rounded-2xl bg-obsidian/90 backdrop-blur-md border border-white/10 shadow-2xl px-4 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between">
+      <!-- Studio-Monogramm -->
+      <a href="#hero" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-electric via-blue-600 to-indigo-600 text-white font-display font-extrabold text-base flex items-center justify-center shadow-lg shadow-electric/30 group-hover:rotate-3 transition-transform">
+          II
+        </div>
+        <div class="leading-tight">
+          <span class="font-display font-bold text-sm sm:text-base tracking-tight text-white block">IBRAHIM INAN</span>
+          <span class="font-mono text-[10px] uppercase tracking-wider text-electric-glow block">Digital Studio</span>
+        </div>
+      </a>
+
+      <!-- Desktop Links -->
+      <nav class="hidden lg:flex items-center gap-7 text-xs sm:text-sm font-medium text-slate-300">
+        <a href="#projekte" data-i18n="nav_demos" class="hover:text-white transition">Live-Demos</a>
+        <a href="#vergleich" data-i18n="nav_compare" class="hover:text-white transition">Vorher / Nachher</a>
+        <a href="#pakete" class="inline-flex items-center gap-1.5 text-rose-400 hover:text-rose-300 font-semibold transition">
+          <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-ping"></span>
+          <span data-i18n="nav_sale">Neujahrs-Sale</span>
+        </a>
+        <a href="#ueber-mich" data-i18n="nav_about" class="hover:text-white transition">Über mich</a>
+        <a href="#faq" data-i18n="nav_faq" class="hover:text-white transition">FAQ</a>
+      </nav>
+
+      <!-- Rechte Aktionen + Sprachumschalter -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <!-- DE / EN Sprachumschalter (Desktop & Mobile sichtbar) -->
+        <div class="inline-flex items-center p-1 rounded-xl bg-white/[0.06] border border-white/10 font-mono text-[11px] font-bold" role="group" aria-label="Language switcher">
+          <button type="button" id="lang-btn-de" onclick="setLanguage('de')" class="px-2.5 py-1 rounded-lg bg-white text-void transition">DE</button>
+          <button type="button" id="lang-btn-en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition">EN</button>
+        </div>
+
+        <a href="https://wa.me/4917640590692?text=Hallo%20Ibrahim%2C%20ich%20interessiere%20mich%20f%C3%BCr%20einen%20Website-Relaunch." target="_blank" rel="noopener noreferrer" class="hidden md:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emeraldLive/15 hover:bg-emeraldLive/25 border border-emeraldLive/35 text-emeraldLive text-xs font-semibold transition">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+          <span>WhatsApp</span>
+        </a>
+        <a href="#kontakt" data-i18n="nav_cta" class="hidden md:inline-block px-4 py-2 rounded-xl bg-white text-void hover:bg-electric hover:text-white text-xs sm:text-sm font-bold transition shadow-lg">
+          Kostenloser Entwurf
+        </a>
+
+        <!-- Mobile Burger -->
+        <button type="button" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl bg-white/10 text-white hover:bg-white/15 transition" aria-label="Menü öffnen">
+          <svg id="menu-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
+          <svg id="menu-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden lg:hidden mt-2 max-w-7xl mx-auto rounded-2xl bg-cardDark/95 backdrop-blur-2xl border border-white/10 px-4 pt-3 pb-5 space-y-1.5 shadow-2xl">
+      <a href="#projekte" onclick="toggleMobileMenu()" data-i18n="mob_demos" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-white hover:bg-white/5">Live-Demos (3 Branchen)</a>
+      <a href="#vergleich" onclick="toggleMobileMenu()" data-i18n="nav_compare" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:bg-white/5">Vorher / Nachher</a>
+      <a href="#pakete" onclick="toggleMobileMenu()" data-i18n="mob_sale" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-rose-400 hover:bg-white/5">Neujahrs-Angebot (499 € statt 799 €)</a>
+      <a href="#ueber-mich" onclick="toggleMobileMenu()" data-i18n="nav_about" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:bg-white/5">Über mich</a>
+      <a href="https://wa.me/4917640590692?text=Hallo%20Ibrahim%2C%20ich%20interessiere%20mich%20f%C3%BCr%20einen%20Website-Relaunch." target="_blank" rel="noopener noreferrer" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-emeraldLive bg-emeraldLive/15 border border-emeraldLive/30 text-center mt-2">WhatsApp: 0176 / 40590692</a>
+      <a href="#kontakt" onclick="toggleMobileMenu()" data-i18n="mob_cta" class="block px-4 py-3 rounded-xl text-sm font-bold text-void bg-white text-center mt-2">Kostenlosen Entwurf anfragen</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===================================================================== -->
+    <!-- 2. HERO-SEKTION MIT INTERAKTIVEM THREE.JS 3D-STUDIO-ARTEFAKT          -->
+    <!-- ===================================================================== -->
+    <section id="hero" class="relative bg-studio-mesh pt-12 sm:pt-20 pb-16 sm:pb-24 overflow-hidden border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <!-- Retro 2012 Anmerkung im Hero -->
+        <div class="retro-only retro-note p-3.5 mb-6 text-xs sm:text-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div data-i18n="retro_hero_note">
+              <strong>Anmerkung (2012-Problem #1):</strong> Grelles Grau, unruhige Rahmen, keine klare Hierarchie — 70 % der Smartphone-Besucher schließen solche Seiten nach 5 Sekunden.
+            </div>
+            <button type="button" onclick="setCompareMode('new', true)" data-i18n="retro_hero_btn" class="px-3 py-1.5 text-xs font-bold cursor-pointer shrink-0">
+              Wieder modern machen (2027) →
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+
+          <!-- Linke Spalte: Starke Studio-Typografie & CTAs -->
+          <div class="lg:col-span-7 space-y-7 z-10">
+            <div class="inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.05] border border-white/10 text-xs font-mono text-slate-300">
+              <span class="w-2 h-2 rounded-full bg-emeraldLive animate-pulse"></span>
+              <span data-i18n="hero_loc">Oberhausen / NRW • Verfügbar für Relaunches</span>
+              <span data-i18n="hero_sale_pill" class="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 font-bold text-[10px]">NEUJAHRS-SALE</span>
+            </div>
+
+            <h1 data-i18n="hero_h1" class="font-display font-extrabold text-4xl sm:text-6xl lg:text-[4rem] leading-[1.06] tracking-tight text-white">
+              Websites, die Kunden <span class="text-transparent bg-clip-text bg-gradient-to-r from-electric-glow via-indigo-300 to-emeraldLive">sofort überzeugen.</span>
+            </h1>
+
+            <p data-i18n="hero_sub" class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl">
+              Ich bin <strong class="text-white">Ibrahim Inan</strong> — Webdesigner &amp; Frontend-Entwickler. Ich baue für Handwerksbetriebe, Praxen und Autohäuser hochmoderne Websites mit flüssigen Animationen, interaktiven Rechnern und 3D-Elementen.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3.5 pt-1">
+              <a href="#projekte" class="inline-flex items-center gap-2.5 px-7 py-4 rounded-2xl bg-gradient-to-r from-electric to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-sm sm:text-base shadow-xl shadow-electric/25 transition transform hover:-translate-y-0.5">
+                <span data-i18n="hero_btn_demos">3 Live-Demos testen</span>
+                <span>↓</span>
+              </a>
+              <a href="https://wa.me/4917640590692?text=Hallo%20Ibrahim%2C%20ich%20m%C3%B6chte%20einen%20kostenlosen%20Erstentwurf%20anfragen." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-6 py-4 rounded-2xl bg-emeraldLive/15 hover:bg-emeraldLive/25 border border-emeraldLive/35 text-emeraldLive font-semibold text-sm sm:text-base transition">
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                <span data-i18n="hero_btn_wa">Direkt per WhatsApp</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Rechte Spalte: Echtzeit Three.js 3D-Canvas + Floating Skill-Badges -->
+          <div class="lg:col-span-5 relative">
+            <div class="relative h-[340px] sm:h-[420px] rounded-3xl studio-card border border-white/15 flex items-center justify-center">
+              <canvas id="hero-3d-canvas" class="w-full h-full block"></canvas>
+
+              <!-- 2012 Flash-Player-Fehlermeldung (nur im Retro-Modus sichtbar) -->
+              <div id="retro-flash-error" class="retro-only p-6 text-center max-w-xs">
+                <div class="text-4xl mb-2">🧩</div>
+                <div data-i18n="retro_flash_title" class="font-bold text-sm mb-1">Adobe Flash Player 10.2 erforderlich</div>
+                <p data-i18n="retro_flash_text" class="text-xs mb-3">Dieses Plug-in wird auf Ihrem Smartphone oder Browser nicht mehr unterstützt. Bitte installieren Sie ActiveX.</p>
+                <span class="inline-block px-2 py-1 text-[11px] bg-[#dcdcdc] border border-black font-bold">Error: 2012_OUTDATED</span>
+              </div>
+
+              <!-- Floating Badge oben links -->
+              <div class="pointer-events-none absolute top-4 left-4 px-3 py-1.5 rounded-xl bg-void/80 backdrop-blur-md border border-white/10 font-mono text-[11px] text-electric-glow flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-electric animate-ping"></span>
+                <span>WebGL / Three.js Engine</span>
+              </div>
+
+              <!-- Floating Badge unten rechts -->
+              <div class="pointer-events-none absolute bottom-4 right-4 px-3.5 py-2 rounded-xl bg-void/85 backdrop-blur-md border border-white/10 text-right">
+                <div class="font-mono text-[10px] text-slate-400">Lighthouse Performance</div>
+                <div class="font-display font-extrabold text-sm text-emeraldLive">99 / 100 • Ultra Fast</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Studio-Kennzahlen unten im Hero -->
+        <div class="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="studio-card rounded-2xl p-5">
+            <div class="font-display font-extrabold text-2xl sm:text-3xl text-white">0 €</div>
+            <div data-i18n="kpi_1" class="text-xs text-slate-400 mt-1">Vorab-Risiko (Entwurf in 48h)</div>
+          </div>
+          <div class="studio-card rounded-2xl p-5">
+            <div data-i18n="kpi_2_val" class="font-display font-extrabold text-2xl sm:text-3xl text-electric-glow">7–14 Tage</div>
+            <div data-i18n="kpi_2" class="text-xs text-slate-400 mt-1">Bis zum fertigen Livegang</div>
+          </div>
+          <div class="studio-card rounded-2xl p-5">
+            <div class="font-display font-extrabold text-2xl sm:text-3xl text-emeraldLive">3D &amp; Motion</div>
+            <div data-i18n="kpi_3" class="text-xs text-slate-400 mt-1">Interaktive User-Erlebnisse</div>
+          </div>
+          <div class="studio-card rounded-2xl p-5">
+            <div data-i18n="kpi_4_val" class="font-display font-extrabold text-2xl sm:text-3xl text-rose-400">300 € Rabatt</div>
+            <div data-i18n="kpi_4" class="text-xs text-slate-400 mt-1">Neujahrs-Aktion (499 € statt 799 €)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Endlos-Marquee mit Skills & Technologien -->
+      <div class="mt-14 border-y border-white/10 bg-white/[0.02] py-3.5 overflow-hidden">
+        <div class="marquee-track font-mono text-xs uppercase tracking-wider text-slate-400 flex items-center gap-8">
+          <span>✦ UI / UX DESIGN</span>
+          <span class="text-electric-glow">✦ INTERAKTIVES 3D (THREE.JS)</span>
+          <span>✦ RESPONSIVE MOBILE-FIRST</span>
+          <span class="text-emeraldLive">✦ CONVERSION-OPTIMIERUNG</span>
+          <span>✦ LOKALE GOOGLE-SEO</span>
+          <span class="text-indigo-400">✦ CUSTOM RECHNER &amp; TOOLS</span>
+          <span>✦ DSGVO-SAUBERE STRUKTUR</span>
+          <span>✦ UI / UX DESIGN</span>
+          <span class="text-electric-glow">✦ INTERAKTIVES 3D (THREE.JS)</span>
+          <span>✦ RESPONSIVE MOBILE-FIRST</span>
+          <span class="text-emeraldLive">✦ CONVERSION-OPTIMIERUNG</span>
+          <span>✦ LOKALE GOOGLE-SEO</span>
+          <span class="text-indigo-400">✦ CUSTOM RECHNER &amp; TOOLS</span>
+          <span>✦ DSGVO-SAUBERE STRUKTUR</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. INTERAKTIVE LIVE-DEMOS (ALLE 3 GOOGLE-SITES-LINKS EINGEBUNDEN)     -->
+    <!-- ===================================================================== -->
+    <section id="projekte" class="py-20 sm:py-28 px-4 sm:px-6 max-w-7xl mx-auto">
+      <!-- Retro 2012 Anmerkung bei Projekten -->
+      <div class="retro-only retro-note p-3.5 mb-8 text-xs sm:text-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div data-i18n="retro_proj_note">
+            <strong>Anmerkung (2012-Problem #2):</strong> Selbst gute Leistungen und Referenzen wirken in einem veralteten Rahmen billig. Kunden vergleichen Sie sofort mit moderneren Anbietern.
+          </div>
+          <button type="button" onclick="triggerRetroLead()" data-i18n="retro_proj_btn" class="px-3 py-1.5 text-xs font-bold cursor-pointer shrink-0">
+            Kostenlosen 2027-Entwurf anfragen →
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal-up">
+        <div class="max-w-2xl">
+          <span data-i18n="proj_eyebrow" class="font-mono text-xs font-bold uppercase tracking-wider text-electric-glow">Ausgewählte Arbeiten</span>
+          <h2 data-i18n="proj_h2" class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-white mt-2">Interaktive Live-Demos</h2>
+          <p data-i18n="proj_sub" class="text-slate-400 text-sm sm:text-base mt-3 leading-relaxed">
+            Klicken Sie sich direkt im Browser durch meine drei Branchen-Konzepte — komplett mobil-optimiert und voll interaktiv.
+          </p>
+        </div>
+
+        <!-- Branchen-Filter -->
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="filterDemos('all', this)" data-i18n="filter_all" class="demo-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-void transition">Alle (3)</button>
+          <button type="button" onclick="filterDemos('auto', this)" data-i18n="filter_auto" class="demo-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cardDark border border-white/10 text-slate-300 hover:text-white transition">Autohaus</button>
+          <button type="button" onclick="filterDemos('medizin', this)" data-i18n="filter_med" class="demo-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cardDark border border-white/10 text-slate-300 hover:text-white transition">Zahnarztpraxis</button>
+          <button type="button" onclick="filterDemos('handwerk', this)" data-i18n="filter_craft" class="demo-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cardDark border border-white/10 text-slate-300 hover:text-white transition">Handwerk &amp; 3D</button>
+        </div>
+      </div>
+
+      <!-- 3 Live-Demo-Karten -->
+      <div id="demos-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-7">
+        <!-- DEMO 1: RHEINRUHR AUTOMOBILE -->
+        <article data-cat="auto" class="studio-card rounded-3xl flex flex-col justify-between">
+          <div>
+            <div class="px-4 py-2.5 bg-void/80 border-b border-white/10 flex items-center justify-between">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emeraldLive/80"></span>
+              </div>
+              <span class="font-mono text-[10px] text-slate-400">inan-web.de/autodemo2</span>
+              <span data-i18n="badge_concept" class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-mono text-[9px] font-bold uppercase">Konzept</span>
+            </div>
+
+            <a href="autodemo2.html" target="_blank" rel="noopener noreferrer" class="block relative h-52 overflow-hidden bg-void group">
+              <img
+                src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1000&q=80"
+                onerror="this.onerror=null; this.src='https://placehold.co/900x560/0A0A0C/EF4444?text=RheinRuhr+Automobile+Demo';"
+                alt="RheinRuhr Automobile – Moderne Gebrauchtwagen-Website Demo"
+                loading="lazy"
+                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-void/90 via-void/25 to-transparent"></div>
+              <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between">
+                <div>
+                  <span data-i18n="d1_cat" class="inline-block px-2.5 py-0.5 rounded-full bg-rose-600 text-white font-mono text-[10px] font-bold uppercase mb-1">Gebrauchtwagen</span>
+                  <h3 class="font-display font-bold text-xl text-white">RheinRuhr Automobile</h3>
+                </div>
+                <span class="w-9 h-9 rounded-full bg-white/15 border border-white/25 text-white flex items-center justify-center group-hover:bg-rose-600 transition">↗</span>
+              </div>
+            </a>
+
+            <div class="p-6 space-y-4">
+              <p data-i18n="d1_desc" class="text-sm text-slate-300 leading-relaxed">
+                Minimalistische Autohaus-Website mit Live-Anbindung an mobile.de &amp; AutoScout24, interaktivem Ankauf-Formular, DE/EN-Umschalter und Live-Öffnungsstatus.
+              </p>
+              <ul class="space-y-2 text-xs text-slate-300 pt-3 border-t border-white/10">
+                <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✓</span><span data-i18n="d1_b1">mobile.de &amp; AutoScout24 Live-Bestand-Hub</span></li>
+                <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✓</span><span data-i18n="d1_b2">Interaktives Fahrzeug-Ankauf- &amp; Suchformular</span></li>
+                <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✓</span><span data-i18n="d1_b3">DE/EN Sprachumschalter &amp; Live-Öffnungszeiten</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="px-6 pb-6 pt-1 flex gap-2.5">
+            <a href="autodemo2.html" target="_blank" rel="noopener noreferrer" data-i18n="btn_open_demo" class="flex-1 py-3 rounded-xl bg-white text-void hover:bg-rose-600 hover:text-white text-center text-xs font-bold transition">
+              Live-Demo öffnen ↗
+            </a>
+            <button type="button" onclick="inquireSimilar('Autohaus / Kfz-Handel')" data-i18n="btn_similar" class="px-4 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold transition">
+              Ähnliche
+            </button>
+          </div>
+        </article>
+
+        <!-- DEMO 2: LUMEN DENTAL -->
+        <article data-cat="medizin" class="studio-card rounded-3xl flex flex-col justify-between">
+          <div>
+            <div class="px-4 py-2.5 bg-void/80 border-b border-white/10 flex items-center justify-between">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emeraldLive/80"></span>
+              </div>
+              <span class="font-mono text-[10px] text-slate-400">demoadresse2 • Live</span>
+              <span data-i18n="badge_concept" class="px-2 py-0.5 rounded bg-emeraldLive/20 text-emeraldLive font-mono text-[9px] font-bold uppercase">Konzept</span>
+            </div>
+
+            <a href="https://sites.google.com/view/demoadresse2/full-page-embed" target="_blank" rel="noopener noreferrer" class="block relative h-52 overflow-hidden bg-void group">
+              <img
+                src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=75"
+                onerror="this.onerror=null; this.src='https://placehold.co/900x560/0F292E/D8E6DF?text=Lumen+Dental+Demo';"
+                alt="Lumen Dental Demo"
+                loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-void/90 via-void/25 to-transparent"></div>
+              <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between">
+                <div>
+                  <span data-i18n="d2_cat" class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-600 text-white font-mono text-[10px] font-bold uppercase mb-1">Zahnmedizin</span>
+                  <h3 class="font-display font-bold text-xl text-white">Lumen Dental</h3>
+                </div>
+                <span class="w-9 h-9 rounded-full bg-white/15 border border-white/25 text-white flex items-center justify-center group-hover:bg-emerald-600 transition">↗</span>
+              </div>
+            </a>
+
+            <div class="p-6 space-y-4">
+              <p data-i18n="d2_desc" class="text-sm text-slate-300 leading-relaxed">
+                Hochwertige Boutique-Praxis-Website im ruhigen Editorial-Look — schafft sofort Vertrauen bei Neupatienten und Angstpatienten.
+              </p>
+              <ul class="space-y-2 text-xs text-slate-300 pt-3 border-t border-white/10">
+                <li class="flex items-start gap-2"><span class="text-emeraldLive font-bold">✓</span><span data-i18n="d2_b1">3-Schritt-Online-Terminbuchung</span></li>
+                <li class="flex items-start gap-2"><span class="text-emeraldLive font-bold">✓</span><span data-i18n="d2_b2">Interaktives Technologie-Dashboard</span></li>
+                <li class="flex items-start gap-2"><span class="text-emeraldLive font-bold">✓</span><span data-i18n="d2_b3">Spezialbereich für Angstpatienten</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="px-6 pb-6 pt-1 flex gap-2.5">
+            <a href="https://sites.google.com/view/demoadresse2/full-page-embed" target="_blank" rel="noopener noreferrer" data-i18n="btn_open_demo" class="flex-1 py-3 rounded-xl bg-white text-void hover:bg-emeraldLive hover:text-void text-center text-xs font-bold transition">
+              Live-Demo öffnen ↗
+            </a>
+            <button type="button" onclick="inquireSimilar('Arzt- / Zahnarztpraxis')" data-i18n="btn_similar" class="px-4 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold transition">
+              Ähnliche
+            </button>
+          </div>
+        </article>
+
+        <!-- DEMO 3: FALKNER DACHBAU -->
+        <article data-cat="handwerk" class="studio-card rounded-3xl flex flex-col justify-between">
+          <div>
+            <div class="px-4 py-2.5 bg-void/80 border-b border-white/10 flex items-center justify-between">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emeraldLive/80"></span>
+              </div>
+              <span class="font-mono text-[10px] text-slate-400">demoadresse3 • Live</span>
+              <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono text-[9px] font-bold uppercase">3D WebGL</span>
+            </div>
+
+            <a href="https://sites.google.com/view/demoadresse3/full-page-embed" target="_blank" rel="noopener noreferrer" class="block relative h-52 overflow-hidden bg-void group">
+              <img
+                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=75"
+                onerror="this.onerror=null; this.src='https://placehold.co/900x560/0F1216/E89668?text=Falkner+Dachbau+3D+Demo';"
+                alt="Falkner Dachbau 3D Demo"
+                loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-void/90 via-void/25 to-transparent"></div>
+              <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between">
+                <div>
+                  <span data-i18n="d3_cat" class="inline-block px-2.5 py-0.5 rounded-full bg-[#C85A32] text-white font-mono text-[10px] font-bold uppercase mb-1">Handwerk &amp; 3D</span>
+                  <h3 class="font-display font-bold text-xl text-white">Falkner Dachbau</h3>
+                </div>
+                <span class="w-9 h-9 rounded-full bg-white/15 border border-white/25 text-white flex items-center justify-center group-hover:bg-[#C85A32] transition">↗</span>
+              </div>
+            </a>
+
+            <div class="p-6 space-y-4">
+              <p data-i18n="d3_desc" class="text-sm text-slate-300 leading-relaxed">
+                Meisterbetrieb-Website mit echten 3D-Elementen, Vorher/Nachher-Vergleich und BAFA-Förderrechner für maximale Anfragen.
+              </p>
+              <ul class="space-y-2 text-xs text-slate-300 pt-3 border-t border-white/10">
+                <li class="flex items-start gap-2"><span class="text-amber-400 font-bold">✓</span><span data-i18n="d3_b1">Interaktives 3D-Dachaufbau-Modell</span></li>
+                <li class="flex items-start gap-2"><span class="text-amber-400 font-bold">✓</span><span data-i18n="d3_b2">3D-Vorher/Nachher-Sanierungsvergleich</span></li>
+                <li class="flex items-start gap-2"><span class="text-amber-400 font-bold">✓</span><span data-i18n="d3_b3">Live-BAFA-Förderrechner &amp; Notdienst</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="px-6 pb-6 pt-1 flex gap-2.5">
+            <a href="https://sites.google.com/view/demoadresse3/full-page-embed" target="_blank" rel="noopener noreferrer" data-i18n="btn_open_demo" class="flex-1 py-3 rounded-xl bg-white text-void hover:bg-[#C85A32] hover:text-white text-center text-xs font-bold transition">
+              Live-Demo öffnen ↗
+            </a>
+            <button type="button" onclick="inquireSimilar('Dachdecker / Handwerksbetrieb')" data-i18n="btn_similar" class="px-4 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold transition">
+              Ähnliche
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. INTERAKTIVER 2012 VS. 2027 LIVE-VERGLEICH                          -->
+    <!-- ===================================================================== -->
+    <section id="vergleich" class="py-20 sm:py-28 px-4 sm:px-6 max-w-7xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto mb-10 space-y-4 reveal-up">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-electric/15 border border-electric/35 text-electric-glow font-mono text-xs font-bold uppercase tracking-wider">
+          <span class="w-2 h-2 rounded-full bg-electric animate-ping"></span>
+          <span data-i18n="cmp_eyebrow">Interaktiver Live-Test • Klicken &amp; erleben</span>
+        </div>
+        <h2 data-i18n="cmp_h2" class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-white">Alte Website vs. Moderner Relaunch</h2>
+        <p data-i18n="cmp_sub" class="text-slate-300 text-sm sm:text-base leading-relaxed">
+          Testen Sie den Unterschied direkt an dieser Seite: Ein Klick auf <strong class="text-rose-400">2012</strong> verwandelt mein komplettes Portfolio sofort in ein veraltetes Design — scrollen Sie danach ruhig hoch und runter!
+        </p>
+      </div>
+
+      <!-- Prominente, zentrierte Umschalt-Leiste -->
+      <div class="max-w-2xl mx-auto mb-12 reveal-up">
+        <div class="p-2 rounded-2xl bg-cardDark border-2 border-white/15 shadow-2xl grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button type="button" id="btn-compare-old" onclick="setCompareMode('old', true)" class="px-6 py-4 rounded-xl text-sm sm:text-base font-bold text-rose-300 bg-rose-500/10 border border-rose-500/35 hover:bg-rose-600 hover:text-white transition flex items-center justify-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse shrink-0"></span>
+            <span data-i18n="cmp_btn_old">Alte Seite (2012) live testen</span>
+          </button>
+          <button type="button" id="btn-compare-new" onclick="setCompareMode('new', true)" class="px-6 py-4 rounded-xl text-sm sm:text-base font-bold bg-electric text-white shadow-lg shadow-electric/30 transition flex items-center justify-center gap-2">
+            <span data-i18n="cmp_btn_new">Moderner Relaunch (2027)</span>
+          </button>
+        </div>
+        <p data-i18n="cmp_hint" class="text-center font-mono text-[11px] text-slate-400 mt-3">
+          ↑ Einfach umschalten — die gesamte Website wechselt in Echtzeit den Stil
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 space-y-4" id="compare-metrics"></div>
+        <div class="lg:col-span-6">
+          <div id="compare-preview-card" class="studio-card rounded-3xl p-6 sm:p-8"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. NEUJAHRS-ANGEBOT (ROTE AKZENTE, FOMO-TIMER & 799 € -> 499 €)       -->
+    <!-- ===================================================================== -->
+    <section id="pakete" class="py-20 sm:py-28 px-4 sm:px-6 bg-gradient-to-b from-obsidian via-[#13090C] to-obsidian border-y border-rose-500/25 relative overflow-hidden">
+      <div class="pointer-events-none absolute inset-0" style="background: radial-gradient(circle at 50% 0%, rgba(225, 29, 72, 0.16), transparent 55%);"></div>
+
+      <div class="max-w-6xl mx-auto relative z-10">
+        <!-- Neujahrs-Header & Live-Countdown -->
+        <div class="text-center max-w-3xl mx-auto mb-14 space-y-4 reveal-up">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-600/20 border border-rose-500/45 text-rose-300 font-mono text-xs font-bold uppercase tracking-wider">
+            <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+            <span data-i18n="sale_eyebrow">Neujahrs-Angebot • Streng limitiert auf 5 Betriebe</span>
+          </div>
+
+          <h2 data-i18n="sale_h2" class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-white">
+            Starten Sie stark ins neue Jahr — <span class="text-rose-400">jetzt 300 € sparen</span>
+          </h2>
+
+          <p data-i18n="sale_sub" class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            Zum Jahresstart sichere ich den ersten 5 Unternehmen meinen kompletten Business-Relaunch zum einmaligen Neujahrs-Aktionspreis — ohne monatliche Folgekosten.
+          </p>
+
+          <!-- Live FOMO Countdown-Box (standardmäßig ausgeblendet; erscheint automatisch vom 05.01. bis 12.01.) -->
+          <div id="countdown-wrapper" class="hidden pt-3 flex flex-col items-center">
+            <div class="inline-flex items-center gap-2.5 sm:gap-4 bg-void/90 backdrop-blur-xl px-6 py-4 rounded-2xl border border-rose-500/45 shadow-2xl">
+              <span data-i18n="cd_label" class="font-mono text-[11px] uppercase tracking-wider text-rose-400 font-bold hidden sm:inline">Angebot endet in:</span>
+              <div class="text-center min-w-[46px]">
+                <div id="cd-days" class="font-mono font-extrabold text-xl sm:text-2xl text-white leading-none">05</div>
+                <div data-i18n="cd_days" class="text-[9px] uppercase tracking-wider text-slate-400 mt-1">Tage</div>
+              </div>
+              <span class="text-rose-500 font-bold">:</span>
+              <div class="text-center min-w-[46px]">
+                <div id="cd-hours" class="font-mono font-extrabold text-xl sm:text-2xl text-white leading-none">14</div>
+                <div data-i18n="cd_hours" class="text-[9px] uppercase tracking-wider text-slate-400 mt-1">Std.</div>
+              </div>
+              <span class="text-rose-500 font-bold">:</span>
+              <div class="text-center min-w-[46px]">
+                <div id="cd-mins" class="font-mono font-extrabold text-xl sm:text-2xl text-white leading-none">42</div>
+                <div data-i18n="cd_mins" class="text-[9px] uppercase tracking-wider text-slate-400 mt-1">Min.</div>
+              </div>
+              <span class="text-rose-500 font-bold">:</span>
+              <div class="text-center min-w-[46px]">
+                <div id="cd-secs" class="font-mono font-extrabold text-xl sm:text-2xl text-rose-400 leading-none">19</div>
+                <div data-i18n="cd_secs" class="text-[9px] uppercase tracking-wider text-slate-400 mt-1">Sek.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2 Klare Pakete (ohne Hosting-Option) -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto items-stretch">
+          <!-- Paket 1: Compact -->
+          <div class="studio-card rounded-3xl p-7 sm:p-9 flex flex-col justify-between">
+            <div class="space-y-5">
+              <div class="flex items-center justify-between">
+                <span data-i18n="p1_tag" class="font-mono text-xs font-bold uppercase tracking-wider text-slate-400">Einstieg</span>
+                <span data-i18n="p1_badge" class="px-2.5 py-1 rounded-full bg-rose-500/15 border border-rose-500/35 text-rose-300 font-mono text-[10px] font-bold uppercase">Neujahrs-Deal</span>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-2xl text-white">Relaunch Compact</h3>
+                <p data-i18n="p1_desc" class="text-xs text-slate-400 mt-1">Ideal für lokale Dienstleister &amp; kleinere Betriebe.</p>
+              </div>
+              <div class="pt-4 border-t border-white/10">
+                <div class="flex items-baseline gap-3">
+                  <span class="font-mono text-lg text-slate-500 line-through font-semibold">499 €</span>
+                  <span class="font-display font-extrabold text-4xl text-white">300 €</span>
+                  <span class="px-2 py-0.5 rounded bg-rose-600 text-white font-mono text-[10px] font-bold">-40 %</span>
+                </div>
+                <span data-i18n="p1_note" class="text-xs text-slate-400 block mt-1">einmaliger Festpreis • keine monatlichen Gebühren</span>
+              </div>
+              <ul class="space-y-2.5 text-sm text-slate-300 pt-2">
+                <li class="flex items-start gap-2.5"><span class="text-emeraldLive font-bold">✓</span><span data-i18n="p1_b1">Moderne, mobil-optimierte Startseite (One-Pager)</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-emeraldLive font-bold">✓</span><span data-i18n="p1_b2">Leistungen, Bewertungen &amp; direktes Kontaktformular</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-emeraldLive font-bold">✓</span><span data-i18n="p1_b3">WhatsApp- &amp; Klick-zum-Anrufen-Button für Smartphones</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-emeraldLive font-bold">✓</span><span data-i18n="p1_b4">Saubere Einbindung auf Ihrer bestehenden Domain</span></li>
+              </ul>
+            </div>
+            <button type="button" onclick="selectPackage('Neujahrs-Angebot: Relaunch Compact (300 € statt 499 €)')" data-i18n="p1_btn" class="mt-8 w-full py-4 rounded-2xl bg-white/10 hover:bg-white hover:text-void text-white font-bold text-sm transition">
+              Compact-Deal sichern →
+            </button>
+          </div>
+
+          <!-- Paket 2: Business Pro (799 € gestrichen -> 499 €) -->
+          <div class="bg-cardDark rounded-3xl border-2 border-rose-500 p-7 sm:p-9 flex flex-col justify-between sale-glow relative">
+            <span data-i18n="p2_ribbon" class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-rose-600 to-red-500 text-white font-mono text-[11px] font-bold uppercase tracking-wider shadow-lg whitespace-nowrap">
+              ★ Neujahrs-Bestseller • 300 € Rabatt
+            </span>
+            <div class="space-y-5">
+              <div class="flex items-center justify-between">
+                <span data-i18n="p2_tag" class="font-mono text-xs font-bold uppercase tracking-wider text-rose-400">Komplettlösung</span>
+                <span data-i18n="p2_spots" class="px-2.5 py-1 rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-300 font-mono text-[10px] font-bold">Noch 3 Plätze frei</span>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-2xl text-white">Business Pro</h3>
+                <p data-i18n="p2_desc" class="text-xs text-slate-400 mt-1">Wie meine 3 Live-Demos — für Betriebe, die maximal überzeugen wollen.</p>
+              </div>
+              <div class="pt-4 border-t border-white/10">
+                <div class="flex items-baseline gap-3 flex-wrap">
+                  <span class="font-mono text-xl text-rose-400 line-through font-semibold">799 €</span>
+                  <span class="font-display font-extrabold text-4xl sm:text-5xl text-white">499 €</span>
+                  <span data-i18n="p2_save" class="px-2.5 py-1 rounded-md bg-rose-600 text-white font-mono text-xs font-bold">SPARE 300 €</span>
+                </div>
+                <span data-i18n="p2_note" class="text-xs text-slate-400 block mt-1.5">einmaliger Neujahrs-Festpreis • inkl. kostenlosem Vorentwurf</span>
+              </div>
+              <ul class="space-y-2.5 text-sm text-slate-200 pt-2">
+                <li class="flex items-start gap-2.5"><span class="text-emeraldLive font-bold">✓</span><span data-i18n="p2_b1">Individuelles High-End-Design inkl. Animationen</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-emeraldLive font-bold">✓</span><span data-i18n="p2_b2">Interaktive Tools (z. B. Rechner, Terminbuchung oder 3D)</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-emeraldLive font-bold">✓</span><span data-i18n="p2_b3">Lokale SEO-Grundoptimierung für Google</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-emeraldLive font-bold">✓</span><span data-i18n="p2_b4">DSGVO-saubere Struktur &amp; SSL-Einrichtung</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-emeraldLive font-bold">✓</span><span data-i18n="p2_b5">Kostenloser Vorab-Entwurf vor Auftragserteilung</span></li>
+              </ul>
+            </div>
+            <button type="button" onclick="selectPackage('Neujahrs-Angebot: Business Pro (499 € statt 799 €)')" data-i18n="p2_btn" class="mt-8 w-full py-4 rounded-2xl bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-500 hover:to-red-500 text-white font-bold text-sm shadow-xl shadow-rose-600/35 transition transform hover:-translate-y-0.5">
+              Jetzt für 499 € sichern (statt 799 €) →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 7. ÜBER MICH — IBRAHIM INAN (19 JAHRE) & FAQ                           -->
+    <!-- ===================================================================== -->
+    <section id="ueber-mich" class="py-20 sm:py-28 px-4 sm:px-6 max-w-7xl mx-auto space-y-20">
+      <!-- Über mich Karte -->
+      <div class="studio-card rounded-3xl p-7 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center reveal-up">
+        <div class="lg:col-span-5">
+          <div class="rounded-3xl bg-void border border-white/10 p-7 space-y-6 relative overflow-hidden">
+            <div class="pointer-events-none absolute -top-12 -right-12 w-40 h-40 rounded-full bg-electric/25 blur-2xl"></div>
+            <div class="flex items-center gap-4">
+              <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-electric to-indigo-600 text-white font-display font-extrabold text-2xl flex items-center justify-center shadow-lg">
+                II
+              </div>
+              <div>
+                <div class="font-display font-bold text-2xl text-white">Ibrahim Inan</div>
+                <div data-i18n="about_role" class="font-mono text-xs text-electric-glow">19 Jahre • Webdesigner</div>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3 pt-4 border-t border-white/10 text-xs">
+              <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10">
+                <div data-i18n="about_k1" class="text-slate-400">Standort</div>
+                <div class="font-semibold text-white mt-0.5">Oberhausen / NRW</div>
+              </div>
+              <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10">
+                <div data-i18n="about_k2" class="text-slate-400">Spezialisierung</div>
+                <div data-i18n="about_v2" class="font-semibold text-white mt-0.5">KMU &amp; 3D-Web</div>
+              </div>
+              <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10">
+                <div data-i18n="about_k3" class="text-slate-400">Garantie</div>
+                <div data-i18n="about_v3" class="font-semibold text-emeraldLive mt-0.5">Entwurf vorab</div>
+              </div>
+              <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10">
+                <div data-i18n="about_k4" class="text-slate-400">Direktkontakt</div>
+                <div class="font-semibold text-white mt-0.5">WhatsApp &amp; Mail</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-5">
+          <span data-i18n="about_eyebrow" class="font-mono text-xs font-bold uppercase tracking-wider text-electric-glow">Über mich</span>
+          <h2 data-i18n="about_h2" class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-white leading-tight">
+            Hi, ich bin Ibrahim Inan — 19 Jahre alt und spezialisiert auf moderne Website-Relaunches.
+          </h2>
+          <p data-i18n="about_p1" class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            Viele starke Handwerksbetriebe, Autohäuser und Praxen liefern jeden Tag Top-Qualität ab — aber ihre Website stammt noch aus dem Jahr 2012. Dadurch gehen täglich zahlungskräftige Kunden an modernere Wettbewerber verloren.
+          </p>
+          <p data-i18n="about_p2" class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            Als junger Entwickler nutze ich modernste Web-Technologien statt träger Baukästen oder teurer Agentur-Strukturen. Ihr Vorteil: <strong class="text-white">schnelle Umsetzung, ein direkter Ansprechpartner und ein konkreter Vorentwurf, bevor Sie überhaupt einen Cent zahlen.</strong>
+          </p>
+        </div>
+      </div>
+
+      <!-- Kompakte FAQs -->
+      <div id="faq" class="max-w-4xl mx-auto">
+        <div class="text-center mb-10">
+          <span data-i18n="faq_eyebrow" class="font-mono text-xs font-bold uppercase tracking-wider text-electric-glow">Klartext</span>
+          <h3 data-i18n="faq_h3" class="font-display font-extrabold text-3xl tracking-tight text-white mt-2">Häufige Fragen</h3>
+        </div>
+
+        <div class="space-y-3">
+          <div class="faq-item studio-card rounded-2xl open">
+            <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-display font-bold text-base text-white">
+              <span data-i18n="faq_q1">Muss ich meinen bestehenden Anbieter oder meine E-Mails umziehen?</span>
+              <span class="faq-chevron text-slate-400 transition-transform duration-200">▼</span>
+            </button>
+            <div class="faq-content">
+              <div data-i18n="faq_a1" class="faq-inner px-6 pb-5 text-sm text-slate-300 leading-relaxed">
+                Nein. Sie behalten einfach Ihr bestehendes Hosting (z. B. IONOS, Strato oder All-Inkl) und alle E-Mail-Postfächer. Ich binde die fertige Website sauber dort ein — ganz ohne Ausfallzeit.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item studio-card rounded-2xl">
+            <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-display font-bold text-base text-white">
+              <span data-i18n="faq_q2">Kostet mich der erste Entwurf wirklich nichts?</span>
+              <span class="faq-chevron text-slate-400 transition-transform duration-200">▼</span>
+            </button>
+            <div class="faq-content">
+              <div data-i18n="faq_a2" class="faq-inner px-6 pb-5 text-sm text-slate-300 leading-relaxed">
+                Ja, komplett unverbindlich. Ich zeige Ihnen anhand eines konkreten Entwurfs mit Ihrem Firmennamen und Ihren Leistungen, wie Ihre neue Website aussehen kann. Erst wenn Sie begeistert sind, starten wir.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item studio-card rounded-2xl">
+            <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-display font-bold text-base text-white">
+              <span data-i18n="faq_q3">Wie lange dauert die Umsetzung?</span>
+              <span class="faq-chevron text-slate-400 transition-transform duration-200">▼</span>
+            </button>
+            <div class="faq-content">
+              <div data-i18n="faq_a3" class="faq-inner px-6 pb-5 text-sm text-slate-300 leading-relaxed">
+              In der Regel steht Ihre fertige, mobil-optimierte Website innerhalb von 7 bis 14 Tagen nach Ihrer Freigabe.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 8. KONTAKT, WHATSAPP & E-MAIL (ibrahiminan228@gmail.com)              -->
+    <!-- ===================================================================== -->
+    <section id="kontakt" class="py-20 sm:py-28 px-4 sm:px-6 bg-obsidian border-t border-white/10">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <!-- Linke Direktkontakt-Karte -->
+        <div class="lg:col-span-5 space-y-6">
+          <div>
+            <span data-i18n="cnt_eyebrow" class="font-mono text-xs font-bold uppercase tracking-wider text-electric-glow">Direkt starten</span>
+            <h2 data-i18n="cnt_h2" class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-white mt-2">
+              Kostenlosen Entwurf für Ihren Betrieb sichern
+            </h2>
+            <p data-i18n="cnt_sub" class="text-sm sm:text-base text-slate-400 mt-3 leading-relaxed">
+              Schreiben Sie mir kurz per WhatsApp, E-Mail oder über das Formular — ich melde mich persönlich innerhalb von 24 Stunden.
+            </p>
+          </div>
+
+          <div class="studio-card rounded-3xl p-6 space-y-5">
+            <!-- WhatsApp Direkt-Zeile -->
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <div data-i18n="cnt_wa_label" class="text-xs text-slate-400">WhatsApp &amp; Telefon</div>
+                <a href="tel:+4917640590692" class="font-mono text-sm sm:text-base font-bold text-white hover:text-emeraldLive transition mt-0.5 block">0176 / 40590692</a>
+              </div>
+              <a href="https://wa.me/4917640590692?text=Hallo%20Ibrahim%2C%20ich%20interessiere%20mich%20f%C3%BCr%20das%20Neujahrs-Angebot%20(Website-Relaunch)." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emeraldLive hover:bg-emerald-400 text-void text-xs font-extrabold transition shrink-0 shadow-lg shadow-emeraldLive/20">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                <span>WhatsApp Chat</span>
+              </a>
+            </div>
+
+            <!-- E-Mail Direkt-Zeile -->
+            <div class="pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="text-xs text-slate-400">E-Mail</div>
+                <a id="copy-email-text" href="mailto:ibrahiminan228@gmail.com" class="font-mono text-sm font-semibold text-white hover:text-electric-glow transition mt-0.5 block truncate">ibrahiminan228@gmail.com</a>
+              </div>
+              <button type="button" onclick="copyEmail()" data-i18n="btn_copy" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition shrink-0">
+                Kopieren
+              </button>
+            </div>
+
+            <div class="pt-4 border-t border-white/10 text-xs text-slate-300 space-y-1.5">
+              <div data-i18n="cnt_addr"><strong class="text-white">Standort:</strong> Danzigerstraße 73, 46045 Oberhausen</div>
+              <div data-i18n="cnt_area"><strong class="text-white">Einsatzgebiet:</strong> Ruhrgebiet &amp; deutschlandweit</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rechtes Studio-Anfrageformular -->
+        <div class="lg:col-span-7 studio-card rounded-3xl p-6 sm:p-9">
+          <div id="contact-form-wrap">
+            <h3 data-i18n="form_h3" class="font-display font-bold text-2xl text-white">Unverbindlichen Entwurf anfragen</h3>
+            <p data-i18n="form_sub" class="text-xs sm:text-sm text-slate-400 mt-1 mb-6">100 % kostenlos &amp; unverbindlich — inklusive Neujahrs-Rabatt-Reservierung.</p>
+
+            <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label data-i18n="form_l_name" class="block text-xs font-semibold text-slate-300 mb-1.5">Ihr Name *</label>
+                  <input id="contact-name" type="text" required data-i18n-placeholder="form_p_name" placeholder="Vor- und Nachname" class="w-full px-4 py-3 rounded-xl bg-void/90 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-electric" />
+                </div>
+                <div>
+                  <label data-i18n="form_l_comp" class="block text-xs font-semibold text-slate-300 mb-1.5">Unternehmen / Branche *</label>
+                  <input id="contact-company" type="text" required data-i18n-placeholder="form_p_comp" placeholder="z. B. Meisterbetrieb / Praxis / Autohaus" class="w-full px-4 py-3 rounded-xl bg-void/90 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-electric" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label data-i18n="form_l_reply" class="block text-xs font-semibold text-slate-300 mb-1.5">Telefon / WhatsApp oder E-Mail *</label>
+                  <input id="contact-reply" type="text" required data-i18n-placeholder="form_p_reply" placeholder="Wie erreiche ich Sie am besten?" class="w-full px-4 py-3 rounded-xl bg-void/90 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-electric" />
+                </div>
+                <div>
+                  <label data-i18n="form_l_web" class="block text-xs font-semibold text-slate-300 mb-1.5">Aktuelle Website (falls vorhanden)</label>
+                  <input id="contact-website" type="text" data-i18n-placeholder="form_p_web" placeholder="www.ihr-betrieb.de" class="w-full px-4 py-3 rounded-xl bg-void/90 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-electric" />
+                </div>
+              </div>
+
+              <div>
+                <label data-i18n="form_l_notes" class="block text-xs font-semibold text-slate-300 mb-1.5">Gewünschtes Paket / Nachricht</label>
+                <textarea id="contact-notes" rows="3" data-i18n-placeholder="form_p_notes" placeholder="Optional: Welches Paket interessiert Sie oder was soll verbessert werden?" class="w-full px-4 py-3 rounded-xl bg-void/90 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-electric"></textarea>
+              </div>
+
+              <p class="text-[11px] text-slate-400 leading-relaxed">
+                <span data-i18n="form_priv_1">Mit dem Absenden stimmen Sie der Verarbeitung Ihrer Angaben zur Bearbeitung Ihrer Anfrage gemäß unserer</span>
+                <button type="button" onclick="openLegalModal('datenschutz')" data-i18n="form_priv_link" class="text-electric-glow hover:underline font-medium">Datenschutzerklärung</button><span data-i18n="form_priv_2"> zu.</span>
+              </p>
+
+              <button type="submit" data-i18n="form_submit" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-electric to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-sm shadow-xl shadow-electric/25 transition">
+                Kostenlosen Entwurf anfragen →
+              </button>
+            </form>
+          </div>
+
+          <!-- Erfolgsbestätigung -->
+          <div id="contact-success" class="hidden text-center py-8 space-y-4">
+            <div class="w-16 h-16 rounded-full bg-emeraldLive/20 text-emeraldLive flex items-center justify-center mx-auto text-3xl font-bold">✓</div>
+            <h3 data-i18n="succ_h3" class="font-display font-bold text-2xl text-white">Anfrage erfolgreich erfasst!</h3>
+            <p data-i18n="succ_p" class="text-sm text-slate-300 max-w-md mx-auto">
+              Vielen Dank! Ich schaue mir Ihren Betrieb an und melde mich persönlich innerhalb von 24 Stunden bei Ihnen.
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+              <a id="whatsapp-fallback-link" href="https://wa.me/4917640590692" target="_blank" rel="noopener noreferrer" data-i18n="succ_wa" class="px-5 py-2.5 rounded-xl bg-emeraldLive text-void text-xs font-extrabold hover:opacity-90 transition">
+                Direkt per WhatsApp senden
+              </a>
+              <a id="mailto-fallback-link" href="mailto:ibrahiminan228@gmail.com" data-i18n="succ_mail" class="px-5 py-2.5 rounded-xl bg-electric text-white text-xs font-bold hover:bg-blue-500 transition">
+                Per E-Mail-App senden
+              </a>
+              <button type="button" onclick="resetContactForm()" data-i18n="succ_again" class="px-5 py-2.5 rounded-xl bg-white/10 text-white text-xs font-semibold hover:bg-white/20 transition">
+                Weitere Anfrage
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-void text-slate-400 border-t border-white/10 py-12 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6 text-xs sm:text-sm">
+      <div>
+        <div class="font-display font-extrabold text-base text-white">IBRAHIM INAN — Digital Studio</div>
+        <p data-i18n="footer_sub" class="text-xs text-slate-500 mt-1">Moderne Websites &amp; 3D-Relaunches für Unternehmen. Die verlinkten Demos sind fiktive Konzept-Projekte.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-5 text-xs">
+        <button type="button" onclick="openLegalModal('impressum')" data-i18n="footer_imp" class="hover:text-white underline underline-offset-4 transition">Impressum</button>
+        <button type="button" onclick="openLegalModal('datenschutz')" data-i18n="footer_priv" class="hover:text-white underline underline-offset-4 transition">Datenschutz</button>
+        <span class="text-slate-600">© 2027 Ibrahim Inan</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MOBILE STICKY BOTTOM BAR -->
+  <div class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-obsidian/95 backdrop-blur-xl border-t border-white/15 px-4 py-3 flex items-center gap-3 shadow-2xl">
+    <a href="https://wa.me/4917640590692?text=Hallo%20Ibrahim%2C%20ich%20interessiere%20mich%20f%C3%BCr%20einen%20Website-Relaunch." target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 rounded-xl bg-emeraldLive/20 border border-emeraldLive/40 text-emeraldLive text-center text-xs font-extrabold">
+      WhatsApp
+    </a>
+    <a href="#pakete" data-i18n="nav_sale" class="flex-1 py-2.5 rounded-xl bg-rose-600 text-white text-center text-xs font-extrabold shadow-md">
+      Neujahrs-Sale
+    </a>
+  </div>
+
+  <!-- MODAL: IMPRESSUM / DATENSCHUTZ -->
+  <div id="legal-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-void/85 backdrop-blur-md">
+    <div class="bg-cardDark border border-white/15 text-slate-200 rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl relative overflow-hidden">
+      <div class="px-7 pt-7 pb-4 border-b border-white/10 flex items-center justify-between gap-4 shrink-0">
+        <h3 id="legal-title" class="font-display font-bold text-xl sm:text-2xl text-white"></h3>
+        <button type="button" onclick="closeLegalModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center font-bold transition shrink-0" aria-label="Schließen">✕</button>
+      </div>
+      <div id="legal-text" class="px-7 py-5 text-sm text-slate-300 leading-relaxed overflow-y-auto space-y-4"></div>
+      <div class="px-7 py-4 border-t border-white/10 bg-void/50 flex justify-end shrink-0">
+        <button type="button" onclick="closeLegalModal()" data-i18n="btn_close" class="px-5 py-2.5 rounded-xl bg-white text-void hover:bg-slate-200 text-xs font-bold transition">Schließen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST-NOTIFICATION -->
+  <div id="toast-container" class="fixed bottom-20 md:bottom-6 right-5 z-50 translate-y-24 opacity-0 pointer-events-none">
+    <div class="bg-cardDark text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-electric/40 flex items-center gap-3 max-w-sm">
+      <div class="w-8 h-8 rounded-full bg-emeraldLive/20 text-emeraldLive flex items-center justify-center font-bold shrink-0">✓</div>
+      <div id="toast-message" class="text-xs sm:text-sm font-medium leading-snug"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- JAVASCRIPT: THREE.JS 3D-HERO, SPOTLIGHT-CARDS, REVEAL, COUNTDOWN & FORM -->
+  <!-- ======================================================================= -->
+  <script>
+    // =========================================================================
+    // 0. SPRACHUMSCHALTUNG (DEUTSCH / ENGLISCH)
+    // =========================================================================
+    let currentLang = 'de';
+    let currentCompareMode = 'new';
+
+    const I18N = {
+      de: {
+        page_title: 'IBRAHIM INAN — Digital Studio & High-End Webdesign | Oberhausen',
+        tt_loading: 'Website-Relaunch wird geladen',
+        tt_sub: 'Modernes Design • Mobile-First • 3D & Speed',
+        retro_bar_badge: '⚠️ 2012-MODUS AKTIV:',
+        retro_bar_text: 'Siehst du? Viel unangenehmer, unübersichtlich & wirkt sofort weniger vertrauenswürdig. Genau so sehen Kunden veraltete Websites!',
+        retro_bar_lead: 'Meine Seite modernisieren →',
+        retro_bar_back: '⚡ Zurück zu 2027',
+        nav_demos: 'Live-Demos',
+        nav_compare: 'Vorher / Nachher',
+        nav_sale: 'Neujahrs-Sale',
+        nav_about: 'Über mich',
+        nav_faq: 'FAQ',
+        nav_cta: 'Kostenloser Entwurf',
+        mob_demos: 'Live-Demos (3 Branchen)',
+        mob_sale: 'Neujahrs-Angebot (499 € statt 799 €)',
+        mob_cta: 'Kostenlosen Entwurf anfragen',
+        retro_hero_note: '<strong>Anmerkung (2012-Problem #1):</strong> Grelles Grau, unruhige Rahmen, keine klare Hierarchie — 70 % der Smartphone-Besucher schließen solche Seiten nach 5 Sekunden.',
+        retro_hero_btn: 'Wieder modern machen (2027) →',
+        hero_loc: 'Oberhausen / NRW • Verfügbar für Relaunches',
+        hero_sale_pill: 'NEUJAHRS-SALE',
+        hero_h1: 'Websites, die Kunden <span class="text-transparent bg-clip-text bg-gradient-to-r from-electric-glow via-indigo-300 to-emeraldLive">sofort überzeugen.</span>',
+        hero_sub: 'Ich bin <strong class="text-white">Ibrahim Inan</strong> — Webdesigner &amp; Frontend-Entwickler. Ich baue für Handwerksbetriebe, Praxen und Autohäuser hochmoderne Websites mit flüssigen Animationen, interaktiven Rechnern und 3D-Elementen.',
+        hero_btn_demos: '3 Live-Demos testen',
+        hero_btn_wa: 'Direkt per WhatsApp',
+        retro_flash_title: 'Adobe Flash Player 10.2 erforderlich',
+        retro_flash_text: 'Dieses Plug-in wird auf Ihrem Smartphone oder Browser nicht mehr unterstützt. Bitte installieren Sie ActiveX.',
+        kpi_1: 'Vorab-Risiko (Entwurf in 48h)',
+        kpi_2_val: '7–14 Tage',
+        kpi_2: 'Bis zum fertigen Livegang',
+        kpi_3: 'Interaktive User-Erlebnisse',
+        kpi_4_val: '300 € Rabatt',
+        kpi_4: 'Neujahrs-Aktion (499 € statt 799 €)',
+        retro_proj_note: '<strong>Anmerkung (2012-Problem #2):</strong> Selbst gute Leistungen und Referenzen wirken in einem veralteten Rahmen billig. Kunden vergleichen Sie sofort mit moderneren Anbietern.',
+        retro_proj_btn: 'Kostenlosen 2027-Entwurf anfragen →',
+        proj_eyebrow: 'Ausgewählte Arbeiten',
+        proj_h2: 'Interaktive Live-Demos',
+        proj_sub: 'Klicken Sie sich direkt im Browser durch meine drei Branchen-Konzepte — komplett mobil-optimiert und voll interaktiv.',
+        filter_all: 'Alle (3)',
+        filter_auto: 'Autohaus',
+        filter_med: 'Zahnarztpraxis',
+        filter_craft: 'Handwerk & 3D',
+        badge_concept: 'Konzept',
+        d1_cat: 'Gebrauchtwagen',
+        d1_desc: 'Minimalistische Autohaus-Website mit Live-Anbindung an mobile.de & AutoScout24, interaktivem Ankauf-Formular, DE/EN-Umschalter und Live-Öffnungsstatus.',
+        d1_b1: 'mobile.de & AutoScout24 Live-Bestand-Hub',
+        d1_b2: 'Interaktives Fahrzeug-Ankauf- & Suchformular',
+        d1_b3: 'DE/EN Sprachumschalter & Live-Öffnungszeiten',
+        d2_cat: 'Zahnmedizin',
+        d2_desc: 'Hochwertige Boutique-Praxis-Website im ruhigen Editorial-Look — schafft sofort Vertrauen bei Neupatienten und Angstpatienten.',
+        d2_b1: '3-Schritt-Online-Terminbuchung',
+        d2_b2: 'Interaktives Technologie-Dashboard',
+        d2_b3: 'Spezialbereich für Angstpatienten',
+        d3_cat: 'Handwerk & 3D',
+        d3_desc: 'Meisterbetrieb-Website mit echten 3D-Elementen, Vorher/Nachher-Vergleich und BAFA-Förderrechner für maximale Anfragen.',
+        d3_b1: 'Interaktives 3D-Dachaufbau-Modell',
+        d3_b2: '3D-Vorher/Nachher-Sanierungsvergleich',
+        d3_b3: 'Live-BAFA-Förderrechner & Notdienst',
+        btn_open_demo: 'Live-Demo öffnen ↗',
+        btn_similar: 'Ähnliche',
+        cmp_eyebrow: 'Interaktiver Live-Test • Klicken & erleben',
+        cmp_h2: 'Alte Website vs. Moderner Relaunch',
+        cmp_sub: 'Testen Sie den Unterschied direkt an dieser Seite: Ein Klick auf <strong class="text-rose-400">2012</strong> verwandelt mein komplettes Portfolio sofort in ein veraltetes Design — scrollen Sie danach ruhig hoch und runter!',
+        cmp_btn_old: 'Alte Seite (2012) live testen',
+        cmp_btn_new: 'Moderner Relaunch (2027)',
+        cmp_hint: '↑ Einfach umschalten — die gesamte Website wechselt in Echtzeit den Stil',
+        sale_eyebrow: 'Neujahrs-Angebot • Streng limitiert auf 5 Betriebe',
+        sale_h2: 'Starten Sie stark ins neue Jahr — <span class="text-rose-400">jetzt 300 € sparen</span>',
+        sale_sub: 'Zum Jahresstart sichere ich den ersten 5 Unternehmen meinen kompletten Business-Relaunch zum einmaligen Neujahrs-Aktionspreis — ohne monatliche Folgekosten.',
+        cd_label: 'Angebot endet in:',
+        cd_days: 'Tage',
+        cd_hours: 'Std.',
+        cd_mins: 'Min.',
+        cd_secs: 'Sek.',
+        p1_tag: 'Einstieg',
+        p1_badge: 'Neujahrs-Deal',
+        p1_desc: 'Ideal für lokale Dienstleister & kleinere Betriebe.',
+        p1_note: 'einmaliger Festpreis • keine monatlichen Gebühren',
+        p1_b1: 'Moderne, mobil-optimierte Startseite (One-Pager)',
+        p1_b2: 'Leistungen, Bewertungen & direktes Kontaktformular',
+        p1_b3: 'WhatsApp- & Klick-zum-Anrufen-Button für Smartphones',
+        p1_b4: 'Saubere Einbindung auf Ihrer bestehenden Domain',
+        p1_btn: 'Compact-Deal sichern →',
+        p2_ribbon: '★ Neujahrs-Bestseller • 300 € Rabatt',
+        p2_tag: 'Komplettlösung',
+        p2_spots: 'Noch 3 Plätze frei',
+        p2_desc: 'Wie meine 3 Live-Demos — für Betriebe, die maximal überzeugen wollen.',
+        p2_save: 'SPARE 300 €',
+        p2_note: 'einmaliger Neujahrs-Festpreis • inkl. kostenlosem Vorentwurf',
+        p2_b1: 'Individuelles High-End-Design inkl. Animationen',
+        p2_b2: 'Interaktive Tools (z. B. Rechner, Terminbuchung oder 3D)',
+        p2_b3: 'Lokale SEO-Grundoptimierung für Google',
+        p2_b4: 'DSGVO-saubere Struktur & SSL-Einrichtung',
+        p2_b5: 'Kostenloser Vorab-Entwurf vor Auftragserteilung',
+        p2_btn: 'Jetzt für 499 € sichern (statt 799 €) →',
+        about_role: '19 Jahre • Webdesigner',
+        about_k1: 'Standort',
+        about_k2: 'Spezialisierung',
+        about_v2: 'KMU & 3D-Web',
+        about_k3: 'Garantie',
+        about_v3: 'Entwurf vorab',
+        about_k4: 'Direktkontakt',
+        about_eyebrow: 'Über mich',
+        about_h2: 'Hi, ich bin Ibrahim Inan — 19 Jahre alt und spezialisiert auf moderne Website-Relaunches.',
+        about_p1: 'Viele starke Handwerksbetriebe, Autohäuser und Praxen liefern jeden Tag Top-Qualität ab — aber ihre Website stammt noch aus dem Jahr 2012. Dadurch gehen täglich zahlungskräftige Kunden an modernere Wettbewerber verloren.',
+        about_p2: 'Als junger Entwickler nutze ich modernste Web-Technologien statt träger Baukästen oder teurer Agentur-Strukturen. Ihr Vorteil: <strong class="text-white">schnelle Umsetzung, ein direkter Ansprechpartner und ein konkreter Vorentwurf, bevor Sie überhaupt einen Cent zahlen.</strong>',
+        faq_eyebrow: 'Klartext',
+        faq_h3: 'Häufige Fragen',
+        faq_q1: 'Muss ich meinen bestehenden Anbieter oder meine E-Mails umziehen?',
+        faq_a1: 'Nein. Sie behalten einfach Ihr bestehendes Hosting (z. B. IONOS, Strato oder All-Inkl) und alle E-Mail-Postfächer. Ich binde die fertige Website sauber dort ein — ganz ohne Ausfallzeit.',
+        faq_q2: 'Kostet mich der erste Entwurf wirklich nichts?',
+        faq_a2: 'Ja, komplett unverbindlich. Ich zeige Ihnen anhand eines konkreten Entwurfs mit Ihrem Firmennamen und Ihren Leistungen, wie Ihre neue Website aussehen kann. Erst wenn Sie begeistert sind, starten wir.',
+        faq_q3: 'Wie lange dauert die Umsetzung?',
+        faq_a3: 'In der Regel steht Ihre fertige, mobil-optimierte Website innerhalb von 7 bis 14 Tagen nach Ihrer Freigabe.',
+        cnt_eyebrow: 'Direkt starten',
+        cnt_h2: 'Kostenlosen Entwurf für Ihren Betrieb sichern',
+        cnt_sub: 'Schreiben Sie mir kurz per WhatsApp, E-Mail oder über das Formular — ich melde mich persönlich innerhalb von 24 Stunden.',
+        cnt_wa_label: 'WhatsApp & Telefon',
+        btn_copy: 'Kopieren',
+        cnt_addr: '<strong class="text-white">Standort:</strong> Danzigerstraße 73, 46045 Oberhausen',
+        cnt_area: '<strong class="text-white">Einsatzgebiet:</strong> Ruhrgebiet &amp; deutschlandweit',
+        form_h3: 'Unverbindlichen Entwurf anfragen',
+        form_sub: '100 % kostenlos & unverbindlich — inklusive Neujahrs-Rabatt-Reservierung.',
+        form_l_name: 'Ihr Name *',
+        form_p_name: 'Vor- und Nachname',
+        form_l_comp: 'Unternehmen / Branche *',
+        form_p_comp: 'z. B. Meisterbetrieb / Praxis / Autohaus',
+        form_l_reply: 'Telefon / WhatsApp oder E-Mail *',
+        form_p_reply: 'Wie erreiche ich Sie am besten?',
+        form_l_web: 'Aktuelle Website (falls vorhanden)',
+        form_p_web: 'www.ihr-betrieb.de',
+        form_l_notes: 'Gewünschtes Paket / Nachricht',
+        form_p_notes: 'Optional: Welches Paket interessiert Sie oder was soll verbessert werden?',
+        form_priv_1: 'Mit dem Absenden stimmen Sie der Verarbeitung Ihrer Angaben zur Bearbeitung Ihrer Anfrage gemäß unserer',
+        form_priv_link: 'Datenschutzerklärung',
+        form_priv_2: ' zu.',
+        form_submit: 'Kostenlosen Entwurf anfragen →',
+        succ_h3: 'Anfrage erfolgreich erfasst!',
+        succ_p: 'Vielen Dank! Ich schaue mir Ihren Betrieb an und melde mich persönlich innerhalb von 24 Stunden bei Ihnen.',
+        succ_wa: 'Direkt per WhatsApp senden',
+        succ_mail: 'Per E-Mail-App senden',
+        succ_again: 'Weitere Anfrage',
+        footer_sub: 'Moderne Websites & 3D-Relaunches für Unternehmen. Die verlinkten Demos sind fiktive Konzept-Projekte.',
+        footer_imp: 'Impressum',
+        footer_priv: 'Datenschutz',
+        btn_close: 'Schließen',
+        toast_retro_on: '2012-Modus aktiv! Scrolle hoch oder runter — unangenehm, oder?',
+        toast_retro_off: 'Willkommen zurück in 2027! Genau diesen Unterschied erleben Ihre Kunden.',
+        toast_copied: 'E-Mail-Adresse kopiert: ',
+        toast_sent: 'Anfrage erfolgreich übermittelt!',
+        toast_lang: 'Sprache auf Deutsch gestellt.'
+      },
+      en: {
+        page_title: 'IBRAHIM INAN — Digital Studio & High-End Web Design | Germany',
+        tt_loading: 'Loading Website Relaunch',
+        tt_sub: 'Modern Design • Mobile-First • 3D & Speed',
+        retro_bar_badge: '⚠️ 2012 MODE ACTIVE:',
+        retro_bar_text: 'See that? Cluttered, unpleasant & immediately looks less trustworthy. That is exactly how customers experience outdated websites!',
+        retro_bar_lead: 'Modernize my website →',
+        retro_bar_back: '⚡ Back to 2027',
+        nav_demos: 'Live Demos',
+        nav_compare: 'Before / After',
+        nav_sale: 'New Year Sale',
+        nav_about: 'About Me',
+        nav_faq: 'FAQ',
+        nav_cta: 'Free Draft',
+        mob_demos: 'Live Demos (3 Industries)',
+        mob_sale: 'New Year Offer (€499 instead of €799)',
+        mob_cta: 'Request Free Draft',
+        retro_hero_note: '<strong>Note (2012 Problem #1):</strong> Harsh gray, cluttered borders, no visual hierarchy — 70% of mobile visitors leave sites like this within 5 seconds.',
+        retro_hero_btn: 'Make it modern again (2027) →',
+        hero_loc: 'Oberhausen, Germany • Available Worldwide',
+        hero_sale_pill: 'NEW YEAR SALE',
+        hero_h1: 'Websites that win clients <span class="text-transparent bg-clip-text bg-gradient-to-r from-electric-glow via-indigo-300 to-emeraldLive">at first glance.</span>',
+        hero_sub: 'I am <strong class="text-white">Ibrahim Inan</strong> — Web Designer &amp; Frontend Developer. I build high-converting websites with smooth animations, interactive calculators, and 3D experiences for local businesses.',
+        hero_btn_demos: 'Explore 3 Live Demos',
+        hero_btn_wa: 'Chat on WhatsApp',
+        retro_flash_title: 'Adobe Flash Player 10.2 required',
+        retro_flash_text: 'This plugin is no longer supported on your smartphone or browser. Please install ActiveX.',
+        kpi_1: 'Upfront Risk (Draft in 48h)',
+        kpi_2_val: '7–14 Days',
+        kpi_2: 'From draft to launch',
+        kpi_3: 'Interactive User Experiences',
+        kpi_4_val: '€300 Off',
+        kpi_4: 'New Year Promo (€499 vs. €799)',
+        retro_proj_note: '<strong>Note (2012 Problem #2):</strong> Even great services and reviews look cheap in an outdated layout. Customers instantly compare you to modern competitors.',
+        retro_proj_btn: 'Request free 2027 draft →',
+        proj_eyebrow: 'Selected Work',
+        proj_h2: 'Interactive Live Demos',
+        proj_sub: 'Click through my three industry showcase concepts directly in your browser — fully responsive and interactive.',
+        filter_all: 'All (3)',
+        filter_auto: 'Car Dealership',
+        filter_med: 'Dental Clinic',
+        filter_craft: 'Trades & 3D',
+        badge_concept: 'Concept',
+        d1_cat: 'Car Dealership',
+        d1_desc: 'Minimalist car dealership website with live mobile.de & AutoScout24 portal links, interactive trade-in valuation form, DE/EN toggle, and live opening status.',
+        d1_b1: 'mobile.de & AutoScout24 live inventory hub',
+        d1_b2: 'Interactive trade-in & custom sourcing forms',
+        d1_b3: 'DE/EN language switcher & live opening hours',
+        d2_cat: 'Dental Clinic',
+        d2_desc: 'Premium boutique dental clinic website in a calm editorial style — builds immediate trust with new and anxious patients.',
+        d2_b1: '3-step online appointment booking',
+        d2_b2: 'Interactive technology dashboard',
+        d2_b3: 'Dedicated section for anxious patients',
+        d3_cat: 'Trades & 3D',
+        d3_desc: 'Master roofing company website with real-time 3D models, before/after comparison, and subsidy calculator to maximize leads.',
+        d3_b1: 'Interactive 3D roof-layer cutaway model',
+        d3_b2: '3D Before/After renovation comparison',
+        d3_b3: 'Live subsidy calculator & 24/7 emergency',
+        btn_open_demo: 'Open Live Demo ↗',
+        btn_similar: 'Similar',
+        cmp_eyebrow: 'Interactive Live Test • Click & Experience',
+        cmp_h2: 'Outdated Website vs. Modern Relaunch',
+        cmp_sub: 'Experience the difference right on this page: One click on <strong class="text-rose-400">2012</strong> instantly turns my entire portfolio into an outdated site — try scrolling up and down!',
+        cmp_btn_old: 'Test 2012 Website Live',
+        cmp_btn_new: 'Modern Relaunch (2027)',
+        cmp_hint: '↑ Toggle above — the entire website transforms in real time',
+        sale_eyebrow: 'New Year Offer • Strictly limited to 5 businesses',
+        sale_h2: 'Start the new year strong — <span class="text-rose-400">save €300 now</span>',
+        sale_sub: 'To kick off the year, the first 5 businesses get my complete Business Relaunch at a one-time New Year promo price — with zero monthly fees.',
+        cd_label: 'Offer ends in:',
+        cd_days: 'Days',
+        cd_hours: 'Hrs',
+        cd_mins: 'Min',
+        cd_secs: 'Sec',
+        p1_tag: 'Starter',
+        p1_badge: 'New Year Deal',
+        p1_desc: 'Ideal for local service providers & smaller businesses.',
+        p1_note: 'one-time fixed price • no monthly fees',
+        p1_b1: 'Modern, mobile-first landing page (One-Pager)',
+        p1_b2: 'Services, reviews & direct contact form',
+        p1_b3: 'WhatsApp & tap-to-call buttons for smartphones',
+        p1_b4: 'Clean setup on your existing domain',
+        p1_btn: 'Claim Compact Deal →',
+        p2_ribbon: '★ New Year Bestseller • €300 Off',
+        p2_tag: 'Complete Solution',
+        p2_spots: 'Only 3 spots left',
+        p2_desc: 'Just like my 3 live demos — for businesses that want to stand out.',
+        p2_save: 'SAVE €300',
+        p2_note: 'one-time New Year fixed price • includes free draft',
+        p2_b1: 'Custom high-end design with smooth animations',
+        p2_b2: 'Interactive tools (calculators, booking, or 3D)',
+        p2_b3: 'Local SEO foundation for Google visibility',
+        p2_b4: 'GDPR-clean structure & SSL setup',
+        p2_b5: 'Free upfront preview draft before you commit',
+        p2_btn: 'Claim now for €499 (was €799) →',
+        about_role: '19 Years Old • Web Designer',
+        about_k1: 'Location',
+        about_k2: 'Specialty',
+        about_v2: 'SMB & 3D Web',
+        about_k3: 'Guarantee',
+        about_v3: 'Free draft first',
+        about_k4: 'Direct Contact',
+        about_eyebrow: 'About Me',
+        about_h2: 'Hi, I am Ibrahim Inan — 19 years old and specialized in modern website relaunches.',
+        about_p1: 'Many great local businesses, dealerships, and clinics deliver top-notch work every day — yet their website still looks like 2012. Every single day, they lose paying customers to more modern competitors.',
+        about_p2: 'As a young developer, I use cutting-edge web technology instead of sluggish templates or overpriced agency structures. Your advantage: <strong class="text-white">fast turnaround, direct 1-on-1 communication, and a real preview draft before you pay a single cent.</strong>',
+        faq_eyebrow: 'Straight Answers',
+        faq_h3: 'Frequently Asked Questions',
+        faq_q1: 'Do I have to move my existing hosting provider or emails?',
+        faq_a1: 'No. You simply keep your existing hosting and all email accounts. I deploy your new website cleanly onto your domain with zero downtime.',
+        faq_q2: 'Is the initial preview draft really free?',
+        faq_a2: 'Yes, 100% free and non-binding. I create a custom draft featuring your business name and services so you can see the quality first. We only move forward if you love it.',
+        faq_q3: 'How long does the full relaunch take?',
+        faq_a3: 'Typically, your finished, mobile-optimized website goes live within 7 to 14 days after your approval.',
+        cnt_eyebrow: 'Get Started',
+        cnt_h2: 'Claim a free draft for your business',
+        cnt_sub: 'Send me a quick message via WhatsApp, email, or the form — I will personally get back to you within 24 hours.',
+        cnt_wa_label: 'WhatsApp & Phone',
+        btn_copy: 'Copy',
+        cnt_addr: '<strong class="text-white">Address:</strong> Danzigerstraße 73, 46045 Oberhausen, Germany',
+        cnt_area: '<strong class="text-white">Service Area:</strong> Germany &amp; International (Remote)',
+        form_h3: 'Request your free draft',
+        form_sub: '100% free & non-binding — includes New Year discount reservation.',
+        form_l_name: 'Your Name *',
+        form_p_name: 'First and last name',
+        form_l_comp: 'Company / Industry *',
+        form_p_comp: 'e.g. Roofing / Dental Clinic / Car Dealership',
+        form_l_reply: 'Phone / WhatsApp or Email *',
+        form_p_reply: 'Best way to reach you?',
+        form_l_web: 'Current Website (if any)',
+        form_p_web: 'www.your-business.com',
+        form_l_notes: 'Preferred Package / Message',
+        form_p_notes: 'Optional: Which package interests you or what would you like to improve?',
+        form_priv_1: 'By submitting, you agree to the processing of your inquiry data in accordance with our',
+        form_priv_link: 'Privacy Policy',
+        form_priv_2: '.',
+        form_submit: 'Request Free Draft →',
+        succ_h3: 'Inquiry received!',
+        succ_p: 'Thank you! I will review your business and get back to you personally within 24 hours.',
+        succ_wa: 'Send directly via WhatsApp',
+        succ_mail: 'Send via Email App',
+        succ_again: 'Send another inquiry',
+        footer_sub: 'Modern websites & 3D relaunches for businesses. Linked demos are fictional concept showcases.',
+        footer_imp: 'Legal Notice',
+        footer_priv: 'Privacy Policy',
+        btn_close: 'Close',
+        toast_retro_on: '2012 Mode active! Scroll up or down — pretty uncomfortable, right?',
+        toast_retro_off: 'Welcome back to 2027! That is the exact difference your customers feel.',
+        toast_copied: 'Email copied: ',
+        toast_sent: 'Inquiry submitted successfully!',
+        toast_lang: 'Language switched to English.'
+      }
+    };
+
+    function setLanguage(lang, showNotification = true) {
+      if (!I18N[lang]) return;
+      currentLang = lang;
+      const dict = I18N[lang];
+      document.documentElement.lang = lang;
+      document.title = dict.page_title;
+
+      // Sprach-Buttons hervorheben
+      const btnDe = document.getElementById('lang-btn-de');
+      const btnEn = document.getElementById('lang-btn-en');
+      if (btnDe && btnEn) {
+        if (lang === 'de') {
+          btnDe.className = 'px-2.5 py-1 rounded-lg bg-white text-void transition';
+          btnEn.className = 'px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition';
+        } else {
+          btnEn.className = 'px-2.5 py-1 rounded-lg bg-white text-void transition';
+          btnDe.className = 'px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition';
+        }
+      }
+
+      // Alle Texte mit data-i18n aktualisieren
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      // Alle Platzhalter mit data-i18n-placeholder aktualisieren
+      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key] !== undefined) {
+          el.setAttribute('placeholder', dict[key]);
+        }
+      });
+
+      // Vergleichskarten in der gewählten Sprache neu rendern
+      _renderCompareUI(currentCompareMode);
+
+      try {
+        localStorage.setItem('ibrahim_portfolio_lang', lang);
+      } catch (e) {}
+
+      if (showNotification) {
+        showToast(dict.toast_lang);
+      }
+    }
+
+    // 1. Interaktives Three.js 3D-Studio-Objekt im Hero (Performance-optimiert)
+    function initHero3D() {
+      const canvas = document.getElementById('hero-3d-canvas');
+      if (!canvas || typeof THREE === 'undefined') return;
+      const parent = canvas.parentElement;
+
+      let renderer;
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+      } catch (e) {
+        return;
+      }
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(42, parent.clientWidth / parent.clientHeight, 0.1, 100);
+      camera.position.set(0, 0, 6.2);
+
+      // PixelRatio auf max. 1.5 begrenzen für flüssige 60 FPS auf Vollbild/4K-Monitoren
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+      renderer.setSize(parent.clientWidth, parent.clientHeight, false);
+
+      // Studio-Lichter
+      scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+      const p1 = new THREE.PointLight(0x3b82f6, 2.4, 20);
+      p1.position.set(4, 4, 4);
+      scene.add(p1);
+      const p2 = new THREE.PointLight(0x10b981, 1.8, 20);
+      p2.position.set(-4, -3, 3);
+      scene.add(p2);
+
+      const group = new THREE.Group();
+      scene.add(group);
+
+      // Innerer leuchtender Ikosaeder-Kern
+      const coreGeo = new THREE.IcosahedronGeometry(1.35, 1);
+      const coreMat = new THREE.MeshStandardMaterial({
+        color: 0x1e293b,
+        metalness: 0.85,
+        roughness: 0.18,
+        emissive: 0x1d4ed8,
+        emissiveIntensity: 0.35,
+      });
+      const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+      group.add(coreMesh);
+
+      // Äußeres Drahtgitter-Geometrie-Netz
+      const wireGeo = new THREE.IcosahedronGeometry(1.75, 1);
+      const wireMat = new THREE.MeshBasicMaterial({
+        color: 0x60a5fa,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.28,
+      });
+      const wireMesh = new THREE.Mesh(wireGeo, wireMat);
+      group.add(wireMesh);
+
+      // Umlaufender Orbit-Ring
+      const ringGeo = new THREE.TorusGeometry(2.3, 0.022, 12, 64);
+      const ringMat = new THREE.MeshBasicMaterial({
+        color: 0x10b981,
+        transparent: true,
+        opacity: 0.55,
+      });
+      const ringMesh = new THREE.Mesh(ringGeo, ringMat);
+      ringMesh.rotation.x = Math.PI / 3;
+      group.add(ringMesh);
+
+      // Maus-Interaktion
+      let targetX = 0, targetY = 0;
+      parent.addEventListener('pointermove', (e) => {
+        const r = parent.getBoundingClientRect();
+        targetX = ((e.clientX - r.left) / r.width - 0.5) * 1.4;
+        targetY = ((e.clientY - r.top) / r.height - 0.5) * 1.4;
+      }, { passive: true });
+
+      function syncCanvasSize() {
+        if (!parent) return;
+        const w = parent.clientWidth;
+        const h = parent.clientHeight;
+        if (w === 0 || h === 0) return;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h, false);
+      }
+
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(syncCanvasSize).observe(parent);
+      } else {
+        window.addEventListener('resize', syncCanvasSize);
+      }
+      syncCanvasSize();
+
+      // 3D-Render-Loop automatisch pausieren, wenn der Hero nicht sichtbar ist
+      let isHeroVisible = true;
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => {
+          isHeroVisible = entries[0].isIntersecting;
+        }, { threshold: 0.01 }).observe(parent);
+      }
+
+      function animate() {
+        requestAnimationFrame(animate);
+        if (!isHeroVisible || document.hidden || document.body.classList.contains('retro-2012')) return;
+
+        coreMesh.rotation.y += 0.005;
+        coreMesh.rotation.x += 0.003;
+        wireMesh.rotation.y -= 0.0035;
+        ringMesh.rotation.z += 0.006;
+
+        group.rotation.y += (targetX - group.rotation.y) * 0.05;
+        group.rotation.x += (targetY - group.rotation.x) * 0.05;
+
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    // 2. Performantes Maus-Spotlight (berechnet per rAF nur die aktuell berührte Karte)
+    let spotlightRaf = null;
+    document.addEventListener('pointermove', (e) => {
+      if (spotlightRaf) return;
+      const card = e.target && e.target.closest ? e.target.closest('.studio-card') : null;
+      if (!card) return;
+      const cx = e.clientX;
+      const cy = e.clientY;
+      spotlightRaf = requestAnimationFrame(() => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${cx - rect.left}px`);
+        card.style.setProperty('--my', `${cy - rect.top}px`);
+        spotlightRaf = null;
+      });
+    }, { passive: true });
+
+    // 3. Scroll-Progress & Scroll-Reveal
+    window.addEventListener('scroll', () => {
+      const top = window.scrollY;
+      const height = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = height > 0 ? Math.min(100, Math.max(0, (top / height) * 100)) : 0;
+      const bar = document.getElementById('top-progress');
+      if (bar) bar.style.width = `${pct}%`;
+    }, { passive: true });
+
+    function initScrollReveal() {
+      const els = document.querySelectorAll('.reveal-up');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach((el) => el.classList.add('in-view'));
+        return;
+      }
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove('pre-animate');
+            entry.target.classList.add('in-view');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      els.forEach((el) => {
+        el.classList.add('pre-animate');
+        obs.observe(el);
+      });
+    }
+
+    // 4. Branchen-Filter für die 3 Live-Demos
+    function filterDemos(cat, btnEl) {
+      document.querySelectorAll('.demo-pill').forEach((b) => {
+        b.classList.remove('bg-white', 'text-void', 'font-bold');
+        b.classList.add('bg-cardDark', 'border', 'border-white/10', 'text-slate-300', 'font-semibold');
+      });
+      if (btnEl) {
+        btnEl.classList.remove('bg-cardDark', 'border', 'border-white/10', 'text-slate-300', 'font-semibold');
+        btnEl.classList.add('bg-white', 'text-void', 'font-bold');
+      }
+
+      document.querySelectorAll('#demos-grid article').forEach((card) => {
+        if (cat === 'all' || card.dataset.cat === cat) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // 5. Interaktiver Vorher / Nachher Vergleich (DE & EN)
+    const COMPARE_DATA = {
+      de: {
+        old: {
+          metrics: [
+            { label: 'Mobil-Darstellung (Handy)', value: 'Abgeschnitten / Zoom nötig', pct: 25, color: 'bg-rose-500' },
+            { label: 'Erster Vertrauenseindruck', value: 'Veraltet (ca. 2012)', pct: 30, color: 'bg-rose-500' },
+            { label: 'Anfrage-Quote neuer Besucher', value: 'Sehr gering', pct: 20, color: 'bg-amber-500' },
+            { label: 'Ladezeit & SSL-Sicherheit', value: 'Langsam / oft „Nicht sicher“', pct: 35, color: 'bg-rose-500' }
+          ],
+          badge: 'TYPISCHE ALTE WEBSITE',
+          badgeClass: 'bg-rose-500/20 text-rose-300 border-rose-500/40',
+          title: 'Besucher springen nach 5 Sekunden ab',
+          points: [
+            'Kleine Schrift, kaputtes Menü auf dem Smartphone',
+            'Keine klare Telefonnummer oder WhatsApp-Button sichtbar',
+            'Kunden gehen trotz guter Arbeit zur moderneren Konkurrenz'
+          ],
+          footer: 'Ergebnis: Verlorene Anfragen & schwacher Eindruck bei Neukunden.',
+          btnBack: '⚡ Zurück nach 2027',
+          btnLead: 'Meine Website jetzt modernisieren →'
+        },
+        new: {
+          metrics: [
+            { label: 'Mobil-Darstellung (Handy)', value: '100 % perfekt optimiert', pct: 100, color: 'bg-emeraldLive' },
+            { label: 'Erster Vertrauenseindruck', value: 'Premium & vertrauenswürdig', pct: 98, color: 'bg-electric' },
+            { label: 'Anfrage-Quote neuer Besucher', value: 'Deutlich mehr Anrufe & Leads', pct: 92, color: 'bg-emeraldLive' },
+            { label: 'Ladezeit & SSL-Sicherheit', value: 'Blitzschnell & HTTPS-gesichert', pct: 96, color: 'bg-electric' }
+          ],
+          badge: 'RELAUNCH DURCH IBRAHIM INAN',
+          badgeClass: 'bg-emeraldLive/20 text-emeraldLive border-emeraldLive/40',
+          title: 'Vertrauen auf den ersten Blick — 24/7',
+          points: [
+            'Klare Struktur, echte Bewertungen & 1-Klick-WhatsApp / Anruf',
+            'Interaktive Elemente (Rechner, Terminbuchung oder 3D), die überzeugen',
+            'Professioneller Auftritt, der Ihre Qualität sofort sichtbar macht'
+          ],
+          footer: 'Ergebnis: Mehr qualifizierte Anfragen & ein klarer Vorsprung vor Wettbewerbern.'
+        }
+      },
+      en: {
+        old: {
+          metrics: [
+            { label: 'Mobile Experience', value: 'Cut off / pinch-to-zoom', pct: 25, color: 'bg-rose-500' },
+            { label: 'First Trust Impression', value: 'Outdated (circa 2012)', pct: 30, color: 'bg-rose-500' },
+            { label: 'Visitor Inquiry Rate', value: 'Very low', pct: 20, color: 'bg-amber-500' },
+            { label: 'Speed & SSL Security', value: 'Slow / often "Not Secure"', pct: 35, color: 'bg-rose-500' }
+          ],
+          badge: 'TYPICAL OUTDATED WEBSITE',
+          badgeClass: 'bg-rose-500/20 text-rose-300 border-rose-500/40',
+          title: 'Visitors bounce after 5 seconds',
+          points: [
+            'Tiny text and broken navigation on smartphones',
+            'No clear phone number or WhatsApp button visible',
+            'Customers choose modern competitors despite your great work'
+          ],
+          footer: 'Result: Lost leads & weak first impression for new customers.',
+          btnBack: '⚡ Back to 2027',
+          btnLead: 'Modernize my website now →'
+        },
+        new: {
+          metrics: [
+            { label: 'Mobile Experience', value: '100% mobile-first', pct: 100, color: 'bg-emeraldLive' },
+            { label: 'First Trust Impression', value: 'Premium & trustworthy', pct: 98, color: 'bg-electric' },
+            { label: 'Visitor Inquiry Rate', value: 'Significantly more leads', pct: 92, color: 'bg-emeraldLive' },
+            { label: 'Speed & SSL Security', value: 'Lightning fast & HTTPS', pct: 96, color: 'bg-electric' }
+          ],
+          badge: 'RELAUNCH BY IBRAHIM INAN',
+          badgeClass: 'bg-emeraldLive/20 text-emeraldLive border-emeraldLive/40',
+          title: 'Instant trust at first glance — 24/7',
+          points: [
+            'Clear structure, verified reviews & 1-click WhatsApp / call',
+            'Interactive elements (calculators, booking, or 3D) that convert',
+            'Professional presence that immediately reflects your true quality'
+          ],
+          footer: 'Result: More qualified leads & a clear edge over local competitors.'
+        }
+      }
+    };
+
+    function setCompareMode(mode) {
+      currentCompareMode = mode;
+      const data = COMPARE_DATA[currentLang][mode];
+      const btnOld = document.getElementById('btn-compare-old');
+      const btnNew = document.getElementById('btn-compare-new');
+
+      if (mode === 'old') {
+        btnOld.className = 'px-6 py-4 rounded-xl text-sm sm:text-base font-bold bg-rose-600 text-white shadow-lg transition flex items-center justify-center gap-2.5';
+        btnNew.className = 'px-6 py-4 rounded-xl text-sm sm:text-base font-bold text-slate-300 bg-white/5 border border-white/15 hover:bg-electric hover:text-white transition flex items-center justify-center gap-2';
+      } else {
+        btnNew.className = 'px-6 py-4 rounded-xl text-sm sm:text-base font-bold bg-electric text-white shadow-lg shadow-electric/30 transition flex items-center justify-center gap-2';
+        btnOld.className = 'px-6 py-4 rounded-xl text-sm sm:text-base font-bold text-rose-300 bg-rose-500/10 border border-rose-500/35 hover:bg-rose-600 hover:text-white transition flex items-center justify-center gap-2.5';
+      }
+
+      document.getElementById('compare-metrics').innerHTML = data.metrics.map((m) => `
+        <div class="studio-card p-4 rounded-2xl space-y-2.5">
+          <div class="flex items-center justify-between gap-2 text-xs sm:text-sm">
+            <span class="text-slate-300 font-medium">${m.label}</span>
+            <span class="font-mono font-bold text-white">${m.value}</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+            <div class="h-full rounded-full ${m.color} transition-all duration-500" style="width: ${m.pct}%"></div>
+          </div>
+        </div>
+      `).join('');
+
+      const card = document.getElementById('compare-preview-card');
+      card.innerHTML = `
+        <div class="space-y-5">
+          <span class="inline-block px-3 py-1 rounded-full border font-mono text-[11px] font-bold tracking-wider ${data.badgeClass}">${data.badge}</span>
+          <h3 class="font-display font-bold text-2xl sm:text-3xl text-white">${data.title}</h3>
+          <ul class="space-y-3 text-sm text-slate-300">
+            ${data.points.map((p) => `<li class="flex items-start gap-2.5"><span class="${mode === 'new' ? 'text-emeraldLive' : 'text-rose-400'} font-bold">${mode === 'new' ? '✓' : '✕'}</span><span>${p}</span></li>`).join('')}
+          </ul>
+          <div class="pt-4 border-t border-white/10 text-xs sm:text-sm font-semibold ${mode === 'new' ? 'text-emeraldLive' : 'text-rose-300'}">
+            ${data.footer}
+          </div>
+          ${mode === 'old' ? `
+            <div class="pt-3 flex flex-wrap gap-2.5">
+              <button type="button" onclick="setCompareMode('new', true)" class="px-4 py-2.5 text-xs font-bold cursor-pointer bg-electric text-white">
+                ${data.btnBack}
+              </button>
+              <button type="button" onclick="triggerRetroLead()" class="px-4 py-2.5 text-xs font-bold cursor-pointer bg-emeraldLive text-void">
+                ${data.btnLead}
+              </button>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    // Zeitreise-Wrapper: Schaltet die ganze Seite in den 2012-Modus oder per Animation zurück in 2027
+    const _renderCompareUI = setCompareMode;
+    setCompareMode = function (mode, withAnimation = false) {
+      const wasRetro = document.body.classList.contains('retro-2012');
+
+      if (mode === 'old') {
+        document.body.classList.add('retro-2012');
+        _renderCompareUI('old');
+        if (withAnimation) {
+          showToast(I18N[currentLang].toast_retro_on);
+        }
+        return;
+      }
+
+      // Zurück zu 2027: kurze, knackige Zeitreise-Animation
+      if (wasRetro && withAnimation) {
+        const overlay = document.getElementById('time-travel-overlay');
+        const yearEl = document.getElementById('time-travel-year');
+        if (overlay && yearEl) {
+          yearEl.textContent = '2012';
+          overlay.classList.add('active');
+
+          let yr = 2012;
+          const stepTimer = setInterval(() => {
+            yr += 2;
+            if (yr >= 2027) {
+              yr = 2027;
+              clearInterval(stepTimer);
+            }
+            yearEl.textContent = String(yr);
+          }, 42);
+
+          setTimeout(() => {
+            document.body.classList.remove('retro-2012');
+            _renderCompareUI('new');
+          }, 320);
+
+          setTimeout(() => {
+            overlay.classList.remove('active');
+            showToast(I18N[currentLang].toast_retro_off);
+          }, 680);
+          return;
+        }
+      }
+
+      document.body.classList.remove('retro-2012');
+      _renderCompareUI('new');
+    };
+
+    // Lead direkt aus dem 2012-Modus abfangen & mit Zeitreise zum Kontaktformular führen
+    function triggerRetroLead() {
+      setCompareMode('new', true);
+      setTimeout(() => {
+        const notes = document.getElementById('contact-notes');
+        if (notes && !notes.value.trim()) {
+          notes.value = currentLang === 'en'
+            ? 'I tested the 2012 comparison and would like to modernize our website. Please send a free draft.'
+            : 'Ich habe den 2012-Vergleich getestet und möchte unsere Website modernisieren lassen. Bitte um einen kostenlosen Erstentwurf.';
+        }
+        document.getElementById('kontakt').scrollIntoView({ behavior: 'smooth' });
+      }, 420);
+    }
+
+    // 6. Branche / Paket ins Kontaktformular übernehmen
+    function inquireSimilar(branch) {
+      document.getElementById('contact-company').value = branch;
+      document.getElementById('contact-notes').value = `Ich interessiere mich für eine moderne Website ähnlich zur Demo im Bereich ${branch}. Bitte um einen unverbindlichen Erstentwurf.`;
+      document.getElementById('kontakt').scrollIntoView({ behavior: 'smooth' });
+      showToast(`Branche „${branch}“ ins Anfrageformular übernommen.`);
+    }
+
+    function selectPackage(pkgName) {
+      document.getElementById('contact-notes').value = `Interesse an ${pkgName}. Bitte um kurze Rückmeldung für einen kostenlosen Erstentwurf.`;
+      document.getElementById('kontakt').scrollIntoView({ behavior: 'smooth' });
+      showToast(`„${pkgName}“ ausgewählt.`);
+    }
+
+    function toggleFaq(btn) {
+      btn.closest('.faq-item').classList.toggle('open');
+    }
+
+    function copyEmail() {
+      const email = document.getElementById('copy-email-text').textContent.trim();
+      const temp = document.createElement('textarea');
+      temp.value = email;
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast(I18N[currentLang].toast_copied + email);
+      } catch (e) {
+        showToast('E-Mail: ' + email);
+      }
+      document.body.removeChild(temp);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const c = document.getElementById('toast-container');
+      document.getElementById('toast-message').textContent = msg;
+      c.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+      c.classList.add('translate-y-0', 'opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        c.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+        c.classList.remove('translate-y-0', 'opacity-100');
+      }, 4200);
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('contact-name').value.trim();
+      const company = document.getElementById('contact-company').value.trim();
+      const reply = document.getElementById('contact-reply').value.trim();
+      const website = document.getElementById('contact-website').value.trim() || 'Keine angegeben';
+      const notes = document.getElementById('contact-notes').value.trim() || 'Keine zusätzliche Nachricht';
+
+      const subject = encodeURIComponent(`Website-Anfrage von ${name} (${company})`);
+      const body = encodeURIComponent(
+        `Name: ${name}\nUnternehmen/Branche: ${company}\nKontakt: ${reply}\nAktuelle Website: ${website}\n\nNachricht:\n${notes}`
+      );
+      const mailtoLink = document.getElementById('mailto-fallback-link');
+      if (mailtoLink) {
+        mailtoLink.href = `mailto:ibrahiminan228@gmail.com?subject=${subject}&body=${body}`;
+      }
+
+      const waLink = document.getElementById('whatsapp-fallback-link');
+      if (waLink) {
+        const waText = encodeURIComponent(`Hallo Ibrahim, ich bin ${name} (${company}). Kontakt: ${reply}. Website: ${website}. ${notes}`);
+        waLink.href = `https://wa.me/4917640590692?text=${waText}`;
+      }
+
+      try {
+        fetch('https://formsubmit.co/ajax/ibrahiminan228@gmail.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            _subject: `Neue Website-Anfrage: ${company}`,
+            Name: name,
+            Unternehmen: company,
+            Kontakt: reply,
+            Website: website,
+            Nachricht: notes
+          })
+        }).catch(() => {});
+      } catch (err) {}
+
+      document.getElementById('contact-form-wrap').classList.add('hidden');
+      document.getElementById('contact-success').classList.remove('hidden');
+      showToast(I18N[currentLang].toast_sent);
+    }
+
+    function resetContactForm() {
+      document.getElementById('contact-form').reset();
+      document.getElementById('contact-form-wrap').classList.remove('hidden');
+      document.getElementById('contact-success').classList.add('hidden');
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+      document.getElementById('menu-open').classList.toggle('hidden');
+      document.getElementById('menu-close').classList.toggle('hidden');
+    }
+
+    function openLegalModal(type) {
+      const t = document.getElementById('legal-title');
+      const p = document.getElementById('legal-text');
+      if (type === 'impressum') {
+        t.textContent = currentLang === 'en' ? 'Legal Notice (Impressum)' : 'Impressum';
+        p.innerHTML = currentLang === 'en' ? `
+          <div>
+            <h4 class="font-display font-bold text-base text-white mb-1">Information pursuant to § 5 DDG (Germany)</h4>
+            <p>
+              Ibrahim Inan<br />
+              Danzigerstraße 73<br />
+              46045 Oberhausen<br />
+              Germany
+            </p>
+          </div>
+          <div>
+            <h4 class="font-display font-bold text-base text-white mb-1">Contact</h4>
+            <p>
+              Phone / WhatsApp: <a href="tel:+4917640590692" class="text-electric-glow hover:underline">+49 176 40590692</a><br />
+              Email: <a href="mailto:ibrahiminan228@gmail.com" class="text-electric-glow hover:underline">ibrahiminan228@gmail.com</a>
+            </p>
+          </div>
+          <div>
+            <h4 class="font-display font-bold text-base text-white mb-1">Note on Linked Demo Projects</h4>
+            <p>
+              The industry showcases linked on this portfolio (RheinRuhr Automobile, Lumen Dental, Falkner Dachbau) are fictional concept demos created solely for demonstration purposes.
+            </p>
+          </div>
+        ` : `
+          <div>
+            <h4 class="font-display font-bold text-base text-white mb-1">Angaben gemäß § 5 DDG</h4>
+            <p>
+              Ibrahim Inan<br />
+              Danzigerstraße 73<br />
+              46045 Oberhausen<br />
+              Deutschland
+            </p>
+          </div>
+          <div>
+            <h4 class="font-display font-bold text-base text-white mb-1">Kontakt</h4>
+            <p>
+              Telefon / WhatsApp: <a href="tel:+4917640590692" class="text-electric-glow hover:underline">0176 / 40590692</a><br />
+              E-Mail: <a href="mailto:ibrahiminan228@gmail.com" class="text-electric-glow hover:underline">ibrahiminan228@gmail.com</a>
+            </p>
+          </div>
+          <div>
+            <h4 class="font-display font-bold text-base text-white mb-1">Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h4>
+            <p>
+              Ibrahim Inan<br />
+              Danzigerstraße 73<br />
+              46045 Oberhausen
+            </p>
+          </div>
+          <div>
+            <h4 class="font-display font-bold text-base text-white mb-1">Hinweis zu den verlinkten Demo-Projekten</h4>
+            <p>
+              Die auf dieser Portfolio-Website verlinkten Branchenbeispiele (RheinRuhr Automobile, Lumen Dental, Falkner Dachbau) sind rein fiktive Konzept-Demos zu Präsentationszwecken. Es werden darüber keine realen Waren verkauft oder Dienstleistungen der genannten fiktiven Betriebe erbracht.
+            </p>
+          </div>
+          <div>
+            <h4 class="font-display font-bold text-base text-white mb-1">Verbraucherstreitbeilegung / Universalschlichtungsstelle</h4>
+            <p>
+              Ich bin nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
+            </p>
+          </div>
+        `;
+      } else {
+        t.textContent = currentLang === 'en' ? 'Privacy Policy' : 'Datenschutzerklärung';
+        p.innerHTML = currentLang === 'en' ? `
+          <div>
+            <h4 class="font-display font-bold text-base text-white mb-1">1. Data Controller</h4>
+            <p>
+              Responsible for data processing under GDPR:<br />
+              <strong class="text-white">Ibrahim Inan</strong><br />
+              Danzigerstraße 73, 46045 Oberhausen, Germany<br />
+              Phone: +49 176 40590692 · Email: <a href="mailto:ibrahiminan228@gmail.com" class="text-electric-glow hover:underline">ibrahiminan228@gmail.com</a>
+            </p>
+          </div>
+          <div>
+            <h4 class="font-display font-bold text-base text-white mb-1">2. Hosting &amp; Server Logs</h4>
+            <p>
+              This website is hosted via GitHub Pages. Technical access logs (browser type, timestamp, IP address) are processed automatically to ensure secure delivery (Art. 6(1)(f) GDPR).
+            </p>
+          </div>
+          <div>
+            <h4 class="font-display font-bold text-base text-white mb-1">3. Contact Form, Email &amp; WhatsApp</h4>
+            <p>
+              When you submit an inquiry via the contact form, email, or WhatsApp, your details are used solely to process your request (Art. 6(1)(b) / (f) GDPR). Form submissions are forwarded via <strong class="text-white">FormSubmit</strong> (formsubmit.co) to ibrahiminan228@gmail.com.
+            </p>
+          </div>
+          <div>
+            <h4 class="font-display font-bold text-base text-white mb-1">4. Your Rights</h4>
+            <p>
+              Under GDPR, you have the right to access, rectify, erase, restrict, or object to the processing of your personal data at any time.
+            </p>
+          </div>
+          <p class="text-xs text-slate-400 pt-2 border-t border-white/10">Last updated: 2027</p>
+        ` : `
+          <div>
+            <h4 class="font-display font-bold text-base text-white mb-1">1. Verantwortlicher</h4>
+            <p>
+              Verantwortlich für die Datenverarbeitung auf dieser Website im Sinne der Datenschutz-Grundverordnung (DSGVO) ist:<br />
+              <strong class="text-white">Ibrahim Inan</strong><br />
+              Danzigerstraße 73, 46045 Oberhausen, Deutschland<br />
+              Telefon: 0176 / 40590692 · E-Mail: <a href="mailto:ibrahiminan228@gmail.com" class="text-electric-glow hover:underline">ibrahiminan228@gmail.com</a>
+            </p>
+          </div>
+          <div>
+            <h4 class="font-display font-bold text-base text-white mb-1">2. Allgemeine Hinweise zur Datenverarbeitung</h4>
+            <p>
+              Personenbezogene Daten werden vertraulich und entsprechend der gesetzlichen Datenschutzvorschriften (DSGVO, BDSG) sowie dieser Datenschutzerklärung verarbeitet. Diese Website nutzt aus Sicherheitsgründen eine SSL- bzw. TLS-Verschlüsselung.
+            </p>
+          </div>
+          <div>
+            <h4 class="font-display font-bold text-base text-white mb-1">3. Hosting &amp; Server-Log-Dateien</h4>
+            <p>
+              Beim Aufruf dieser Website erhebt der Hosting-Anbieter (GitHub Pages) technisch bedingt Server-Log-Dateien (u. a. Browsertyp, Betriebssystem, Referrer-URL, Uhrzeit und IP-Adresse). Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO.
+            </p>
+          </div>
+          <div>
+            <h4 class="font-display font-bold text-base text-white mb-1">4. Kontaktformular, E-Mail &amp; WhatsApp</h4>
+            <p>
+              Wenn Sie mir per Kontaktformular, E-Mail oder WhatsApp Anfragen senden, werden Ihre Angaben inklusive Ihrer Kontaktdaten zwecks Bearbeitung der Anfrage gespeichert (Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO). Für die technische Übermittlung des Formulars per E-Mail wird der Dienst <strong class="text-white">FormSubmit</strong> (formsubmit.co) eingesetzt, der die Daten an meine Adresse (ibrahiminan228@gmail.com) weiterleitet.
+            </p>
+          </div>
+          <div>
+            <h4 class="font-display font-bold text-base text-white mb-1">5. Externe Schriftarten, Skripte &amp; Inhalte (CDNs)</h4>
+            <p>
+              Zur schnellen und einheitlichen Darstellung werden Schriftarten (Google Fonts), Stylesheets (Tailwind CSS CDN), Three.js sowie Vorschaubilder (Unsplash) eingebunden. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO.
+            </p>
+          </div>
+          <div>
+            <h4 class="font-display font-bold text-base text-white mb-1">6. Ihre Rechte als betroffene Person</h4>
+            <p>
+              Sie haben jederzeit das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16 DSGVO), Löschung (Art. 17 DSGVO), Einschränkung der Verarbeitung (Art. 18 DSGVO), Datenübertragbarkeit (Art. 20 DSGVO), Widerspruch (Art. 21 DSGVO) sowie Beschwerde bei einer Datenschutz-Aufsichtsbehörde (z. B. LDI NRW).
+            </p>
+          </div>
+          <p class="text-xs text-slate-400 pt-2 border-t border-white/10">Stand: 2027</p>
+        `;
+      }
+      p.scrollTop = 0;
+      const m = document.getElementById('legal-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLegalModal() {
+      const m = document.getElementById('legal-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('legal-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'legal-modal') closeLegalModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLegalModal();
+    });
+
+    // Live-Countdown für das Neujahrs-Angebot (aktiv ab 05.01.2027 00:00 Uhr für exakt 7 Tage bis 12.01.2027 00:00 Uhr)
+    function initNewYearCountdown() {
+      const wrapper = document.getElementById('countdown-wrapper');
+      if (!wrapper) return;
+
+      const startDate = new Date('2027-01-05T00:00:00+01:00').getTime();
+      const endDate = new Date('2027-01-12T00:00:00+01:00').getTime();
+      let timerInterval = null;
+
+      function updateTimer() {
+        const now = Date.now();
+
+        // Vor dem 05. Januar oder nach Ablauf der 7 Tage komplett ausblenden
+        if (now < startDate || now >= endDate) {
+          wrapper.classList.add('hidden');
+          if (now >= endDate && timerInterval) {
+            clearInterval(timerInterval);
+          }
+          return;
+        }
+
+        // Im 7-Tage-Aktionszeitraum anzeigen und live herunterzählen
+        wrapper.classList.remove('hidden');
+        const diff = endDate - now;
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        const dEl = document.getElementById('cd-days');
+        const hEl = document.getElementById('cd-hours');
+        const mEl = document.getElementById('cd-mins');
+        const sEl = document.getElementById('cd-secs');
+        if (dEl) dEl.textContent = String(days).padStart(2, '0');
+        if (hEl) hEl.textContent = String(hours).padStart(2, '0');
+        if (mEl) mEl.textContent = String(mins).padStart(2, '0');
+        if (sEl) sEl.textContent = String(secs).padStart(2, '0');
+      }
+
+      updateTimer();
+      timerInterval = setInterval(updateTimer, 1000);
+    }
+
+    window.onload = function () {
+      let savedLang = 'de';
+      try {
+        savedLang = localStorage.getItem('ibrahim_portfolio_lang') || 'de';
+      } catch (e) {}
+      setLanguage(savedLang, false);
+      initHero3D();
+      setCompareMode('new', false);
+      initScrollReveal();
+      initNewYearCountdown();
+    };
+  </script>
+</body>
+</html>
